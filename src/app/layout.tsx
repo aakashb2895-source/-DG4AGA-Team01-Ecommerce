@@ -3,7 +3,7 @@ import Link from "next/link";
 import "./styles.css";
 
 export const metadata: Metadata = {
-  title: "DG4AGA Starter Store",
+  title: "PlantWISE",
   description: "A deliberately incomplete foundation for the DG4AGA team project",
 };
 
