@@ -4,7 +4,7 @@ import "./styles.css";
 
 export const metadata: Metadata = {
   title: "DG4AGA Starter Store",
-  description: "Our e-commerce website sells a wide variety of indoor and outdoor plants to plant lovers, homeowners, and beginners looking to create greener, healthier living spaces.",
+  description: "A deliberately incomplete foundation for the DG4AGA team project",
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
