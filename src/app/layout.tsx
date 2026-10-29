@@ -3,7 +3,7 @@ import Link from "next/link";
 import "./styles.css";
 
 export const metadata: Metadata = {
-  title: "PlantWISE",
+  title: "DG4AGA Starter Store",
   description: "Our e-commerce website sells a wide variety of indoor and outdoor plants to plant lovers, homeowners, and beginners looking to create greener, healthier living spaces.",
 };
 
