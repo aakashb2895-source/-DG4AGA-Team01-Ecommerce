@@ -4,7 +4,8 @@ import "./styles.css";
 
 export const metadata: Metadata = {
   title: "PlantWISE",
-  description: "Our e-commerce website sells a wide variety of indoor and outdoor plants to plant lovers, homeowners, and beginners looking to create greener, healthier living space.",
+  description: 
+    "Our e-commerce website sells a wide variety of indoor and outdoor plants to plant lovers, homeowners, and beginners looking to create greener, healthier living space.",
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
