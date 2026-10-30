@@ -13,7 +13,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
     <html lang="en">
       <body>
         <header className="site-header">
-          <Link className="brand" href="/">DG4AGA Starter</Link>
+          <Link className="brand" href="/">PlantWISE</Link>
           <nav aria-label="Main navigation">
             <Link href="/">Home</Link>
             <Link href="/products">Products</Link>
@@ -22,7 +22,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         </header>
         <main>{children}</main>
         <footer>
-          <p>Replace this identity, content and design with your team’s justified solution.</p>
+          <p>Bringing quality indoor and outdoor plants closer to plant lovers and homeowners.</p>
         </footer>
       </body>
     </html>
