@@ -5,12 +5,12 @@ export default function Home() {
     <>
       <section className="hero">
         <div>
-          <span className="eyebrow">A foundation, not a finished assessment</span>
+          <span className="eyebrow">Discover Your Green Space</span>
           <h1>To plant a garden is to believe in tomorrow.</h1>
           <p>
-            This starter proves the deployment path. Your team must define the
-            business, redesign the experience and implement, test and evaluate
-            the assessed functionality.
+            PlantWISE helps plant lovers and homeowners discover and buy
+            quality indoor and outdoor plants, making it easier to create
+            greener and healthier living spaces.
           </p>
           <div className="actions">
             <Link className="button primary" href="/products">View sample catalogue</Link>
