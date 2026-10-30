@@ -6,7 +6,7 @@ export default function Home() {
       <section className="hero">
         <div>
           <span className="eyebrow">A foundation, not a finished assessment</span>
-          <h1>Turn a real need into a responsible e-commerce platform.</h1>
+          <h1>To plant a garden is to believe in tomorrow.</h1>
           <p>
             This starter proves the deployment path. Your team must define the
             business, redesign the experience and implement, test and evaluate
