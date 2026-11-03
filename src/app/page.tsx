@@ -5,12 +5,15 @@ export default function Home() {
     <>
       <section className="hero">
         <div>
-          <span className="eyebrow">A foundation, not a finished assessment</span>
-          <h1>Turn a real need into a responsible e-commerce platform.</h1>
+          <span className="eyebrow">Our platform is a foundation for developing a responsible AI-powered plant e-commerce business. It aims to make plant shopping easier, promote sustainable choices, and provide personalised plant recommendations. The project will continue to evolve through research, customer feedback, testing, and improvements.</span>
+          <h1>PlantWISE addresses the growing need for easy access to affordable, healthy plants. Our platform helps customers discover, compare, and purchase suitable plants for their homes, offices, and gardens.</h1>
           <p>
-            This starter proves the deployment path. Your team must define the
-            business, redesign the experience and implement, test and evaluate
-            the assessed functionality.
+           We promote responsible shopping through:
+- Affordable pricing: Quality plants at reasonable prices.
+- AI-powered recommendations: Suggest plants based on customer preferences and living conditions.
+- Sustainability: Encourage greener lifestyles and responsible plant care.
+- Convenience: Simple online ordering and home delivery.
+- Plant care guidance: Help customers keep their plants healthy.
           </p>
           <div className="actions">
             <Link className="button primary" href="/products">View sample catalogue</Link>
