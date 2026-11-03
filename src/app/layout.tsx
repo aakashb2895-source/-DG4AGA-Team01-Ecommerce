@@ -3,8 +3,8 @@ import Link from "next/link";
 import "./styles.css";
 
 export const metadata: Metadata = {
-  title: "DG4AGA Starter Store",
-  description: "A deliberately incomplete foundation for the DG4AGA team project",
+  title: "PlantWISE",
+  description: "Bringing nature closer to you with a wide range of beautiful plants for every home, office, and garden.",
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
@@ -21,7 +21,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         </header>
         <main>{children}</main>
         <footer>
-          <p>Replace this identity, content and design with your team’s justified solution.</p>
+          <p>Your one-stop online store for affordable, quality plants and gardening essentials.</p>
         </footer>
       </body>
     </html>
