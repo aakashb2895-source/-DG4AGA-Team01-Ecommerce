@@ -9,11 +9,11 @@ export default function Home() {
           <h1>PlantWISE addresses the growing need for easy access to affordable, healthy plants. Our platform helps customers discover, compare, and purchase suitable plants for their homes, offices, and gardens.</h1>
           <p>
            We promote responsible shopping through:
-- Affordable pricing: Quality plants at reasonable prices.
-- AI-powered recommendations: Suggest plants based on customer preferences and living conditions.
-- Sustainability: Encourage greener lifestyles and responsible plant care.
-- Convenience: Simple online ordering and home delivery.
-- Plant care guidance: Help customers keep their plants healthy.
+            - Affordable pricing: Quality plants at reasonable prices.
+            - AI-powered recommendations: Suggest plants based on customer preferences and living conditions.
+            - Sustainability: Encourage greener lifestyles and responsible plant care.
+            - Convenience: Simple online ordering and home delivery.
+            - Plant care guidance: Help customers keep their plants healthy.
           </p>
           <div className="actions">
             <Link className="button primary" href="/products">View sample catalogue</Link>
