@@ -4,8 +4,8 @@ import { NextResponse, type NextRequest } from "next/server";
 
 export async function proxy(request: NextRequest) {
   let response = NextResponse.next({ request });
-  const url = process.env.https://gmdjwptcunpirlilxhlz.supabase.co;
-  const key = process.env.sb_publishable_Vc41_UmbPFTu1R_fSqRWkA_Zv1Hfm23;
+  const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
+  const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
 
   if (!url || !key) return response;
 
