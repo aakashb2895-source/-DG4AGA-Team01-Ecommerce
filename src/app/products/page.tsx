@@ -1,11 +1,29 @@
 import { createClient } from "@/lib/supabase/server";
 import type { Product } from "@/lib/types";
 
-const demoProducts: Product[] = [
-  { id: "demo-1", name: "Example product", description: "Shown only until Supabase is connected.", price: 12, stock_quantity: 8, image_url: null, category: { name: "Demo" } },
-  { id: "demo-2", name: "Second example", description: "Replace all demonstration data with justified test data.", price: 24, stock_quantity: 2, image_url: null, category: { name: "Demo" } },
-];
+const fallbackPlantImage =
+  "https://gmdjwptcunpirlilxhlz.supabase.co/storage/v1/object/public/indoor%20plants/WhatsApp%20Image%202026-10-30%20at%2010.41.42%20AM.jpeg";
 
+const demoProducts: Product[] = [
+  {
+    id: "demo-1",
+    name: "Example product",
+    description: "A beautiful indoor plant for your home.",
+    price: 12,
+    stock_quantity: 8,
+    image_url: fallbackPlantImage,
+    category: { name: "Indoor Plants" },
+  },
+  {
+    id: "demo-2",
+    name: "Second example",
+    description: "Bring greenery into your living space.",
+    price: 24,
+    stock_quantity: 2,
+    image_url: fallbackPlantImage,
+    category: { name: "Indoor Plants" },
+  },
+];
 export default async function ProductsPage() {
   const supabase = await createClient();
   let products = demoProducts;
