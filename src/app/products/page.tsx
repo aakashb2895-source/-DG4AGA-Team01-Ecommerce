@@ -50,7 +50,13 @@ export default async function ProductsPage() {
       <div className="grid products">
         {products.map((product) => (
           <article className="product" key={product.id}>
-            <div className="product-image" aria-hidden="true">{product.name.slice(0, 1)}</div>
+            <div className="product-image">
+              <img
+                src={product.image_url || fallbackPlantImage}
+                  alt={product.name}
+                    className="product-photo"
+              />
+            </div>
             <span>{product.category?.name ?? "Uncategorised"}</span>
             <h2>{product.name}</h2>
             <p>{product.description}</p>
