@@ -2,33 +2,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-
-const PRODUCTS = [
-  {
-    id: 1,
-    name: "City Backpack",
-    price: 59,
-    description: "Lightweight bag with a padded laptop sleeve for daily commuting.",
-  },
-  {
-    id: 2,
-    name: "Trail Backpack",
-    price: 79,
-    description: "Water-resistant outdoor backpack with comfortable padded straps.",
-  },
-  {
-    id: 3,
-    name: "Travel Backpack",
-    price: 119,
-    description: "Large cabin-friendly backpack for flights and longer journeys.",
-  },
-  {
-    id: 4,
-    name: "Eco Tote",
-    price: 29,
-    description: "Small recycled-fabric shopping bag for everyday groceries.",
-  },
-];
+import PRODUCTS from "../../data/plants.json";
 
 export default function Page() {
   const worker = useRef(null);
