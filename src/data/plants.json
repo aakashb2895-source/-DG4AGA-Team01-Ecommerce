@@ -1,0 +1,1465 @@
+[
+  {
+    "id": 1,
+    "category": "Indoor Plants",
+    "name": "Zebra Shield Flower (Aechmea chantinii)",
+    "description": "Bold architectural foliage frosted with sharp silver-white horizontal banding, crowned by an exotic scarlet and yellow inflorescence. Origin: Amazon Basin (Brazil, Peru). Size: 20–30 inches tall. Care: Keep central urn filled with fresh water; bright, indirect light; airy, well-draining medium.",
+    "price": 25.0
+  },
+  {
+    "id": 2,
+    "category": "Indoor Plants",
+    "name": "Velvet Cardboard Anthurium (Anthurium clarinervium)",
+    "description": "Thick heart-shaped leaves boasting a velvety matte texture and luminous crystal-white veins. Origin: Southern Mexico (Chiapas). Size: 15–24 inches tall. Care: Chunky orchid-bark mix, dappled indirect light, 65%+ humidity, allow topsoil to dry.",
+    "price": 19.99
+  },
+  {
+    "id": 3,
+    "category": "Indoor Plants",
+    "name": "Cast Iron Plant (Aspidistra elatior)",
+    "description": "Glossy dark green paddle foliage offering quiet grace and legendary resilience to low light and neglect. Origin: Southern Japan and Taiwan. Size: 24–36 inches tall. Care: Moderate to deep shade, water sparingly when soil dries out, avoid direct scorching sun.",
+    "price": 18.5
+  },
+  {
+    "id": 4,
+    "category": "Indoor Plants",
+    "name": "Nerve Plant (Fittonia albivenis)",
+    "description": "Intricate net-like mosaic of bright white or pink veins across creeping forest-green foliage. Origin: Peru and Colombia. Size: 4–6 inches tall, 12 inches wide. Care: High ambient humidity, evenly moist soil, indirect light; ideal for terrariums.",
+    "price": 4.99
+  },
+  {
+    "id": 5,
+    "category": "Indoor Plants",
+    "name": "Rattlesnake Plant (Goeppertia insignis)",
+    "description": "Slender wavy-edged leaves marked with alternating dark olive brushstrokes and deep purple undersides. Origin: Brazil. Size: 20–30 inches tall. Care: Low to medium indirect light, distilled or rainwater to prevent leaf burn, moist soil.",
+    "price": 14.99
+  },
+  {
+    "id": 6,
+    "category": "Indoor Plants",
+    "name": "Swiss Cheese Plant (Monstera deliciosa)",
+    "description": "Iconic tropical climber featuring massive glossy leaves with natural oval perforations and deep splits. Origin: Southern Mexico to Panama. Size: 3–8 feet indoors. Care: Bright indirect sun, climbing moss pole, water when top 2 inches dry.",
+    "price": 16.99
+  },
+  {
+    "id": 7,
+    "category": "Indoor Plants",
+    "name": "Snake Plant (Sansevieria trifasciata)",
+    "description": "Upright architectural sword leaves variegated with stiff yellow borders and cross-banded patterns. Origin: Tropical West Africa. Size: 2–4 feet tall. Care: Tolerates deep shade to bright sun; let soil dry completely between light waterings.",
+    "price": 12.99
+  },
+  {
+    "id": 8,
+    "category": "Indoor Plants",
+    "name": "ZZ Plant (Zamioculcas zamiifolia)",
+    "description": "Glossy feather-like leaves emerging from potato-like rhizomes, enduring almost complete darkness. Origin: Eastern Africa (Kenya to South Africa). Size: 2–3 feet tall. Care: Extremely low water needs, well-drained soil, low to moderate light.",
+    "price": 15.0
+  },
+  {
+    "id": 9,
+    "category": "Indoor Plants",
+    "name": "Peace Lily (Spathiphyllum wallisii)",
+    "description": "Lush arching dark foliage punctuated by elegant white flower spathes that naturally purify interior air. Origin: Colombia and Venezuela. Size: 1–3 feet tall. Care: Medium to low indirect light, keep soil consistently moist, sensitive to direct sun.",
+    "price": 11.99
+  },
+  {
+    "id": 10,
+    "category": "Indoor Plants",
+    "name": "Fiddle-Leaf Fig (Ficus lyrata)",
+    "description": "Broad, sculptured violin-shaped leaves on an upright woody stem, anchoring modern living rooms. Origin: Western Africa. Size: 6–10 feet indoors. Care: Consistent bright filtered light, allow top half of soil to dry, avoid frequent moving.",
+    "price": 24.99
+  },
+  {
+    "id": 11,
+    "category": "Indoor Plants",
+    "name": "Chinese Money Plant (Pilea peperomioides)",
+    "description": "Charming pancake-shaped circular leaves perched on delicate stems, easily producing pup offsets. Origin: Yunnan Province, China. Size: 8–12 inches tall. Care: Bright indirect light, rotate weekly for balanced growth, dry slightly between waterings.",
+    "price": 9.99
+  },
+  {
+    "id": 12,
+    "category": "Indoor Plants",
+    "name": "Golden Pothos (Epipremnum aureum)",
+    "description": "Cascading vines lined with heart-shaped emerald leaves splashed with creamy golden streaks. Origin: French Polynesia. Size: Trailing 6–10 feet indoors. Care: Adaptable to low or bright light, drought-tolerant, water when topsoil dries.",
+    "price": 8.99
+  },
+  {
+    "id": 13,
+    "category": "Indoor Plants",
+    "name": "Bird of Paradise (Strelitzia nicolai)",
+    "description": "Majestic giant paddle foliage bringing an authentic tropical hotel-lobby aesthetic indoors. Origin: South Africa. Size: 5–8 feet indoors. Care: Abundant bright light with direct morning sun, rich soil, keep moist during spring and summer.",
+    "price": 26.99
+  },
+  {
+    "id": 14,
+    "category": "Indoor Plants",
+    "name": "Rubber Tree (Ficus elastica)",
+    "description": "Stately indoor specimen with thick, leathery burgundy-toned leaves and a sturdy upright trunk. Origin: Southeast Asia and India. Size: 4–8 feet indoors. Care: Bright indirect light, wipe broad leaves with a damp cloth, water when soil surface dries.",
+    "price": 16.99
+  },
+  {
+    "id": 15,
+    "category": "Indoor Plants",
+    "name": "Spider Plant (Chlorophytum comosum)",
+    "description": "Graceful arching grassy ribbons producing cascading baby plantlets on wiry stems. Origin: Southern Africa. Size: 12–15 inches tall and wide. Care: Bright filtered light, well-draining potting soil, keep lightly moist; very easy to propagate.",
+    "price": 6.99
+  },
+  {
+    "id": 16,
+    "category": "Indoor Plants",
+    "name": "Satin Pothos (Scindapsus pictus)",
+    "description": "Heart-shaped matte foliage lavishly dusted with iridescent silver flecks that shimmer softly. Origin: Southeast Asia. Size: Trailing 3–6 feet. Care: Medium indirect light, well-draining soil, allow top 50% of soil to dry before watering.",
+    "price": 12.99
+  },
+  {
+    "id": 17,
+    "category": "Indoor Plants",
+    "name": "String of Hearts (Ceropegia woodii)",
+    "description": "Delicate thread-like purple vines strung with dainty succulent leaves patterned like marbled hearts. Origin: South Africa and Zimbabwe. Size: Trailing 3–6 feet. Care: High indirect light, sandy succulent soil, water thoroughly only when soil dries.",
+    "price": 9.99
+  },
+  {
+    "id": 18,
+    "category": "Indoor Plants",
+    "name": "Calathea Orbifolia (Goeppertia orbifolia)",
+    "description": "Spectacular oversized round leaves painted with alternating silver and lime green designer stripes. Origin: Bolivia. Size: 2–3 feet tall. Care: High humidity (65%+), shaded indirect light, consistently moist soil with mineral-free water.",
+    "price": 18.99
+  },
+  {
+    "id": 19,
+    "category": "Indoor Plants",
+    "name": "Boston Fern (Nephrolepis exaltata)",
+    "description": "Feathery fountain of arching fronds adding timeless Victorian lushness to humid indoor rooms. Origin: Tropical Americas and West Indies. Size: 2–3 feet spread. Care: Thrives in high humidity bathrooms, indirect light, keep soil consistently moist.",
+    "price": 9.99
+  },
+  {
+    "id": 20,
+    "category": "Indoor Plants",
+    "name": "Alocasia Polly (Alocasia x amazonica)",
+    "description": "Dramatic arrow-shaped dark leaves with scalloped edges and stark neon-white skeletal veining. Origin: Horticultural hybrid (Asia lineage). Size: 15–20 inches tall. Care: Warm environment, bright indirect light, high humidity, airy chunky mix.",
+    "price": 14.5
+  },
+  {
+    "id": 21,
+    "category": "Indoor Plants",
+    "name": "Wax Plant (Hoya carnosa)",
+    "description": "Thick succulent-like climbing vines producing tight clusters of porcelain star-shaped fragrant blooms. Origin: East Asia and Australia. Size: Trailing/climbing 4–8 feet. Care: Bright indirect sun, chunky epiphytic soil, dry out well between waterings.",
+    "price": 12.0
+  },
+  {
+    "id": 22,
+    "category": "Indoor Plants",
+    "name": "Dragon Tree (Dracaena marginata)",
+    "description": "Slender arching trunks crowned with spiky rosettes of slender leaves edged in deep crimson. Origin: Madagascar. Size: 4–6 feet indoors. Care: Tolerates low light but prefers moderate indirect sun, drought-hardy, avoid fluoridated tap water.",
+    "price": 11.99
+  },
+  {
+    "id": 23,
+    "category": "Indoor Plants",
+    "name": "Silver Dragon Alocasia (Alocasia baginda)",
+    "description": "Metallic silvery-sage shield foliage etched with contrasting dark emerald deep-set veins. Origin: Borneo (Kalimantan). Size: 10–16 inches tall. Care: High ambient humidity, chunky bark-perlite blend, bright indirect light, avoid soggy roots.",
+    "price": 17.5
+  },
+  {
+    "id": 24,
+    "category": "Indoor Plants",
+    "name": "Watermelon Peperomia (Peperomia argyreia)",
+    "description": "Compact mounding perennial featuring rounded leaves vividly painted like striped watermelon rinds. Origin: South America (Brazil, Bolivia). Size: 8–12 inches tall. Care: Medium to bright indirect light, water when top 2 inches dry, well-aerated soil.",
+    "price": 11.5
+  },
+  {
+    "id": 25,
+    "category": "Indoor Plants",
+    "name": "Maidenhair Fern (Adiantum raddianum)",
+    "description": "Ethereal cloud of gossamer-thin fan leaflets trembling atop wiry, polished ebony stems. Origin: Tropical South America. Size: 12–18 inches tall. Care: Never allow soil to dry out completely, bright dappled shade, requires constant high humidity.",
+    "price": 7.99
+  },
+  {
+    "id": 26,
+    "category": "Indoor Plants",
+    "name": "Philodendron Birkin (Philodendron bipennifolium cultivar)",
+    "description": "Glossy pointed foliage showcasing dense pinstripe variegation that transitions from cream to green. Origin: Horticultural mutation (Central America lineage). Size: 12–18 inches tall. Care: Medium to bright indirect light, moderate watering.",
+    "price": 11.99
+  },
+  {
+    "id": 27,
+    "category": "Indoor Plants",
+    "name": "Neon Pothos (Epipremnum aureum 'Neon')",
+    "description": "Electrifying chartreuse and lime-green heart foliage brightening dark room corners with high energy. Origin: Solomon Islands lineage. Size: Trailing 4–8 feet. Care: Low to medium indirect sun, water when top 2 inches of soil feel dry.",
+    "price": 8.99
+  },
+  {
+    "id": 28,
+    "category": "Indoor Plants",
+    "name": "Prayer Plant (Maranta leuconeura)",
+    "description": "Oval leaves with striking fishbone patterns and neon-red veins that fold upward in evening reverence. Origin: Brazilian rainforests. Size: 8–12 inches tall, spreading. Care: Filtered shade, humid atmosphere, evenly moist substrate, warm room.",
+    "price": 10.99
+  },
+  {
+    "id": 29,
+    "category": "Indoor Plants",
+    "name": "Corn Plant (Dracaena fragrans)",
+    "description": "Robust upright woody cane topped with fountain sprays of broad yellow-striped strap leaves. Origin: Tropical Africa. Size: 4–6 feet indoors. Care: Adaptable to low light, water thoroughly only when top half of soil dries completely.",
+    "price": 15.99
+  },
+  {
+    "id": 30,
+    "category": "Outdoor Plants",
+    "name": "Cobra Lily (Darlingtonia californica)",
+    "description": "Carnivorous hooded pitchers with translucent light spots and snake-like tongue appendages. Origin: USA (California and Oregon bogs). Size: 12–24 inches tall. Care: Cold running water, nutrient-poor sphagnum mix, cool root zone, full to partial sun.",
+    "price": 14.99
+  },
+  {
+    "id": 31,
+    "category": "Outdoor Plants",
+    "name": "Edelweiss (Leontopodium nivale)",
+    "description": "Velvety star bracts covered in thick woolly microfibers to withstand extreme mountain weather. Origin: Alpine regions of Europe. Size: 4–8 inches tall. Care: Full sun, gritty limestone rock-garden scree, sharp drainage, low moisture.",
+    "price": 5.99
+  },
+  {
+    "id": 32,
+    "category": "Outdoor Plants",
+    "name": "Sea Thrift (Armeria maritima)",
+    "description": "Dense mounded evergreen pincushion tufts producing cheerful globes of vivid pink-lilac flowers. Origin: Coastal cliffs of Northern Europe. Size: 6–12 inches tall. Care: Full sun, sandy saline soil, drought tolerant, thrives in sea breezes.",
+    "price": 4.99
+  },
+  {
+    "id": 33,
+    "category": "Outdoor Plants",
+    "name": "Silver Cushion Plant (Raoulia hookeri)",
+    "description": "Ultra-dense silver-grey carpet of microscopic rosettes that hug rocky ground like metallic lichen. Origin: New Zealand alpine riverbeds. Size: 1 inch tall, 12 inches wide. Care: Sharp scree drainage, full sun, minimal watering, avoid winter slush.",
+    "price": 6.5
+  },
+  {
+    "id": 34,
+    "category": "Outdoor Plants",
+    "name": "Dinosaur Food (Gunnera manicata)",
+    "description": "Prehistoric waterside behemoth sporting colossal serrated leaves with prickly umbrella stems. Origin: Serra do Mar bogs, Brazil. Size: 6–10 feet tall and wide. Care: Deep saturated mud along ponds, full sun to part shade, winter mulch crown.",
+    "price": 18.99
+  },
+  {
+    "id": 35,
+    "category": "Outdoor Plants",
+    "name": "Purple Coneflower (Echinacea purpurea)",
+    "description": "Hardy prairie perennial producing prominent spiky central cones surrounded by vibrant magenta petals. Origin: Eastern and Central North America. Size: 2–4 feet tall. Care: Full sun, average well-drained garden loam, exceptionally drought tolerant.",
+    "price": 8.99
+  },
+  {
+    "id": 36,
+    "category": "Outdoor Plants",
+    "name": "Russian Sage (Salvia yangii)",
+    "description": "Airy cloud of lavender-blue blossom spires floating over aromatic, finely divided silver foliage. Origin: Steppes of Central Asia. Size: 3–4 feet tall and wide. Care: Blazing sun, dry gritty soil, minimal watering, cut back hard in spring.",
+    "price": 8.99
+  },
+  {
+    "id": 37,
+    "category": "Outdoor Plants",
+    "name": "Black-Eyed Susan (Rudbeckia fulgida)",
+    "description": "Prolific golden-yellow daisy blossoms centered with dark chocolate cones blooming until autumn frost. Origin: Eastern North America. Size: 2–3 feet tall. Care: Full sun, moderate watering, adaptable to clay or sandy garden soils.",
+    "price": 8.5
+  },
+  {
+    "id": 38,
+    "category": "Outdoor Plants",
+    "name": "Japanese Blood Grass (Imperata cylindrica 'Rubra')",
+    "description": "Upright ornamental grass whose blades start translucent green and turn fiery crimson toward tips. Origin: East Asia. Size: 12–18 inches tall. Care: Full sun to partial shade, fertile moist soil, protect from intense winter freeze.",
+    "price": 9.99
+  },
+  {
+    "id": 39,
+    "category": "Outdoor Plants",
+    "name": "English Lavender (Lavandula angustifolia)",
+    "description": "Compact silver shrublet famous for fragrant violet flower spikes and soothing essential oils. Origin: Mediterranean basin. Size: 18–24 inches tall. Care: Full hot sun, lean alkaline soil, sharp drainage, prune lightly after flowering.",
+    "price": 7.99
+  },
+  {
+    "id": 40,
+    "category": "Outdoor Plants",
+    "name": "Hostas (Hosta sieboldiana)",
+    "description": "Broad corrugated blue-green heart leaves forming lush architectural mounds in shade gardens. Origin: Japan and Korea. Size: 2–3 feet wide. Care: Full to partial shade, rich humus-rich moist soil, protect from garden slugs.",
+    "price": 9.5
+  },
+  {
+    "id": 41,
+    "category": "Outdoor Plants",
+    "name": "Hardy Geranium (Geranium 'Rozanne')",
+    "description": "Unstoppable groundcover blanketed in violet-blue saucer blooms with white centers all summer long. Origin: Horticultural hybrid. Size: 15–20 inches tall, 2–3 feet spread. Care: Full sun to part shade, average well-drained garden soil.",
+    "price": 8.99
+  },
+  {
+    "id": 42,
+    "category": "Outdoor Plants",
+    "name": "Bleeding Heart (Dicentra spectabilis)",
+    "description": "Graceful arching stems dangling rows of delicate pink and white heart-shaped pendant blossoms. Origin: East Asia (Siberia to Japan). Size: 2–3 feet tall. Care: Moist woodland shade, organic-rich soil, goes dormant in hot summers.",
+    "price": 9.99
+  },
+  {
+    "id": 43,
+    "category": "Outdoor Plants",
+    "name": "Creeping Thyme (Thymus serpyllum)",
+    "description": "Tough aromatic groundcover forming dense evergreen mats studded with tiny purple summer flowers. Origin: Northern Europe. Size: 2–3 inches tall, spreads widely. Care: Full sun, dry gravelly soil, tolerates light foot traffic.",
+    "price": 4.5
+  },
+  {
+    "id": 44,
+    "category": "Outdoor Plants",
+    "name": "Foxglove (Digitalis purpurea)",
+    "description": "Dramatic architectural spires lined with speckled tubular bells that draw woodland bumblebees. Origin: Western Europe. Size: 3–5 feet tall. Care: Partial shade to dappled sun, rich moist soil, biennial that self-seeds freely.",
+    "price": 6.99
+  },
+  {
+    "id": 45,
+    "category": "Outdoor Plants",
+    "name": "Japanese Forest Grass (Hakonechloa macra)",
+    "description": "Cascading ribbon grass forming weeping mounds of bright gold-and-green striped woodland foliage. Origin: Japan (Mount Hakone). Size: 12–18 inches tall. Care: Partial shade, moist well-drained fertile soil, protect from scorching sun.",
+    "price": 11.99
+  },
+  {
+    "id": 46,
+    "category": "Outdoor Plants",
+    "name": "Heuchera 'Palace Purple' (Heuchera micrantha)",
+    "description": "Clumping perennial featuring dramatic ruffled maple-like foliage in deep bronze-purple tones. Origin: North America. Size: 12–18 inches tall. Care: Dappled shade to morning sun, well-draining garden soil, divide every 3–4 years.",
+    "price": 8.99
+  },
+  {
+    "id": 47,
+    "category": "Outdoor Plants",
+    "name": "Bear's Breeches (Acanthus mollis)",
+    "description": "Classical architectural perennial with majestic spires of mauve-hooded white flowers and gloss foliage. Origin: Mediterranean basin. Size: 3–5 feet tall. Care: Full sun to light shade, deep fertile soil, drought-tolerant once established.",
+    "price": 10.5
+  },
+  {
+    "id": 48,
+    "category": "Outdoor Plants",
+    "name": "Sedum 'Autumn Joy' (Hylotelephium telephium)",
+    "description": "Fleshy succulent-like perennial crowned with broad flat flower heads turning from pink to coppery russet. Origin: Europe and Asia. Size: 18–24 inches tall. Care: Full sun, poor dry gritty soil, minimal supplemental water.",
+    "price": 7.99
+  },
+  {
+    "id": 49,
+    "category": "Outdoor Plants",
+    "name": "Feather Reed Grass (Calamagrostis x acutiflora 'Karl Foerster')",
+    "description": "Strictly upright golden wheat-like feather plumes that provide dynamic winter garden architecture. Origin: Horticultural hybrid. Size: 4–6 feet tall. Care: Full sun, adaptable to heavy clay and wet soils, cut to ground in late winter.",
+    "price": 10.99
+  },
+  {
+    "id": 50,
+    "category": "Outdoor Plants",
+    "name": "Siberian Iris (Iris sibirica)",
+    "description": "Slender grass-like clumps bursting with intricate royal blue and violet blooms with marbled falls. Origin: Central and Eastern Europe. Size: 2–3 feet tall. Care: Full sun to light shade, moist boggy or garden soil, very cold hardy.",
+    "price": 8.99
+  },
+  {
+    "id": 51,
+    "category": "Outdoor Plants",
+    "name": "Lupine (Lupinus polyphyllus)",
+    "description": "Towering floral spikes crowded with pea-like blossoms in dazzling bicolors above palmately divided leaves. Origin: Western North America. Size: 3–4 feet tall. Care: Full sun, cool summers, sandy acidic soil, avoid hot humid zones.",
+    "price": 7.99
+  },
+  {
+    "id": 52,
+    "category": "Outdoor Plants",
+    "name": "Brunnera 'Jack Frost' (Brunnera macrophylla)",
+    "description": "Heart-shaped leaves overlaid with frosted silver lace and accented by sky-blue forget-me-not sprays. Origin: Caucasus. Size: 12–15 inches tall. Care: Full to partial shade, consistently moist organic soil, morning sun only.",
+    "price": 10.99
+  },
+  {
+    "id": 53,
+    "category": "Outdoor Plants",
+    "name": "Sea Holly (Eryngium planum)",
+    "description": "Striking metallic-blue thistle cones surrounded by prickly, sculptural bracts that shine like steel. Origin: Eastern Europe and Central Asia. Size: 2–3 feet tall. Care: Blazing sun, poor dry gravelly soil, deep taproot resents transplanting.",
+    "price": 8.5
+  },
+  {
+    "id": 54,
+    "category": "Outdoor Plants",
+    "name": "Blanket Flower (Gaillardia x grandiflora)",
+    "description": "Cheerful daisy blooms striped with fiery red centers and sunny yellow tips that flower continuously. Origin: North American lineage. Size: 12–18 inches tall. Care: Full sun, lean sandy dry soil, deadhead to encourage endless blooms.",
+    "price": 7.99
+  },
+  {
+    "id": 55,
+    "category": "Outdoor Plants",
+    "name": "Astilbe (Astilbe chinensis)",
+    "description": "Feathery, plume-like floral spires in jewel tones rising above fern-like woodland foliage. Origin: China and Japan. Size: 18–30 inches tall. Care: Shade to partial shade, rich soil that never dries out, thrives near garden ponds.",
+    "price": 8.99
+  },
+  {
+    "id": 56,
+    "category": "Outdoor Plants",
+    "name": "Creeping Phlox (Phlox subulata)",
+    "description": "Evergreen ground-hugging tapestry that erupts into a dense blanket of pastel star-shaped petals. Origin: Eastern North America. Size: 4–6 inches tall, 2 feet spread. Care: Full sun, dry to medium sandy slopes, shear lightly after spring bloom.",
+    "price": 5.5
+  },
+  {
+    "id": 57,
+    "category": "Outdoor Plants",
+    "name": "Red Hot Poker (Kniphofia uvaria)",
+    "description": "Dramatic torch-like flower spikes transitioning from fiery scarlet at the apex to sunny yellow below. Origin: South Africa. Size: 3–4 feet tall. Care: Full baking sun, well-draining garden soil, crown needs winter drainage to avoid rot.",
+    "price": 9.99
+  },
+  {
+    "id": 58,
+    "category": "Outdoor Plants",
+    "name": "Lamb's Ear (Stachys byzantina)",
+    "description": "Velvety, silver-white felted oval leaves that provide soft tactile groundcover along sunny walkways. Origin: Middle East (Turkey, Armenia). Size: 6–8 inches foliage, 15 inches flowers. Care: Full sun, sharp drainage, keep water off fuzzy leaves.",
+    "price": 6.5
+  },
+  {
+    "id": 59,
+    "category": "Outdoor Plants",
+    "name": "Japanese Anemone (Anemone x hybrida)",
+    "description": "Ethereal saucer-shaped pink or white blossoms floating on tall wiry stems above neat mounded foliage. Origin: Horticultural hybrid (East Asia lineage). Size: 3–4 feet tall. Care: Partial shade to sun, moist humus-rich soil, blooms in late summer.",
+    "price": 9.99
+  },
+  {
+    "id": 60,
+    "category": "Vegetable Plants",
+    "name": "Oca (Oxalis tuberosa)",
+    "description": "Clover-like foliage producing vibrant, jewel-toned edible tubers bursting with crisp lemony taste. Origin: Andean highlands (Peru, Bolivia). Size: 12–18 inches tall. Care: Loose rich soil, short autumn days trigger tuberization, harvest after light frost.",
+    "price": 4.99
+  },
+  {
+    "id": 61,
+    "category": "Vegetable Plants",
+    "name": "Water Spinach (Ipomoea aquatica)",
+    "description": "Fast-growing hollow succulent stems and tender spear leaves prized in Asian stir-fries. Origin: Tropical Southeast Asia. Size: Sprawling vine 2–6 feet. Care: Waterlogged mud or aquatic pond margins, warm heat, full sun, harvest tips often.",
+    "price": 3.5
+  },
+  {
+    "id": 62,
+    "category": "Vegetable Plants",
+    "name": "Samphire (Salicornia europaea)",
+    "description": "Jointed fleshy coastal stems delivering a crisp, natural burst of ocean saltiness when eaten raw. Origin: European coastal marshes. Size: 6–12 inches tall. Care: Wet sandy soil, full sun, periodic watering with mild sea-salt solution.",
+    "price": 4.5
+  },
+  {
+    "id": 63,
+    "category": "Vegetable Plants",
+    "name": "Warrigal Greens (Tetragonia tetragonioides)",
+    "description": "Thick triangular succulent leaves covered in glistening salt bladder cells, a tough spinach substitute. Origin: Australia and New Zealand. Size: Groundcover spreading 2–3 feet. Care: Full sun to part shade, drought tolerant, blanch leaves before consumption.",
+    "price": 4.5
+  },
+  {
+    "id": 64,
+    "category": "Vegetable Plants",
+    "name": "False Banana (Ensete ventricosum)",
+    "description": "Massive architectural pseudostem rich in nutritious starch, serving as an ancient African famine crop. Origin: Ethiopian highlands. Size: 8–15 feet in cultivation. Care: Rich moist soil, abundant sun, shelter from shredding winds, protect from frost.",
+    "price": 16.99
+  },
+  {
+    "id": 65,
+    "category": "Vegetable Plants",
+    "name": "Heirloom Tomato 'Brandywine' (Solanum lycopersicum)",
+    "description": "Potato-leaf heirloom vine yielding large pink beefsteak fruit renowned for rich, sweet old-fashioned flavor. Origin: USA (Amish heritage). Size: Vining indeterminate 6–9 feet. Care: Full sun, sturdy staking, fertile soil, consistent deep watering.",
+    "price": 3.99
+  },
+  {
+    "id": 66,
+    "category": "Vegetable Plants",
+    "name": "Romanesco Broccoli (Brassica oleracea)",
+    "description": "Striking chartreuse heads forming intricate logarithmic spirals with a nutty, tender crunch. Origin: Italy (Rome region). Size: 2–3 feet tall. Care: Cool weather crop, rich organic soil, consistent moisture, full sun.",
+    "price": 3.49
+  },
+  {
+    "id": 67,
+    "category": "Vegetable Plants",
+    "name": "Rainbow Swiss Chard (Beta vulgaris)",
+    "description": "Glossy dark crinkled leaves with brilliant neon stalks in glowing ruby, gold, magenta, and orange. Origin: Mediterranean coast. Size: 18–24 inches tall. Care: Full sun to partial shade, regular moisture, cut-and-come-again harvesting.",
+    "price": 3.25
+  },
+  {
+    "id": 68,
+    "category": "Vegetable Plants",
+    "name": "Kohlrabi (Brassica oleracea var. gongylodes)",
+    "description": "Unusual alien-like swollen stem bulb with arching leaves, offering a crisp, sweet turnip-apple taste. Origin: Northern Europe. Size: 12–15 inches tall. Care: Cool growing conditions, well-tilled fertile soil, harvest when bulb is tennis-ball size.",
+    "price": 3.25
+  },
+  {
+    "id": 69,
+    "category": "Vegetable Plants",
+    "name": "Yardlong Bean (Vigna unguiculata subsp. sesquipedalis)",
+    "description": "Prolific climbing vines producing hanging pencil-thin pods that grow up to three feet long. Origin: Southern China and Southeast Asia. Size: Climbing vine 8–12 feet. Care: High summer heat, sturdy trellis, full sun, harvest pods while slender.",
+    "price": 3.75
+  },
+  {
+    "id": 70,
+    "category": "Vegetable Plants",
+    "name": "Artichoke (Cynara cardunculus var. scolymus)",
+    "description": "Majestic thistle-like perennial with arching silver-grey foliage and delicious edible immature flower buds. Origin: Mediterranean basin. Size: 3–5 feet tall and wide. Care: Full sun, deep fertile well-drained soil, long mild growing season.",
+    "price": 4.5
+  },
+  {
+    "id": 71,
+    "category": "Vegetable Plants",
+    "name": "Bitter Melon (Momordica charantia)",
+    "description": "Slender climber bearing deeply warty emerald gourds with sharp bitter tonic properties. Origin: Tropical India and Southeast Asia. Size: Climbing vine 6–10 feet. Care: Warm tropical temperatures, full sun, strong trellis netting, regular water.",
+    "price": 4.25
+  },
+  {
+    "id": 72,
+    "category": "Vegetable Plants",
+    "name": "Jerusalem Artichoke (Helianthus tuberosus)",
+    "description": "Tall native sunflower relative producing knobby, nutty, prebiotic inulin-rich underground tubers. Origin: Central and Eastern North America. Size: 6–10 feet tall. Care: Full sun, average soil, harvest tubers late fall; highly productive and spreading.",
+    "price": 4.99
+  },
+  {
+    "id": 73,
+    "category": "Vegetable Plants",
+    "name": "Malabar Spinach (Basella alba)",
+    "description": "Heat-loving twining vine with thick succulent oval leaves that thrive when regular spinach bolts. Origin: Tropical Asia. Size: Climbing 6–10 feet. Care: Full sun, warm summer heat, rich moist soil, harvest young tips continuously.",
+    "price": 3.99
+  },
+  {
+    "id": 74,
+    "category": "Vegetable Plants",
+    "name": "Glass Gem Corn (Zea mays)",
+    "description": "Legendary heirloom ornamental flint corn whose kernels sparkle like translucent polished rainbow glass. Origin: Native American heritage (Oklahoma). Size: 6–8 feet tall. Care: Full sun, block planting for wind pollination, fertile soil, deep watering.",
+    "price": 3.5
+  },
+  {
+    "id": 75,
+    "category": "Vegetable Plants",
+    "name": "Lacinato Kale (Brassica oleracea var. acephala)",
+    "description": "Stately dinosaur-skin crinkled blue-green leaves forming palm-tree-like stalks in kitchen gardens. Origin: Tuscany, Italy. Size: 2–3 feet tall. Care: Cool season, frost sweetens leaf flavor, rich compost-amended soil, full sun.",
+    "price": 3.25
+  },
+  {
+    "id": 76,
+    "category": "Vegetable Plants",
+    "name": "Okra 'Clemson Spineless' (Abelmoschus esculentus)",
+    "description": "Hibiscus-like cream flowers yielding tender ridged green seed pods that thicken southern gumbos. Origin: West Africa lineage. Size: 4–6 feet tall. Care: High summer heat, full blazing sun, well-drained soil, pick pods small every 2 days.",
+    "price": 3.75
+  },
+  {
+    "id": 77,
+    "category": "Vegetable Plants",
+    "name": "Belgian Endive (Cichorium intybus)",
+    "description": "Grown for tight, pale torpedo heads forced in dark cellars to produce crisp, elegantly bitter leaves. Origin: Belgium. Size: 12–18 inches tall. Care: Cool climate, deep loose soil, roots dug in autumn and forced in complete darkness.",
+    "price": 3.5
+  },
+  {
+    "id": 78,
+    "category": "Vegetable Plants",
+    "name": "Sweet Potato 'Beauregard' (Ipomoea batatas)",
+    "description": "Lush sprawling vine with heart leaves yielding copper-skinned tubers packed with sweet orange flesh. Origin: Central and South America. Size: Sprawling vine 6–10 feet. Care: 100+ warm frost-free days, loose sandy loam, full sun, moderate moisture.",
+    "price": 4.25
+  },
+  {
+    "id": 79,
+    "category": "Vegetable Plants",
+    "name": "Radicchio 'Treviso' (Cichorium intybus)",
+    "description": "Striking wine-red elongated heads with chalk-white ribs, bringing a crisp bitter tang to salads. Origin: Veneto, Italy. Size: 10–14 inches tall. Care: Cool autumn weather enhances red coloring, fertile moist soil, full sun.",
+    "price": 3.5
+  },
+  {
+    "id": 80,
+    "category": "Vegetable Plants",
+    "name": "Tromboncino Squash (Cucurbita moschata)",
+    "description": "Vigorous Italian climbing heirloom squash producing long curved serpents with sweet, dense flesh. Origin: Liguria, Italy. Size: Vigorous vine 10–15 feet. Care: Heavy trellis support, full sun, warm soil, resistant to squash vine borer.",
+    "price": 3.99
+  },
+  {
+    "id": 81,
+    "category": "Vegetable Plants",
+    "name": "Tomatillo (Physalis philadelphica)",
+    "description": "Bushy nightshade producing tangy green fruits wrapped inside delicate, papery Japanese lantern husks. Origin: Mexico. Size: 3–5 feet tall. Care: Plant in pairs for cross-pollination, full sun, average garden soil, cage for support.",
+    "price": 3.99
+  },
+  {
+    "id": 82,
+    "category": "Vegetable Plants",
+    "name": "Tatsoi (Brassica rapa subsp. narinosa)",
+    "description": "Compact rosette of spoon-shaped glossy dark green leaves boasting a tender, mild mustard flavor. Origin: East Asia (Japan/China). Size: 6–10 inches wide. Care: Highly cold tolerant, cool seasons, rich well-drained soil, full sun to part shade.",
+    "price": 3.25
+  },
+  {
+    "id": 83,
+    "category": "Vegetable Plants",
+    "name": "Chayote (Sechium edule)",
+    "description": "Vigorous perennial climbing vine bearing pear-shaped crisp pale green squashes that absorb herbs. Origin: Mesoamerica (Mexico/Guatemala). Size: Climbing vine 15–30 feet. Care: Warm climate, large sturdy arbor, rich fertile soil, frost-sensitive.",
+    "price": 4.99
+  },
+  {
+    "id": 84,
+    "category": "Vegetable Plants",
+    "name": "Celeriac (Apium graveolens var. rapaceum)",
+    "description": "Rugged, knobby root vegetable that conceals creamy, celery-scented interior flesh perfect for puree. Origin: Mediterranean basin. Size: 12–18 inches tall foliage. Care: Long cool season, continuous deep moisture, fertile loose organic soil.",
+    "price": 3.25
+  },
+  {
+    "id": 85,
+    "category": "Vegetable Plants",
+    "name": "Arugula / Rocket (Eruca vesicaria)",
+    "description": "Fast-growing peppery salad green with oak-leaf lobes, delivering an assertive, mustardy zip. Origin: Mediterranean basin. Size: 6–12 inches tall. Care: Early spring or autumn crop, bolt-prone in heat, moist soil, partial to full sun.",
+    "price": 2.99
+  },
+  {
+    "id": 86,
+    "category": "Vegetable Plants",
+    "name": "Horseradish (Armoracia rusticana)",
+    "description": "Large coarse leaves hiding pungent, sinus-clearing taproots grated for sharp condiments. Origin: Southeastern Europe. Size: 2–3 feet tall. Care: Deep loose soil, full sun to partial shade; contain in beds to prevent spreading.",
+    "price": 4.99
+  },
+  {
+    "id": 87,
+    "category": "Vegetable Plants",
+    "name": "Bok Choy (Brassica rapa subsp. chinensis)",
+    "description": "Crisp juicy porcelain-white stems cupping tender spoon-shaped deep green leaves for quick cooking. Origin: Yangtze River Delta, China. Size: 10–16 inches tall. Care: Cool spring/fall weather, consistently moist soil, rich organic compost.",
+    "price": 3.25
+  },
+  {
+    "id": 88,
+    "category": "Vegetable Plants",
+    "name": "Leek 'King Richard' (Allium porrum)",
+    "description": "Stately blue-green upright foliage forming thick, tender blanched white stems with sweet onion taste. Origin: Mediterranean and Middle East. Size: 18–30 inches tall. Care: Trench or hill soil to blanch stems white, full sun, deep rich soil.",
+    "price": 3.25
+  },
+  {
+    "id": 89,
+    "category": "Vegetable Plants",
+    "name": "Japanese Daikon Radish (Raphanus sativus var. longipinnatus)",
+    "description": "Long cylindrical white winter radish that drills deep into soil, offering crisp juicy mild heat. Origin: East Asia. Size: Roots reach 12–24 inches long. Care: Deep stone-free loose loam, autumn planting, consistent deep moisture.",
+    "price": 2.99
+  },
+  {
+    "id": 90,
+    "category": "Herbs",
+    "name": "Winter Savory (Satureja montana)",
+    "description": "Semi-evergreen subshrub with stiff leaves loaded with peppery thymol oils for robust bean dishes. Origin: Mediterranean basin. Size: 10–16 inches tall. Care: Full sun, gritty alkaline soil, sharp drainage, very drought hardy.",
+    "price": 3.9
+  },
+  {
+    "id": 91,
+    "category": "Herbs",
+    "name": "Vietnamese Coriander (Persicaria odorata)",
+    "description": "Sprawling pointed leaves with dark chevron marks, packing a fiery zesty cilantro-citrus punch. Origin: Southeast Asia. Size: 12–20 inches tall. Care: Wet marshy soil or standing water margins, warm heat, partial shade in hot sun.",
+    "price": 3.9
+  },
+  {
+    "id": 92,
+    "category": "Herbs",
+    "name": "Sweet Woodruff (Galium odoratum)",
+    "description": "Star-shaped foliage whorls and dainty white blooms releasing a scent of freshly mown vanilla hay. Origin: European woodlands. Size: 6–10 inches tall. Care: Full to partial shade, moist organic woodland soil, spreads via rhizomes.",
+    "price": 3.9
+  },
+  {
+    "id": 93,
+    "category": "Herbs",
+    "name": "Dittany of Crete (Origanum dictamnus)",
+    "description": "Woolly round felted leaves producing arching pink hop-like bracts, famed for soothing teas. Origin: Cliffs of Crete (Greece). Size: 6–10 inches tall. Care: Full sun, rocky limestone scree, dry conditions, avoid standing winter moisture.",
+    "price": 4.5
+  },
+  {
+    "id": 94,
+    "category": "Herbs",
+    "name": "Vietnamese Balm (Elsholtzia ciliata)",
+    "description": "Aromatic serrated leaves topped with lilac spikes, brimming with refreshing lemongrass-mint scent. Origin: East Asia. Size: 18–24 inches tall. Care: Full sun to light shade, moist fertile garden soil, harvest fresh tips regularly.",
+    "price": 3.9
+  },
+  {
+    "id": 95,
+    "category": "Herbs",
+    "name": "French Tarragon (Artemisia dracunculus)",
+    "description": "Slender aromatic green leaves carrying an anise-licorice flavor essential to French béarnaise. Origin: Eurasia. Size: 18–24 inches tall. Care: Full sun, well-draining dryish soil, propagate by division, avoid soggy winter roots.",
+    "price": 3.9
+  },
+  {
+    "id": 96,
+    "category": "Herbs",
+    "name": "Holy Basil / Tulsi (Ocimum tenuiflorum)",
+    "description": "Sacred Ayurvedic herb with peppery clove-scented foliage and delicate purple flower whorls. Origin: Indian subcontinent. Size: 18–24 inches tall. Care: Warm sun, rich well-drained soil, regular watering, protect from slightest frost.",
+    "price": 3.9
+  },
+  {
+    "id": 97,
+    "category": "Herbs",
+    "name": "Lemon Verbena (Aloysia citrodora)",
+    "description": "Narrow rough leaves that burst with an intensely pure, sweet lemon perfume when lightly brushed. Origin: South America (Chile, Argentina). Size: 3–6 feet tall. Care: Full sun, free-draining soil, prune in spring, overwinter indoors in frost zones.",
+    "price": 4.25
+  },
+  {
+    "id": 98,
+    "category": "Herbs",
+    "name": "Rosemary 'Tuscan Blue' (Salvia rosmarinus)",
+    "description": "Upright evergreen needle shrub featuring rich piney aromatics and sky-blue culinary blossoms. Origin: Mediterranean cliffs. Size: 3–5 feet tall. Care: Full blazing sun, gravelly fast-draining soil, drought hardy, avoid overwatering.",
+    "price": 4.5
+  },
+  {
+    "id": 99,
+    "category": "Herbs",
+    "name": "Culinary Sage (Salvia officinalis)",
+    "description": "Soft pebbled grey-green velvet leaves carrying a savory, earthy warmth ideal for hearty stuffing. Origin: Northern Mediterranean. Size: 2–3 feet tall and wide. Care: Full sun, well-draining alkaline soil, trim back after flowering.",
+    "price": 3.9
+  },
+  {
+    "id": 100,
+    "category": "Herbs",
+    "name": "Greek Oregano (Origanum vulgare subsp. hirtum)",
+    "description": "Creeping hardy herb with pungent peppery leaves that intensify in flavor when dried for pizza sauces. Origin: Mediterranean mountains. Size: 12–18 inches tall. Care: Full sun, lean rocky dry soil, drought tolerant, shear mid-season.",
+    "price": 3.9
+  },
+  {
+    "id": 101,
+    "category": "Herbs",
+    "name": "Common Thyme (Thymus vulgaris)",
+    "description": "Tiny evergreen aromatic leaflets on woody stems providing an irreplaceable background kitchen note. Origin: Southern Europe. Size: 8–12 inches tall. Care: Full baking sun, gritty dry soil, sharp drainage, prune in early spring.",
+    "price": 3.5
+  },
+  {
+    "id": 102,
+    "category": "Herbs",
+    "name": "Cilantro / Coriander (Coriandrum sativum)",
+    "description": "Delicate bright green parsley-like leaves that impart a crisp, citrusy spark to fresh salsas. Origin: Southern Europe and North Africa. Size: 12–18 inches tall. Care: Cool weather, full sun to partial shade, well-drained soil, sow successionally.",
+    "price": 2.5
+  },
+  {
+    "id": 103,
+    "category": "Herbs",
+    "name": "Sweet Genovese Basil (Ocimum basilicum)",
+    "description": "Tender, convex emerald leaves brimming with sweet spicy fragrance, the backbone of classic pesto. Origin: Tropical Asia and Africa. Size: 18–24 inches tall. Care: Full hot sun, fertile moist well-drained soil, pinch flowers to prolong growth.",
+    "price": 2.5
+  },
+  {
+    "id": 104,
+    "category": "Herbs",
+    "name": "Lovage (Levisticum officinale)",
+    "description": "Towering architectural perennial whose hollow stalks and lush foliage taste like intense sweet celery. Origin: Southern Europe. Size: 4–6 feet tall. Care: Full sun to partial shade, deep rich moist garden soil, very cold hardy.",
+    "price": 3.9
+  },
+  {
+    "id": 105,
+    "category": "Herbs",
+    "name": "Borage (Borago officinalis)",
+    "description": "Bristly herb producing star-shaped azure flowers that carry a crisp, refreshing cucumber flavor. Origin: Mediterranean region. Size: 18–24 inches tall. Care: Full sun, average dryish soil, self-seeds prolifically in gardens.",
+    "price": 3.5
+  },
+  {
+    "id": 106,
+    "category": "Herbs",
+    "name": "Chives (Allium schoenoprasum)",
+    "description": "Clumping tubular green spears topped with lavender puff blossoms, adding mild onion accents. Origin: Northern Hemisphere. Size: 10–15 inches tall. Care: Full sun to part shade, moist fertile soil, divide clumps every 3 years.",
+    "price": 2.99
+  },
+  {
+    "id": 107,
+    "category": "Herbs",
+    "name": "Garlic Chives (Allium tuberosum)",
+    "description": "Flat strap-like foliage producing starry white late-summer flowers with a savory garlic-onion taste. Origin: Southeastern Asia. Size: 12–18 inches tall. Care: Full sun, average well-drained soil, harvest flat leaves continuously.",
+    "price": 3.5
+  },
+  {
+    "id": 108,
+    "category": "Herbs",
+    "name": "Spearmint (Mentha spicata)",
+    "description": "Vigorous pointed-leaf mint brimming with sweet, refreshing menthol suitable for drinks and desserts. Origin: Europe and Southern Asia. Size: 18–24 inches tall. Care: Moist rich soil, sun to part shade; grow in containers to prevent rampant spread.",
+    "price": 3.25
+  },
+  {
+    "id": 109,
+    "category": "Herbs",
+    "name": "Peppermint (Mentha x piperita)",
+    "description": "Dark green reddish-stemmed hybrid herb containing high natural menthol concentrations for herbal teas. Origin: European hybrid. Size: 18–30 inches tall. Care: Wet to moist soil, sun or partial shade; confine to pots to control roots.",
+    "price": 3.25
+  },
+  {
+    "id": 110,
+    "category": "Herbs",
+    "name": "Lemon Balm (Melissa officinalis)",
+    "description": "Serrated bright green foliage that releases an uplifting blast of sweet citrus perfume upon touch. Origin: Southern Europe and Iran. Size: 18–24 inches tall. Care: Full sun to light shade, fertile moist soil, cut back after blooming.",
+    "price": 3.9
+  },
+  {
+    "id": 111,
+    "category": "Herbs",
+    "name": "Epazote (Dysphania ambrosioides)",
+    "description": "Pungent resinous Mexican herb with distinct petroleum-mint aroma, cooked with black beans. Origin: Central and South America. Size: 2–4 feet tall. Care: Full sun, dry to medium poor soil, warm temperatures, pinch flower spikes.",
+    "price": 4.5
+  },
+  {
+    "id": 112,
+    "category": "Herbs",
+    "name": "Mexican Oregano (Lippia graveolens)",
+    "description": "Small woody shrub with intensely aromatic leaves carrying a stronger, citrusy oregano punch. Origin: Mexico and Southwestern USA. Size: 3–5 feet tall. Care: Full hot sun, rocky well-drained soil, drought tolerant, protect from frost.",
+    "price": 4.25
+  },
+  {
+    "id": 113,
+    "category": "Herbs",
+    "name": "Curry Plant (Helichrysum italicum)",
+    "description": "Silvery needle-clad subshrub with mustard-yellow flowers that smells uncannily like savory curry powder. Origin: Mediterranean basin. Size: 18–24 inches tall. Care: Full sun, sharp gritty drainage, lean soil, drought resilient.",
+    "price": 3.9
+  },
+  {
+    "id": 114,
+    "category": "Herbs",
+    "name": "Salad Burnet (Sanguisorba minor)",
+    "description": "Lacy pinnate rosettes whose tender rounded leaves impart a delicate, nutty cucumber flavor. Origin: Western Europe. Size: 12–18 inches tall. Care: Full sun to part shade, chalky well-drained soil, drought-hardy evergreen.",
+    "price": 3.9
+  },
+  {
+    "id": 115,
+    "category": "Herbs",
+    "name": "Angelica (Angelica archangelica)",
+    "description": "Stately architectural biennial with massive umbels and sweet, candied musk-scented celery stalks. Origin: Northern Europe and Greenland. Size: 5–7 feet tall. Care: Cool moist woodland conditions, deep rich organic soil, partial shade.",
+    "price": 4.5
+  },
+  {
+    "id": 116,
+    "category": "Herbs",
+    "name": "Sweet Cicely (Myrrhis odorata)",
+    "description": "Fern-like delicate foliage that smells and tastes of sweet aniseed, naturally sweetening tart fruit dishes. Origin: Central Europe. Size: 2–3 feet tall. Care: Partial to full shade, moist humus-rich soil, very cold hardy.",
+    "price": 4.5
+  },
+  {
+    "id": 117,
+    "category": "Herbs",
+    "name": "Marjoram (Origanum majorana)",
+    "description": "Delicate oval leaves with a sweet, floral, and subtly citrusy warmth milder than standard oregano. Origin: Cyprus and Southern Turkey. Size: 12–18 inches tall. Care: Full sun, warm sandy loam, light watering, treated as annual in cold zones.",
+    "price": 3.5
+  },
+  {
+    "id": 118,
+    "category": "Herbs",
+    "name": "Catmint (Nepeta cataria)",
+    "description": "Grey-green aromatic heart foliage rich in nepetalactone, attracting playful felines and beneficial bees. Origin: Southern Europe and Central Asia. Size: 2–3 feet tall. Care: Full sun to light shade, average dryish soil, cut back to rebloom.",
+    "price": 3.5
+  },
+  {
+    "id": 119,
+    "category": "Herbs",
+    "name": "Shiso / Perilla (Perilla frutescens var. crispa)",
+    "description": "Deep purple or emerald frilly leaves delivering an exotic aroma blending basil, mint, and cumin. Origin: East Asia. Size: 2–3 feet tall. Care: Full sun to partial shade, rich moist garden soil, pinch growing tips.",
+    "price": 3.9
+  },
+  {
+    "id": 120,
+    "category": "Trees and Shrubs",
+    "name": "Dragon's Blood Tree (Dracaena cinnabari)",
+    "description": "Iconic dense mushroom-umbrella canopy perched on a stout trunk that yields deep crimson medicinal sap. Origin: Socotra Island (Yemen). Size: 10–18 feet tall. Care: Full arid sun, rocky gritty mineral soil, very infrequent water, keep warm.",
+    "price": 29.99
+  },
+  {
+    "id": 121,
+    "category": "Trees and Shrubs",
+    "name": "Red Mangrove (Rhizophora mangle)",
+    "description": "Glossy leather foliage propped above tidal waters on dramatic arching stilt roots that filter seawater. Origin: Tropical Americas and West Africa. Size: 3–8 feet in cultivation. Care: Direct sun, submerged roots in brackish or fresh water, mist leaves.",
+    "price": 34.99
+  },
+  {
+    "id": 122,
+    "category": "Trees and Shrubs",
+    "name": "Bristlecone Pine (Pinus longaeva)",
+    "description": "Gnarled, wind-sculpted ancient wood wrapped in dense bottle-brush needle plumes that live for millenia. Origin: Great Basin peaks, USA. Size: 4–15 feet over decades. Care: Full sun, dry dolomite limestone gravel, cold winters, avoid wet feet.",
+    "price": 39.99
+  },
+  {
+    "id": 123,
+    "category": "Trees and Shrubs",
+    "name": "Quiver Tree (Aloidendron dichotomum)",
+    "description": "Golden-barked succulent tree with symmetrical bifurcated branches capped in blue-green rosettes. Origin: Namib Desert. Size: 8–15 feet tall. Care: Full baking sun, deep coarse gravel, minimal watering, sharp winter drought.",
+    "price": 28.5
+  },
+  {
+    "id": 124,
+    "category": "Trees and Shrubs",
+    "name": "Antarctic Beech (Nothofagus moorei)",
+    "description": "Mossy ancient tree whose glossy foliage flushes fiery copper-bronze against primeval mountain mists. Origin: Eastern Australia cloud summits. Size: 12–25 feet in cultivation. Care: Cool shaded mist, acidic moist organic soil, protect from hot wind.",
+    "price": 32.0
+  },
+  {
+    "id": 125,
+    "category": "Trees and Shrubs",
+    "name": "Japanese Maple 'Bloodgood' (Acer palmatum)",
+    "description": "Graceful architectural small tree featuring deeply lobed purple-red leaves that glow scarlet in autumn. Origin: Japan and Korea. Size: 15–20 feet tall and wide. Care: Dappled morning sun, sheltered from harsh wind, moist acidic well-drained soil.",
+    "price": 39.95
+  },
+  {
+    "id": 126,
+    "category": "Trees and Shrubs",
+    "name": "Paper Bark Birch (Betula papyrifera)",
+    "description": "Stately white-trunked tree whose chalky bark peels in parchment sheets, accented by golden fall leaves. Origin: Northern North America. Size: 40–60 feet tall. Care: Full sun to part shade, cool moist soil, thrives in chilly northern zones.",
+    "price": 24.99
+  },
+  {
+    "id": 127,
+    "category": "Trees and Shrubs",
+    "name": "Ginkgo Biloba 'Autumn Gold' (Ginkgo biloba)",
+    "description": "Living fossil boasting distinctive fan-shaped leaves that turn an electric golden yellow in late fall. Origin: China. Size: 35–50 feet tall. Care: Full sun, highly adaptable to urban pollution and clay soil, moderate moisture.",
+    "price": 34.99
+  },
+  {
+    "id": 128,
+    "category": "Trees and Shrubs",
+    "name": "Smokebush 'Royal Purple' (Cotinus coggygria)",
+    "description": "Striking deciduous shrub with rich maroon leaves smothered in airy, cloud-like puffs of pink flower haze. Origin: Southern Europe to Central China. Size: 10–15 feet tall. Care: Full sun brings deepest leaf color, lean well-drained soil.",
+    "price": 22.5
+  },
+  {
+    "id": 129,
+    "category": "Trees and Shrubs",
+    "name": "Oakleaf Hydrangea (Hydrangea quercifolia)",
+    "description": "Handsome woodland shrub with oak-lobed leaves, cone flower panicles, and peeling cinnamon bark. Origin: Southeastern USA. Size: 6–8 feet tall and wide. Care: Partial shade, rich moist well-drained soil, prune after flowering.",
+    "price": 24.99
+  },
+  {
+    "id": 130,
+    "category": "Trees and Shrubs",
+    "name": "Weeping Willow (Salix babylonica)",
+    "description": "Poetic, sweeping canopy of long trailing golden branches that dip gracefully into waterside ponds. Origin: Northern China. Size: 30–40 feet tall and wide. Care: Full sun, abundant water, deep wet or boggy soils along water bodies.",
+    "price": 29.99
+  },
+  {
+    "id": 131,
+    "category": "Trees and Shrubs",
+    "name": "Flowering Dogwood (Cornus florida)",
+    "description": "Beloved understory tree opening magnificent four-petal white or pink bracts before spring foliage. Origin: Eastern North America. Size: 15–25 feet tall. Care: Partial shade, acidic humus-rich soil, regular moisture, mulched root zone.",
+    "price": 32.5
+  },
+  {
+    "id": 132,
+    "category": "Trees and Shrubs",
+    "name": "Crape Myrtle 'Natchez' (Lagerstroemia indica)",
+    "description": "Vibrant summer bloomer covered in snowy white crinkled blossoms, paired with smooth cinnamon bark. Origin: East and Southeast Asia. Size: 20–25 feet tall. Care: Full blazing sun, well-drained soil, drought tolerant once established.",
+    "price": 28.99
+  },
+  {
+    "id": 133,
+    "category": "Trees and Shrubs",
+    "name": "Saucer Magnolia (Magnolia x soulangeana)",
+    "description": "Early spring showstopper displaying massive cup-shaped goblet flowers in flushed pink and white. Origin: French hybrid. Size: 20–25 feet tall. Care: Full sun to partial shade, rich slightly acidic moist soil, shelter from late frost.",
+    "price": 34.99
+  },
+  {
+    "id": 134,
+    "category": "Trees and Shrubs",
+    "name": "Mountain Laurel (Kalmia latifolia)",
+    "description": "Evergreen native shrub bearing intricate, origami-like pale pink bell clusters with purple dots. Origin: Eastern North America. Size: 6–10 feet tall. Care: Acidic cool moist well-drained soil, partial woodland shade, avoid lime soils.",
+    "price": 26.5
+  },
+  {
+    "id": 135,
+    "category": "Trees and Shrubs",
+    "name": "Eastern Redbud (Cercis canadensis)",
+    "description": "Heart-shaped leaves preceded by brilliant magenta pea flowers bursting directly along bare branches. Origin: Eastern North America. Size: 20–30 feet tall. Care: Full sun to light dappled shade, adaptable well-drained garden soil.",
+    "price": 32.5
+  },
+  {
+    "id": 136,
+    "category": "Trees and Shrubs",
+    "name": "Fringe Tree (Chionanthus virginicus)",
+    "description": "Small deciduous tree draped in delicate clouds of fragrant, fleecy white ribbons in late spring. Origin: Southeastern USA. Size: 12–20 feet tall. Care: Full sun to partial shade, moist acidic fertile soil, slow-growing.",
+    "price": 35.0
+  },
+  {
+    "id": 137,
+    "category": "Trees and Shrubs",
+    "name": "Witch Hazel (Hamamelis x intermedia)",
+    "description": "Fragrant winter-blooming shrub adorned with spidery, ribbon-like copper and yellow petals. Origin: Horticultural hybrid. Size: 10–15 feet tall. Care: Full sun to part shade, rich organic moist soil, hardy winter bloomer.",
+    "price": 36.99
+  },
+  {
+    "id": 138,
+    "category": "Trees and Shrubs",
+    "name": "Serviceberry (Amelanchier lamarckii)",
+    "description": "Four-season small tree featuring starry white spring blossoms, sweet purple summer berries, and orange fall foliage. Origin: Eastern North America. Size: 15–25 feet tall. Care: Full sun to light shade, moist fertile soil.",
+    "price": 29.99
+  },
+  {
+    "id": 139,
+    "category": "Trees and Shrubs",
+    "name": "European Beech 'Purpurea' (Fagus sylvatica)",
+    "description": "Magnificent stately specimen tree with smooth steel-grey bark and a dense canopy of copper-purple leaves. Origin: Europe. Size: 50–70 feet tall. Care: Full sun to light shade, deep well-drained loam, avoid compacted soil.",
+    "price": 29.45
+  },
+  {
+    "id": 140,
+    "category": "Trees and Shrubs",
+    "name": "Sweet Bay Magnolia (Magnolia virginiana)",
+    "description": "Glossy green leaves with silvery-white undersides and creamy blossoms that emit a sweet lemon perfume. Origin: Coastal Southeastern USA. Size: 15–25 feet tall. Care: Full sun to partial shade, tolerates wet boggy acidic soils.",
+    "price": 34.99
+  },
+  {
+    "id": 141,
+    "category": "Trees and Shrubs",
+    "name": "Staghorn Sumac (Rhus typhina)",
+    "description": "Velvety antler-like branches and tropical-looking pinnate foliage culminating in scarlet cone spikes. Origin: Eastern North America. Size: 15–25 feet tall. Care: Full sun, poor dry soils, highly drought hardy, spreads by root suckers.",
+    "price": 22.99
+  },
+  {
+    "id": 142,
+    "category": "Trees and Shrubs",
+    "name": "Persian Ironwood (Parrotia persica)",
+    "description": "Spreading tree renowned for peeling mosaic bark and an astonishing kaleidoscopic autumn leaf show. Origin: Northern Iran. Size: 20–35 feet tall. Care: Full sun to light shade, well-draining moist loam, drought tolerant once settled.",
+    "price": 32.5
+  },
+  {
+    "id": 143,
+    "category": "Trees and Shrubs",
+    "name": "Dawn Redwood (Metasequoia glyptostroboides)",
+    "description": "Deciduous conifer once thought extinct, featuring soft feathery needles that glow bronze in fall. Origin: Central China. Size: 50–75 feet tall. Care: Full sun, moist deep fertile soil, loves stream banks and pond margins.",
+    "price": 29.99
+  },
+  {
+    "id": 144,
+    "category": "Trees and Shrubs",
+    "name": "Seven-Son Flower (Heptacodium miconioides)",
+    "description": "Late-summer blooming shrub with fragrant jasmine-like white clusters followed by vivid cherry-red calyces. Origin: China. Size: 15–20 feet tall. Care: Full sun, adaptable to average garden soils, exfoliating light tan bark.",
+    "price": 27.5
+  },
+  {
+    "id": 145,
+    "category": "Trees and Shrubs",
+    "name": "Redvein Enkianthus (Enkianthus campanulatus)",
+    "description": "Upright ericaceous shrub dangling bell-shaped cream flowers etched with fine salmon-pink pinstripes. Origin: Japan. Size: 6–10 feet tall. Care: Acidic moist organic-rich soil, partial shade to morning sun, brilliant red fall foliage.",
+    "price": 28.0
+  },
+  {
+    "id": 146,
+    "category": "Trees and Shrubs",
+    "name": "Blue Spruce (Picea pungens)",
+    "description": "Pyramidal evergreen conifer clothed in stiff, shimmering silver-blue needles with sharp winter presence. Origin: Rocky Mountains, USA. Size: 30–60 feet tall. Care: Full sun, well-drained soil, drought tolerant, thrives in cold dry air.",
+    "price": 29.99
+  },
+  {
+    "id": 147,
+    "category": "Trees and Shrubs",
+    "name": "Coral Bark Maple (Acer palmatum 'Sango-kaku')",
+    "description": "Stunning Japanese maple whose winter twigs and branches glow with brilliant fiery coral-pink bark. Origin: Japan. Size: 15–20 feet tall. Care: Sheltered partial shade, moist acidic soil, protect trunk from harsh winter winds.",
+    "price": 42.5
+  },
+  {
+    "id": 148,
+    "category": "Trees and Shrubs",
+    "name": "Stewartia (Stewartia pseudocamellia)",
+    "description": "All-season beauty featuring camellia-like white summer flowers, flaking mosaic bark, and scarlet fall color. Origin: Japan. Size: 20–30 feet tall. Care: Full sun to part shade, rich acidic moist soil, shelter from baking heat.",
+    "price": 38.0
+  },
+  {
+    "id": 149,
+    "category": "Trees and Shrubs",
+    "name": "Korean Fir 'Silberlocke' (Abies koreana)",
+    "description": "Charming compact fir whose recurved needles reveal gleaming chalk-white undersides and purple cones. Origin: South Korea. Size: 10–15 feet tall. Care: Cool moist acidic soil, full sun to light shade, protect from humid heat.",
+    "price": 36.5
+  },
+  {
+    "id": 150,
+    "category": "Succulents and Cacti",
+    "name": "Living Stone (Lithops julii)",
+    "description": "Subterranean twin leaves mimicking speckled river pebbles with translucent top light windows. Origin: Namibia and South Africa. Size: 1–1.5 inches tall. Care: Blazing sun, 90% mineral grit, withhold water during winter leaf-absorption cycle.",
+    "price": 4.99
+  },
+  {
+    "id": 151,
+    "category": "Succulents and Cacti",
+    "name": "Saguaro Cactus (Carnegiea gigantea)",
+    "description": "Iconic ribbed desert titan with accordion pleats that swell to hold tons of seasonal monsoon rain. Origin: Sonoran Desert (USA/Mexico). Size: Starts slow; up to 30+ feet. Care: Full sun, coarse cactus gravel, minimal water, dry winter.",
+    "price": 18.99
+  },
+  {
+    "id": 152,
+    "category": "Succulents and Cacti",
+    "name": "Welwitschia (Welwitschia mirabilis)",
+    "description": "Bizarre desert survivor producing only two ever-growing strap leaves that shred in Atlantic sea fog. Origin: Namib Desert. Size: 6–12 inches tall, 3 feet spread. Care: Full sun, deep taproot pot, pure pumice/sand, water from base.",
+    "price": 29.99
+  },
+  {
+    "id": 153,
+    "category": "Succulents and Cacti",
+    "name": "Fishhook Cactus (Mammillaria dioica)",
+    "description": "Spiny ribbed stems armed with distinctive chestnut hooked spines that catch animal fur for dispersal. Origin: Baja California (Mexico). Size: 6–10 inches tall. Care: Direct sunlight, gritty potting mix, dry dormancy in winter, light summer water.",
+    "price": 7.5
+  },
+  {
+    "id": 154,
+    "category": "Succulents and Cacti",
+    "name": "Queen of the Night (Selenicereus grandiflorus)",
+    "description": "Climbing epiphytic cactus unfurling huge vanilla-scented blooms that open for just a single night. Origin: Caribbean. Size: Trailing/climbing 6–15 feet. Care: Bright filtered sun, chunky bark mix, water when topsoil dries, warm humidity.",
+    "price": 14.99
+  },
+  {
+    "id": 155,
+    "category": "Succulents and Cacti",
+    "name": "Ghost Plant (Graptopetalum paraguayense)",
+    "description": "Opalescent rosette whose powdery pale blue leaves take on subtle pink-lavender hues in sunshine. Origin: Mexico (Tamaulipas). Size: 6–8 inches tall, sprawling. Care: Full sun to bright shade, fast-draining gritty soil, water when leaves soften.",
+    "price": 4.5
+  },
+  {
+    "id": 156,
+    "category": "Succulents and Cacti",
+    "name": "Golden Barrel Cactus (Echinocactus grusonii)",
+    "description": "Perfect ribbed globe densely armored with luminous golden-yellow spines that glow brilliantly in sun. Origin: Central Mexico. Size: 1–3 feet diameter. Care: Maximum direct sunlight, porous mineral soil, water sparingly in summer, none in winter.",
+    "price": 9.99
+  },
+  {
+    "id": 157,
+    "category": "Succulents and Cacti",
+    "name": "Zebra Haworthia (Haworthiopsis attenuata)",
+    "description": "Stiff upright dark green rosettes heavily embossed with raised horizontal white pearl tubercles. Origin: Eastern Cape, South Africa. Size: 4–6 inches tall. Care: Bright indirect light, well-draining cactus mix, allow soil to dry between waterings.",
+    "price": 4.99
+  },
+  {
+    "id": 158,
+    "category": "Succulents and Cacti",
+    "name": "String of Pearls (Senecio rowleyanus)",
+    "description": "Cascading green thread stems strung with perfect marble-like spherical succulent pea leaves. Origin: Southwest Africa. Size: Trailing 2–3 feet. Care: Bright indirect light with some gentle sun, bottom-water when peas show slight dimples.",
+    "price": 8.99
+  },
+  {
+    "id": 159,
+    "category": "Succulents and Cacti",
+    "name": "Agave 'Blue Glow' (Agave attenuata x ocahui)",
+    "description": "Solitary architectural rosette of chalky-blue leaves glowing with glowing red and gold spineless margins. Origin: Horticultural hybrid. Size: 2 feet tall and wide. Care: Full sun, gritty rocky soil, low water requirements, protect from deep freezes.",
+    "price": 14.99
+  },
+  {
+    "id": 160,
+    "category": "Succulents and Cacti",
+    "name": "Old Man of the Andes (Oreocereus celsianus)",
+    "description": "Upright columnar cactus draped in long shaggy white hairs that protect it from freezing alpine UV rays. Origin: High Andes (Bolivia, Peru). Size: 3–6 feet tall. Care: Direct full sun, gritty cactus mix, deep drainage, cool winter dormancy.",
+    "price": 12.5
+  },
+  {
+    "id": 161,
+    "category": "Succulents and Cacti",
+    "name": "Burro's Tail (Sedum morganianum)",
+    "description": "Dense trailing ropes of plump, tear-shaped blue-green succulent leaves covered in delicate powdery bloom. Origin: Southern Mexico. Size: Trailing 2–4 feet. Care: Bright filtered sun, gritty succulent soil, fragile stems resent excessive touching.",
+    "price": 7.99
+  },
+  {
+    "id": 162,
+    "category": "Succulents and Cacti",
+    "name": "Black Rose Aeonium (Aeonium arboreum 'Zwartkop')",
+    "description": "Stunning architectural stems holding large dinner-plate rosettes of deep glossy black-purple foliage. Origin: Canary Islands lineage. Size: 2–3 feet tall. Care: Full sun to part shade, winter grower, drought-tolerant, dormant in summer heat.",
+    "price": 8.5
+  },
+  {
+    "id": 163,
+    "category": "Succulents and Cacti",
+    "name": "Moonstones (Pachyphytum oviferum)",
+    "description": "Charming cluster of extremely chubby, egg-shaped succulent leaves frosted with lavender-pink farina. Origin: Central Mexico. Size: 4–6 inches tall. Care: High light brings best pastel color, gravelly soil, very water-sensitive.",
+    "price": 5.5
+  },
+  {
+    "id": 164,
+    "category": "Succulents and Cacti",
+    "name": "Bunny Ears Cactus (Opuntia microdasys)",
+    "description": "Flat pad segments studded with dense, fuzzy polkadot clusters of golden glochids resembling bunny ears. Origin: Northern Mexico. Size: 18–24 inches tall. Care: Bright direct sun, porous sandy mix, handle with tongs to avoid tiny prickles.",
+    "price": 6.99
+  },
+  {
+    "id": 165,
+    "category": "Succulents and Cacti",
+    "name": "Pencil Cactus (Euphorbia tirucalli)",
+    "description": "Tangled sculptural mass of smooth green pencil-thin succulent branches flushing orange-red in cold sun. Origin: Tropical and Southern Africa. Size: 4–8 feet indoors. Care: Full sun, gritty soil, highly drought tolerant; toxic milky sap.",
+    "price": 9.99
+  },
+  {
+    "id": 166,
+    "category": "Succulents and Cacti",
+    "name": "Jade Plant (Crassula ovata)",
+    "description": "Thick woody bonsai-like trunk bearing plump, glossy jade-green leaves edged with subtle red borders. Origin: South Africa. Size: 2–4 feet tall. Care: Direct sun, free-draining potting mix, water when leaves lose firmness, cold-hardy to 40°F.",
+    "price": 6.5
+  },
+  {
+    "id": 167,
+    "category": "Succulents and Cacti",
+    "name": "Pincushion Euphorbia (Euphorbia enopla)",
+    "description": "Heavily branched ribbed succulent stems armed with thick, vibrant crimson-red spines that look painted. Origin: South Africa. Size: 12–18 inches tall. Care: Full sun, sharp mineral drainage, water when soil is bone dry, warm room.",
+    "price": 8.5
+  },
+  {
+    "id": 168,
+    "category": "Succulents and Cacti",
+    "name": "Panda Plant (Kalanchoe tomentosa)",
+    "description": "Fuzzy felted silver leaves tipped with adorable chocolate-brown stitched spots along scalloped margins. Origin: Madagascar. Size: 12–18 inches tall. Care: Bright sunny windowsill, well-aerated cactus mix, let soil dry completely between soaks.",
+    "price": 4.99
+  },
+  {
+    "id": 169,
+    "category": "Succulents and Cacti",
+    "name": "Fairy Castle Cactus (Acanthocereus tetragonus)",
+    "description": "Miniature skyscraper formation of hundreds of tiered, ribbed green spires that resemble a fairy-tale fortress. Origin: Central and South America. Size: 12–24 inches tall. Care: Bright indirect to direct morning sun, fast-draining gritty soil.",
+    "price": 8.99
+  },
+  {
+    "id": 170,
+    "category": "Succulents and Cacti",
+    "name": "Lifesaver Plant (Huernia zebrina)",
+    "description": "Low creeping stems bearing bizarre waxy flowers with a raised, glossy burgundy donut ring in the center. Origin: Southern Africa. Size: 4–6 inches tall, creeping. Care: Bright filtered light, coarse porous succulent mix, light moderate watering.",
+    "price": 9.5
+  },
+  {
+    "id": 171,
+    "category": "Succulents and Cacti",
+    "name": "Echeveria 'Lola' (Echeveria lilacina x derenbergii)",
+    "description": "Exquisite bud-shaped rosette formed of soft alabaster leaves flushed with delicate lavender and blush. Origin: Horticultural hybrid. Size: 4–6 inches wide. Care: Direct morning sun, gritty soil, bottom-water to preserve powder farina.",
+    "price": 5.5
+  },
+  {
+    "id": 172,
+    "category": "Succulents and Cacti",
+    "name": "Organ Pipe Cactus (Stenocereus thurberi)",
+    "description": "Magnificent multistemmed desert cactus branching from the base like pipes of a grand church organ. Origin: Sonoran Desert. Size: 6–12 feet in cultivation. Care: Full sun, coarse desert loam, minimal water, warm year-round temperature.",
+    "price": 15.0
+  },
+  {
+    "id": 173,
+    "category": "Succulents and Cacti",
+    "name": "String of Dolphins (Senecio peregrinus)",
+    "description": "Whimsical trailing succulent vines whose curved fleshy green leaves look exactly like leaping dolphins. Origin: Hybrid. Size: Trailing 2–3 feet. Care: Bright indirect sun, gritty soil, water when the tiny dolphins show slight puckering.",
+    "price": 7.99
+  },
+  {
+    "id": 174,
+    "category": "Succulents and Cacti",
+    "name": "Bishop's Cap (Astrophytum myriostigma)",
+    "description": "Spineless, star-shaped ribbed cactus frosted with thousands of white chalk flecks like an ornate bishop's miter. Origin: Highlands of Northern Mexico. Size: 4–8 inches tall. Care: Full sun, mineral-rich gritty cactus compost, keep dry in winter.",
+    "price": 11.5
+  },
+  {
+    "id": 175,
+    "category": "Succulents and Cacti",
+    "name": "Aloe Vera (Aloe barbadensis miller)",
+    "description": "Spotted lance-shaped succulent spears filled with cooling medicinal gel prized for soothing minor burns. Origin: Arabian Peninsula. Size: 18–24 inches tall. Care: Bright indirect sun, sandy succulent mix, water deeply only when soil dries.",
+    "price": 5.99
+  },
+  {
+    "id": 176,
+    "category": "Succulents and Cacti",
+    "name": "Crown of Thorns (Euphorbia milii)",
+    "description": "Woody, heavily spined sprawling stems flowering almost year-round with cheerful ruby-red bracts. Origin: Madagascar. Size: 18–36 inches tall. Care: Abundant bright sun, well-draining soil, drought tolerant, protect from frost.",
+    "price": 12.99
+  },
+  {
+    "id": 177,
+    "category": "Succulents and Cacti",
+    "name": "Paddle Plant (Kalanchoe luciae)",
+    "description": "Broad rounded clamshell leaves stacked in dense rosettes, glowing fiery ruby-red under direct sun. Origin: South Africa. Size: 12–18 inches tall. Care: Full direct sunlight to maintain crimson leaf blush, porous gravelly soil.",
+    "price": 6.99
+  },
+  {
+    "id": 178,
+    "category": "Succulents and Cacti",
+    "name": "Medusa's Head (Euphorbia caput-medusae)",
+    "description": "Central swollen caudex surrounded by a writhing crown of serpent-like succulent arms and yellow blooms. Origin: Coastal South Africa. Size: 6–10 inches tall, 12 inches wide. Care: Full sun, excellent mineral drainage, light watering.",
+    "price": 16.5
+  },
+  {
+    "id": 179,
+    "category": "Succulents and Cacti",
+    "name": "Rat Tail Cactus (Disocactus flagelliformis)",
+    "description": "Pendant spiny trailing stems that dangle over hanging baskets, smothered in vibrant magenta-violet blooms. Origin: Mexico. Size: Trailing 3–5 feet. Care: Bright indirect light with some sun, rich epiphytic cactus mix, moderate watering.",
+    "price": 12.0
+  },
+  {
+    "id": 180,
+    "category": "Air Plants",
+    "name": "Spanish Moss (Tillandsia usneoides)",
+    "description": "Cascades of silvery curly tendrils hanging like ethereal veils, absorbing all moisture from humid air. Origin: SE USA through South America. Size: Trailing 12–36 inches. Care: Bright filtered air, mist or soak in rainwater 2–3 times weekly.",
+    "price": 5.5
+  },
+  {
+    "id": 181,
+    "category": "Air Plants",
+    "name": "Bulbous Air Plant (Tillandsia bulbosa)",
+    "description": "Twisted contorted green tentacles emerging from a smooth purple-green pseudobulb hollowed for ants. Origin: Central and South America. Size: 4–8 inches tall. Care: Filtered light, mist frequently, dry upside-down to prevent bulb rot.",
+    "price": 4.99
+  },
+  {
+    "id": 182,
+    "category": "Air Plants",
+    "name": "Ghost Orchid (Dendrophylax lindenii)",
+    "description": "Leafless marvel of silvery photosynthetic roots that cling to swamp bark and bloom white spectral flowers. Origin: Florida Everglades and Cuba. Size: Root spread 6–12 inches. Care: Mounted on rough bark, high humidity (75%+), dappled shade, mist daily.",
+    "price": 34.0
+  },
+  {
+    "id": 183,
+    "category": "Air Plants",
+    "name": "Ant Plant (Hydnophytum moseleyanum)",
+    "description": "Swollen woody caudex chambered with natural tunnels for symbiotic ants, topped with oval leaves. Origin: Southeast Asia and Australia. Size: 8–14 inches tall. Care: Coarse orchid bark, bright indirect light, high humidity, warm room.",
+    "price": 12.5
+  },
+  {
+    "id": 184,
+    "category": "Air Plants",
+    "name": "Tectorum Air Plant (Tillandsia tectorum)",
+    "description": "Snowball rosette clad in ultra-long feathery trichomes that capture Andean mist and reflect hot sun. Origin: Andes (Peru and Ecuador). Size: 3–6 inches wide. Care: Full sun, brisk air flow, light misting once weekly, never submerge.",
+    "price": 11.99
+  },
+  {
+    "id": 185,
+    "category": "Air Plants",
+    "name": "Sky Plant (Tillandsia ionantha)",
+    "description": "Compact spiky silvery rosette that blushes brilliant crimson-red right before emerging with purple flowers. Origin: Mexico and Central America. Size: 2–3 inches tall. Care: Bright indirect light, dunk or soak in water weekly, dry thoroughly upside down.",
+    "price": 4.5
+  },
+  {
+    "id": 186,
+    "category": "Air Plants",
+    "name": "Giant Air Plant (Tillandsia xerographica)",
+    "description": "Regal king of air plants featuring wide silvery-white curling ribbons that twist into an architectural sphere. Origin: Dry forests of Guatemala and Mexico. Size: 8–18 inches wide. Care: Full bright indirect light, gentle soaks every 2 weeks, shake well.",
+    "price": 16.99
+  },
+  {
+    "id": 187,
+    "category": "Air Plants",
+    "name": "Medusa Air Plant (Tillandsia caput-medusae)",
+    "description": "Snaking serpentine leaves rising from a swollen pseudobulb resembling the mythological snake-haired gorgon. Origin: Central America and Mexico. Size: 6–10 inches tall. Care: Bright indirect light, dunk weekly, shake and dry upside-down completely.",
+    "price": 5.99
+  },
+  {
+    "id": 188,
+    "category": "Air Plants",
+    "name": "Staghorn Fern (Platycerium bifurcatum)",
+    "description": "Dramatic epiphyte sporting shield fronds that clasp bark and arching fertile fronds shaped like stag antlers. Origin: Australia and New Guinea. Size: 2–3 feet wide. Care: Mounted on cedar plaque with sphagnum moss, bright indirect light, soak moss weekly.",
+    "price": 12.99
+  },
+  {
+    "id": 189,
+    "category": "Air Plants",
+    "name": "Bird's Nest Fern (Asplenium nidus)",
+    "description": "Epiphytic rosette of wavy apple-green glossy fronds radiating from a central fibrous fuzzy nest. Origin: Tropical Southeast Asia and Hawaii. Size: 2–3 feet tall. Care: Warm dappled shade, moist potting or bark mix, water soil not the center crown.",
+    "price": 9.99
+  },
+  {
+    "id": 190,
+    "category": "Air Plants",
+    "name": "Shoe-String Orchid (Dendrobium teretifolium)",
+    "description": "Curious epiphyte with thin dangling pencil-like cylindrical leaves that erupt in clouds of white star blooms. Origin: Coastal Eastern Australia. Size: Trailing 18–30 inches. Care: Mounted on cork or tree fern, bright dappled sun, high humidity, warm air.",
+    "price": 22.0
+  },
+  {
+    "id": 191,
+    "category": "Air Plants",
+    "name": "Tillandsia aeranthos",
+    "description": "Stiff spiky dark green rosettes producing stunning neon-pink bracts and deep indigo-violet blossoms. Origin: Southern South America (Argentina, Brazil). Size: 4–6 inches tall. Care: Bright sunny location, soak 1–2 times weekly, hardy to light frost.",
+    "price": 4.99
+  },
+  {
+    "id": 192,
+    "category": "Air Plants",
+    "name": "Tillandsia stricta",
+    "description": "Versatile dense rosette of thin soft green leaves topped with vibrant cotton-candy pink and blue blooms. Origin: South America (Trinidad to Argentina). Size: 4–8 inches tall. Care: Bright indirect light, mist or soak weekly, adaptable and fast-growing.",
+    "price": 4.5
+  },
+  {
+    "id": 193,
+    "category": "Air Plants",
+    "name": "Tillandsia streptophylla",
+    "description": "Known as the Shirley Temple air plant for its whimsical ringlet curls that tighten when thirsty. Origin: Mexico and Central America. Size: 5–8 inches wide. Care: Bright filtered light, dunk weekly, let curls relax when hydrated, dry upside down.",
+    "price": 14.5
+  },
+  {
+    "id": 194,
+    "category": "Air Plants",
+    "name": "Tillandsia funckiana",
+    "description": "Unique quill-like pinecone stem that forms snaking clusters crowned with glowing fiery orange-red flowers. Origin: Venezuela. Size: 3–6 inches long. Care: Bright indirect light, weekly misting or short dip, mount on rustic wood branches.",
+    "price": 5.5
+  },
+  {
+    "id": 195,
+    "category": "Air Plants",
+    "name": "Tillandsia butzii",
+    "description": "Slender spotted green tentacles growing out of a dark green bulb mottled with distinctive purple cheetah spots. Origin: Mexico to Costa Rica. Size: 8–12 inches tall. Care: Shaded indirect light, cool to moderate temperatures, mist often, dry upside-down.",
+    "price": 4.99
+  },
+  {
+    "id": 196,
+    "category": "Air Plants",
+    "name": "Tillandsia magnusiana",
+    "description": "Dainty fuzzy pincushion of delicate silvery-white needle leaves forming a soft, frosted orb. Origin: Mexico and Central America. Size: 3–5 inches wide. Care: Bright filtered sun, good ventilation, mist lightly rather than soak to avoid core rot.",
+    "price": 5.99
+  },
+  {
+    "id": 197,
+    "category": "Air Plants",
+    "name": "Tillandsia capitata 'Peach'",
+    "description": "Wide soft velvety leaves that turn a luscious pastel peach-coral color when preparing to send up bloom spikes. Origin: Mexico and Dominican Republic. Size: 6–10 inches wide. Care: Bright filtered sun enhances peach blush, soak weekly.",
+    "price": 5.99
+  },
+  {
+    "id": 198,
+    "category": "Air Plants",
+    "name": "Tillandsia brachycaulos",
+    "description": "Compact green foliage rosette that transforms completely into an eye-popping electric ruby red when blooming. Origin: Mexico and Central America. Size: 4–6 inches tall. Care: Bright indirect light, weekly bath, shakes dry quickly.",
+    "price": 4.99
+  },
+  {
+    "id": 199,
+    "category": "Air Plants",
+    "name": "Tillandsia duratii",
+    "description": "Large fragrant epiphyte with curling leaf tips that anchor onto desert scrub, bearing lavender scented blooms. Origin: South America (Bolivia, Paraguay). Size: 12–20 inches long. Care: High light, withstands drier conditions, mist twice weekly.",
+    "price": 18.5
+  },
+  {
+    "id": 200,
+    "category": "Air Plants",
+    "name": "Tillandsia fasciculata",
+    "description": "Robust wild pine featuring stiff silvery lance leaves and a towering multi-branched red and yellow flower spike. Origin: Central America and Florida. Size: 10–18 inches tall. Care: Bright filtered light, soak once weekly, excellent air flow.",
+    "price": 6.99
+  },
+  {
+    "id": 201,
+    "category": "Air Plants",
+    "name": "Tillandsia circinata (paucifolia)",
+    "description": "Curving, bulbous silvery air plant with thick leathery tapering leaves that resemble miniature dinosaur horns. Origin: Mexico, Colombia, Florida. Size: 5–8 inches tall. Care: Bright light, loves gentle morning sun, dunk weekly, dry thoroughly.",
+    "price": 5.5
+  },
+  {
+    "id": 202,
+    "category": "Air Plants",
+    "name": "Tillandsia pruinosa",
+    "description": "Spooky deep-forest air plant covered in thick, shaggy woolly trichomes that make it look silver-violet. Origin: Central and South America. Size: 3–5 inches tall. Care: Dappled shade, high humidity, light misting, keep base clean and well-aerated.",
+    "price": 7.99
+  },
+  {
+    "id": 203,
+    "category": "Air Plants",
+    "name": "Tillandsia filifolia",
+    "description": "Ethereal pincushion of gossamer, hair-thin emerald green leaves exploding outward like a botanical firework. Origin: Mexico and Costa Rica. Size: 4–6 inches wide. Care: Medium indirect light, mist frequently to prevent delicate tips from drying out.",
+    "price": 4.99
+  },
+  {
+    "id": 204,
+    "category": "Air Plants",
+    "name": "Tillandsia neglecta",
+    "description": "Tough miniature caulescent species with thick stiff curving leaves that forms cascading clusters and sky-blue flowers. Origin: Coastal Brazil. Size: 2–4 inches tall. Care: Bright light to moderate sun, weekly soaks, rapid clump grower.",
+    "price": 6.5
+  },
+  {
+    "id": 205,
+    "category": "Air Plants",
+    "name": "Tillandsia cacticola",
+    "description": "Silvery lavender rosette that naturally grows epiphytically on desert columnar cacti, bearing pastel violet blooms. Origin: Northern Peru. Size: 6–10 inches wide. Care: Bright indirect sun, excellent air movement, mist 1–2 times weekly.",
+    "price": 12.99
+  },
+  {
+    "id": 206,
+    "category": "Air Plants",
+    "name": "Tillandsia gardneri",
+    "description": "Soft ghost-like rosette of silvery-white down-curving leaves producing a charming nodding pink floral head. Origin: Coastal Brazil. Size: 4–6 inches tall. Care: Dappled shade, mist gently, protect from intense direct heat and baking sun.",
+    "price": 8.99
+  },
+  {
+    "id": 207,
+    "category": "Air Plants",
+    "name": "Tillandsia seleriana",
+    "description": "Huge, armored pseudobulb covered in silver-grey felt, one of the heaviest and most sculptural air plants. Origin: Mexico and Honduras. Size: 6–10 inches tall. Care: Bright indirect sun, dunk lightly rather than deep soak, dry upside-down.",
+    "price": 8.5
+  },
+  {
+    "id": 208,
+    "category": "Air Plants",
+    "name": "Tillandsia paleacea",
+    "description": "Creeping silver stems densely clothed in fuzzy scales, producing lovely fragrant violet flowers. Origin: Arid valleys of Peru and Bolivia. Size: 4–8 inches creeping stem. Care: Full sun to bright light, very drought tolerant, light weekly mist.",
+    "price": 7.5
+  },
+  {
+    "id": 209,
+    "category": "Air Plants",
+    "name": "Tillandsia tricolor",
+    "description": "Sleek pointed dark green leaves with an ebony base, crowned by a glossy lacquer-like tri-colored red, yellow, and green spike. Origin: Mexico and Central America. Size: 8–12 inches tall. Care: Bright indirect light, soak weekly, airy spot.",
+    "price": 4.99
+  }
+]
