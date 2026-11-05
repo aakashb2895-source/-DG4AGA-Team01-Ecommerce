@@ -4,8 +4,7 @@ import "./styles.css";
 
 export const metadata: Metadata = {
   title: "PlantWISE",
-  description: 
-    "Our e-commerce website sells a wide variety of indoor and outdoor plants to plant lovers, homeowners, and beginners looking to create greener, healthier living space.",
+
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
@@ -22,7 +21,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         </header>
         <main>{children}</main>
         <footer>
-          <p>Bringing quality indoor and outdoor plants closer to plant lovers and homeowners.</p>
+
         </footer>
       </body>
     </html>
