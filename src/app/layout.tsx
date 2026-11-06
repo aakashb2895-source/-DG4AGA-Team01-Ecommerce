@@ -16,6 +16,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           <nav aria-label="Main navigation">
             <Link href="/">Home</Link>
             <Link href="/products">Products</Link>
+            <Link href="/ai-search">AI Search</Link>
             <Link href="/login">Sign in</Link>
           </nav>
         </header>
