@@ -48,6 +48,13 @@ export default function LoginPage() {
         <button className="button primary" disabled={busy}>{busy ? "Signing in…" : "Sign in"}</button>
         {message && <p role="status" className="form-message">{message}</p>}
       </form>
+
+      <p>
+  <Link href="/forgot-password">
+    Forgot Password?
+  </Link>
+</p>
+      
     <p>
  Don&apos;t have an account?{" "}
   <Link href="/register">Create Account</Link>
