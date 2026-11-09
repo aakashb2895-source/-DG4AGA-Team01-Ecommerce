@@ -1,3 +1,4 @@
+import Link from "next/link";
 "use client";
 
 import { FormEvent, useState } from "react";
@@ -46,6 +47,10 @@ export default function LoginPage() {
         <button className="button primary" disabled={busy}>{busy ? "Signing in…" : "Sign in"}</button>
         {message && <p role="status" className="form-message">{message}</p>}
       </form>
+    <p>
+  Don't have an account?{" "}
+  <Link href="/register">Create Account</Link>
+</p>
       <p className="task-note"><strong>Team task:</strong> complete registration, sign-out, password reset and account management with appropriate validation and feedback.</p>
     </section>
   );
