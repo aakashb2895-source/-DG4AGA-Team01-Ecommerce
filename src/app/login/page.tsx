@@ -7,28 +7,34 @@ export default function LoginPage() {
   const [message, setMessage] = useState("");
   const [busy, setBusy] = useState(false);
 
-  async function submit(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    setBusy(true);
-    setMessage("");
-    const form = new FormData(event.currentTarget);
-    const email = String(form.get("email") ?? "").trim();
-    const password = String(form.get("password") ?? "");
+ async function submit(event: FormEvent<HTMLFormElement>) {
+  event.preventDefault();
+  setBusy(true);
+  setMessage("");
 
-    try {
-      const supabase = createClient();
-      const { error } = await supabase.auth.signInWithPassword({ email, password });
-      setMessage(
-  error
-   setMessage("Unable to sign in. Please try again later.");
-    : "Signed in successfully."
-);
-    } catch (error) {
-      setMessage(error instanceof Error ? error.message : "Unable to sign in.");
-    } finally {
-      setBusy(false);
-    }
+  const form = new FormData(event.currentTarget);
+  const email = String(form.get("email") ?? "").trim();
+  const password = String(form.get("password") ?? "");
+
+  try {
+    const supabase = createClient();
+    const { error } = await supabase.auth.signInWithPassword({
+      email,
+      password,
+    });
+
+    setMessage(
+      error
+        ? "Unable to sign in. Please check your credentials and try again."
+        : "Signed in successfully."
+    );
+  } catch {
+    setMessage("Unable to sign in. Please try again later.");
+  } finally {
+    setBusy(false);
   }
+}
+  
 
   return (
     <section className="section narrow">
