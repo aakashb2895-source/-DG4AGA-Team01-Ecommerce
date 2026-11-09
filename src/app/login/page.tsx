@@ -49,7 +49,7 @@ export default function LoginPage() {
         {message && <p role="status" className="form-message">{message}</p>}
       </form>
     <p>
-  Don't have an account?{" "}
+ Don&apos;t have an account?{" "}
   <Link href="/register">Create Account</Link>
 </p>
       <p className="task-note"><strong>Team task:</strong> complete registration, sign-out, password reset and account management with appropriate validation and feedback.</p>
