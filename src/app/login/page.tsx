@@ -18,7 +18,11 @@ export default function LoginPage() {
     try {
       const supabase = createClient();
       const { error } = await supabase.auth.signInWithPassword({ email, password });
-      setMessage(error ? error.message : "Signed in. Your team must now design the account journey.");
+      setMessage(
+  error
+   setMessage("Unable to sign in. Please try again later.");
+    : "Signed in successfully."
+);
     } catch (error) {
       setMessage(error instanceof Error ? error.message : "Unable to sign in.");
     } finally {
