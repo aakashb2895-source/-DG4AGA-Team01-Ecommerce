@@ -44,9 +44,13 @@ self.onmessage = async (event) => {
         score: dot(vectors[0], vectors[index + 1]),
       }))
       .sort((a, b) => b.score - a.score)
+      .filter((product) => product.score >= 0.25)
       .slice(0, 3);
     self.postMessage({ type: "result", ranked });
   } catch (error) {
-    self.postMessage({ type: "error", message: error?.message || String(error) });
+    self.postMessage({
+      type: "error",
+      message: error?.message || String(error),
+    });
   }
 };
