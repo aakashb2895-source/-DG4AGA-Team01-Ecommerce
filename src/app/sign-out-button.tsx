@@ -1,0 +1,43 @@
+
+"use client";
+
+import { useState } from "react";
+import { useRouter } from "next/navigation";
+import { createClient } from "@/lib/supabase/client";
+
+export default function SignOutButton() {
+  const router = useRouter();
+  const [busy, setBusy] = useState(false);
+  const [errorMessage, setErrorMessage] = useState("");
+
+  async function handleSignOut() {
+    setBusy(true);
+    setErrorMessage("");
+
+    try {
+      const supabase = createClient();
+      const { error } = await supabase.auth.signOut();
+
+      if (error) {
+        setErrorMessage("Unable to sign out. Please try again.");
+        return;
+      }
+
+      router.push("/login");
+      router.refresh();
+    } catch {
+      setErrorMessage("Something went wrong. Please try again.");
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  return (
+    <>
+      <button type="button" onClick={handleSignOut} disabled={busy}>
+        {busy ? "Signing out..." : "Sign out"}
+      </button>
+      {errorMessage && <span role="alert">{errorMessage}</span>}
+    </>
+  );
+}
