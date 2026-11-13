@@ -28,7 +28,8 @@ export default function ForgotPasswordPage() {
       );
 
       if (error) {
-        setMessage("Unable to send reset email. Please try again.");
+        console.error("Password reset error:", error);
+        setMessage(`Reset error: ${error.message}`);
       } else {
         setMessage(
           "If an account exists for this email, a password reset link will be sent."
