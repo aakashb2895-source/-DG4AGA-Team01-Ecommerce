@@ -1,5 +1,6 @@
 import { createClient } from "@/lib/supabase/server";
 import type { Product } from "@/lib/types";
+import { getProductImage } from "@/lib/product-images";
 
 const fallbackPlantImage =
   "https://gmdjwptcunpirlilxhlz.supabase.co/storage/v1/object/public/indoor%20plants/WhatsApp%20Image%202026-10-30%20at%2010.41.42%20AM.jpeg";
@@ -52,7 +53,11 @@ export default async function ProductsPage() {
           <article className="product" key={product.id}>
             <div className="product-image">
               <img
-                src={product.image_url || fallbackPlantImage}
+               src={getProductImage(
+                product.name,
+                product.category?.name,
+                product.image_url || fallbackPlantImage
+                )}
                   alt={product.name}
                     className="product-photo"
               />
