@@ -92,9 +92,10 @@ export default async function RootLayout({
                 </Link>
               )}
 
-              <Link href="/wishlist">
-                ♡ Wishlist
-              </Link>
+             <Link href="/wishlist" className="header-wishlist-link">
+  <span className="header-wishlist-heart">♡</span>
+  <span>Wishlist</span>
+</Link>
 
               <CartHeader />
             </nav>

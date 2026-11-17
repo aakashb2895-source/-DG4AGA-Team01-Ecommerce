@@ -10,7 +10,10 @@ const fallbackPlantImage =
   "https://gmdjwptcunpirlilxhlz.supabase.co/storage/v1/object/public/indoor%20plants/WhatsApp%20Image%202026-10-30%20at%2010.41.42%20AM.jpeg";
 
 type ProductsPageProps = {
-  searchParams: Promise<{ q?: string | string[] }>;
+  searchParams: Promise<{
+    q?: string | string[];
+    category?: string | string[];
+  }>;
 };
 
 export default async function ProductsPage({
@@ -20,6 +23,11 @@ export default async function ProductsPage({
 
   const searchTerm =
     typeof params.q === "string" ? params.q.trim() : "";
+
+  const selectedCategory =
+    typeof params.category === "string"
+      ? params.category.trim()
+      : "";
 
   const supabase = await createClient();
 
@@ -32,12 +40,18 @@ export default async function ProductsPage({
     let query = supabase
       .from("products")
       .select(
-        "id,name,description,price,stock_quantity,image_url,category:categories(name)"
+        "id,name,description,price,stock_quantity,image_url,category:categories!inner(name)"
       )
       .eq("is_active", true);
 
+    // Filter products by plant name
     if (searchTerm) {
       query = query.ilike("name", `%${searchTerm}%`);
+    }
+
+    // Filter products by category
+    if (selectedCategory) {
+      query = query.eq("categories.name", selectedCategory);
     }
 
     const { data, error } = await query.order("name");
@@ -50,26 +64,30 @@ export default async function ProductsPage({
     }
   }
 
+  const pageTitle = selectedCategory
+    ? selectedCategory
+    : searchTerm
+      ? `Search results for "${searchTerm}"`
+      : "All Plants";
+
+  const hasFilters = Boolean(searchTerm || selectedCategory);
+
   return (
     <section className="section">
       <span className="eyebrow">PlantWISE catalogue</span>
 
-      <h1>
-        {searchTerm
-          ? `Search results for "${searchTerm}"`
-          : "All Plants"}
-      </h1>
+      <h1>{pageTitle}</h1>
 
-      {searchTerm && (
+      {hasFilters && (
         <p>
           {products.length}{" "}
           {products.length === 1 ? "product" : "products"} found
         </p>
       )}
 
-      {searchTerm && (
+      {hasFilters && (
         <Link href="/products" className="clear-search">
-          Clear search — View all plants
+          Clear filters — View all plants
         </Link>
       )}
 
@@ -81,78 +99,75 @@ export default async function ProductsPage({
 
       {!errorMessage && products.length === 0 && (
         <p className="setup">
-          {searchTerm
-            ? "No plants found. Try a different plant name."
-            : "No products available at the moment."}
+          {selectedCategory
+            ? "No plants found in this category."
+            : searchTerm
+              ? "No plants found. Try a different plant name."
+              : "No products available at the moment."}
         </p>
       )}
 
       <div className="grid products">
-        {products.map((product) => (
-          <article className="product" key={product.id}>
-            <div className="product-image">
+        {products.map((product) => {
+          const categoryName =
+            product.category?.name ?? "Uncategorised";
 
-<WishlistButton
-  product={{
-    id: product.id,
-    name: product.name,
-    price: Number(product.price),
-    category: product.category?.name ?? "Uncategorised",
-    image: getProductImage(
-      product.name,
-      product.category?.name,
-      product.image_url || fallbackPlantImage
-    ),
-  }}
-/>
+          const productImage = getProductImage(
+            product.name,
+            product.category?.name,
+            product.image_url || fallbackPlantImage
+          );
 
-              <img
-                src={getProductImage(
-                  product.name,
-                  product.category?.name,
-                  product.image_url || fallbackPlantImage
-                )}
-                alt={product.name}
-                className="product-photo"
+          return (
+            <article className="product" key={product.id}>
+              <div className="product-image">
+                <WishlistButton
+                  product={{
+                    id: product.id,
+                    name: product.name,
+                    price: Number(product.price),
+                    category: categoryName,
+                    image: productImage,
+                  }}
+                />
+
+                <img
+                  src={productImage}
+                  alt={product.name}
+                  className="product-photo"
+                />
+              </div>
+
+              <span>{categoryName}</span>
+
+              <h2>{product.name}</h2>
+              <p>{product.description}</p>
+
+              <div className="product-meta">
+                <strong>
+                  £{Number(product.price).toFixed(2)}
+                </strong>
+
+                <small>
+                  {product.stock_quantity > 0
+                    ? `${product.stock_quantity} in stock`
+                    : "Out of stock"}
+                </small>
+              </div>
+
+              <AddToCartButton
+                product={{
+                  id: product.id,
+                  name: product.name,
+                  price: Number(product.price),
+                  category: categoryName,
+                  stock_quantity: product.stock_quantity,
+                  image: productImage,
+                }}
               />
-            </div>
-
-            <span>
-              {product.category?.name ?? "Uncategorised"}
-            </span>
-
-            <h2>{product.name}</h2>
-            <p>{product.description}</p>
-
-            <div className="product-meta">
-              <strong>
-                £{Number(product.price).toFixed(2)}
-              </strong>
-
-              <small>
-                {product.stock_quantity > 0
-                  ? `${product.stock_quantity} in stock`
-                  : "Out of stock"}
-              </small>
-            </div>
-
-<AddToCartButton
-  product={{
-    id: product.id,
-    name: product.name,
-    price: Number(product.price),
-    category: product.category?.name ?? "Uncategorised",
-    stock_quantity: product.stock_quantity,
-    image: getProductImage(
-      product.name,
-      product.category?.name,
-      product.image_url || fallbackPlantImage
-    ),
-  }}
-/>
-
-          </article>
-        ))}
+            </article>
+          );
+        })}
       </div>
     </section>
   );

@@ -1,6 +1,7 @@
 
 import Link from "next/link";
 import { Truck, Sprout, ShieldCheck, Sparkles, ArrowRight } from "lucide-react";
+import ShopByCategory from "./shop-by-category";
 
 export default function Home() {
   return (
@@ -97,6 +98,29 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+{/* PlantWISE Promotional Video */}
+<section className="home-video-section">
+  <div className="home-video-container">
+    <video
+      className="home-promo-video"
+      autoPlay
+      loop
+      muted
+      playsInline
+      preload="metadata"
+      aria-label="PlantWISE promotional video"
+    >
+      <source
+        src="/images/Front%20page/Plantwise_video.mp4"
+        type="video/mp4"
+      />
+      Your browser does not support HTML5 video.
+    </video>
+  </div>
+</section>
+{/* Shop by Category */}
+<ShopByCategory />
     </>
   );
 }
