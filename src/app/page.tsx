@@ -1,78 +1,104 @@
 
 import Link from "next/link";
+import { Truck, Sprout, ShieldCheck, Sparkles, ArrowRight } from "lucide-react";
 
 export default function Home() {
   return (
     <>
-      <section className="hero">
-        <div>
-          <span className="eyebrow">PlantWISE</span>
-          <h1>Find the right plants for your space.</h1>
+      {/* Main Hero Banner */}
+      <section className="home-hero">
+        <div className="home-hero-content">
+
+          {/* PlantWISE Brand */}
+          <div className="home-hero-brand">
+  <span>PlantWISE</span>
+  <img
+    src="/images/Front%20page/plantwise-leaf.png"
+    alt=""
+    className="home-hero-brand-icon"
+  />
+</div>
+
+          {/* Main Heading */}
+          <h1>
+            Find the right
+            <br />
+            plants for <span>your space</span>
+          </h1>
+
+          {/* Description */}
           <p>
-            Discover affordable, healthy plants for your home, office and
-            garden, with helpful recommendations and plant care guidance.
+            Discover affordable, healthy plants for your home,
+            office and garden, with AI-powered recommendations
+            and expert care guidance.
           </p>
-          <div className="actions">
-            <Link className="button primary" href="/products">
-              View sample catalogue
-            </Link>
-            <a
-              className="button secondary"
-              href="https://github.com"
-              target="_blank"
-              rel="noreferrer"
+
+          {/* Hero Buttons */}
+          <div className="home-hero-actions">
+            <Link
+              href="/ai-search"
+              className="home-hero-primary"
             >
-              Open GitHub
-            </a>
+              <Sparkles size={19} strokeWidth={2} aria-hidden="true" />
+              <span>Try AI Plant Search</span>
+              <ArrowRight size={20} strokeWidth={2} aria-hidden="true" />
+            </Link>
+
+            <Link
+              href="/products"
+              className="home-hero-secondary"
+            >
+              Shop Plants
+            </Link>
+          </div>
+
+          {/* Benefits */}
+          <div className="home-hero-benefits">
+
+            {/* UK Delivery */}
+            <div className="home-hero-benefit">
+              <Truck
+                size={32}
+                strokeWidth={1.8}
+                aria-hidden="true"
+              />
+              <div>
+                <strong>UK Delivery</strong>
+                <small>Fast &amp; reliable</small>
+              </div>
+            </div>
+
+            {/* Sustainable */}
+            <div className="home-hero-benefit">
+              <Sprout
+                size={32}
+                strokeWidth={1.8}
+                aria-hidden="true"
+              />
+              <div>
+                <strong>Sustainable</strong>
+                <small>Greener choices</small>
+              </div>
+            </div>
+
+            {/* Quality Plants */}
+            <div className="home-hero-benefit">
+              <ShieldCheck
+                size={32}
+                strokeWidth={1.8}
+                aria-hidden="true"
+              />
+              <div>
+                <strong>Quality plants</strong>
+                <small>Healthy &amp; fresh</small>
+              </div>
+            </div>
+
           </div>
         </div>
-
-        <div className="hero-card" aria-label="Project priorities">
-          <strong>Build for evidence</strong>
-          <ul>
-            <li>Secure and role-aware</li>
-            <li>Usable and accessible</li>
-            <li>Reliable and tested</li>
-            <li>Deployed and assessable</li>
-          </ul>
-        </div>
-      </section>
-
-      <section className="section">
-        <span className="eyebrow">Your first decisions</span>
-        <h2>Do not begin with colours and products.</h2>
-        <div className="grid three">
-          <article className="card">
-            <span>01</span>
-            <h3>Need</h3>
-            <p>
-              Who experiences a credible problem, and why does it matter?
-            </p>
-          </article>
-          <article className="card">
-            <span>02</span>
-            <h3>Value</h3>
-            <p>
-              How will the platform improve the existing customer or
-              operational journey?
-            </p>
-          </article>
-          <article className="card">
-            <span>03</span>
-            <h3>Evidence</h3>
-            <p>
-              How will your team demonstrate quality, decisions and individual
-              contribution?
-            </p>
-          </article>
-        </div>
-      </section>
-
-      <section className="notice">
-        <strong>Intentionally incomplete:</strong> basket, checkout, orders,
-        returns, reviews, inventory rules, administrator tools and any
-        AI-enabled extension are not implemented for you.
       </section>
     </>
   );
 }
+
+
