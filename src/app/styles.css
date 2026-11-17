@@ -1607,6 +1607,502 @@
   }
 }
 
+/* =========================================
+   PlantWISE - AI Search Page
+   ========================================= */
+
+.ai-page {
+  width: 100%;
+  background: #ffffff;
+  padding-bottom: 60px;
+}
+
+/* =========================================
+   AI Hero Banner
+   ========================================= */
+
+.ai-hero {
+  position: relative;
+  width: calc(100% - 48px);
+  max-width: 1500px;
+  min-height: 380px;
+  margin: 12px auto 0;
+  border-radius: 20px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  background-image:
+    linear-gradient(
+      90deg,
+      rgba(244, 249, 241, 0.96) 0%,
+      rgba(244, 249, 241, 0.88) 35%,
+      rgba(244, 249, 241, 0.12) 75%
+    ),
+    url("/images/Front%20page/ai-background.png");
+  background-size: cover;
+  background-position: center;
+}
+
+.ai-hero-inner {
+  width: 100%;
+  padding: 45px 65px;
+  box-sizing: border-box;
+}
+
+.ai-hero-content {
+  max-width: 590px;
+}
+
+.ai-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #176b42;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.ai-hero h1 {
+  margin: 18px 0;
+  color: #173f2c;
+  font-size: clamp(32px, 3.6vw, 54px);
+  font-weight: 800;
+  line-height: 1.12;
+}
+
+.ai-hero h1 span {
+  color: #25814b;
+}
+
+.ai-hero-content > p {
+  max-width: 510px;
+  color: #435a4a;
+  font-size: 17px;
+  line-height: 1.7;
+}
+
+.ai-hero-benefits {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  margin-top: 25px;
+}
+
+.ai-hero-benefits span {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: #285a3c;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+/* =========================================
+   AI Search Card
+   Same width as Hero Banner
+   ========================================= */
+
+.ai-search-section {
+  width: calc(100% - 48px);
+  max-width: 1500px;
+  margin: 20px auto 0;
+  box-sizing: border-box;
+}
+
+.ai-search-card {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 40px 44px;
+  box-sizing: border-box;
+  background: #ffffff;
+  border: 1px solid #e0e8dc;
+  border-radius: 20px;
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.05);
+}
+
+.ai-search-heading {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 22px;
+  color: #206b48;
+}
+
+.ai-search-heading h2 {
+  margin: 0 0 6px;
+  color: #173f2c;
+  font-size: 24px;
+}
+
+.ai-search-heading p {
+  margin: 0;
+  color: #68786c;
+  font-size: 14px;
+}
+
+.ai-search-label {
+  display: block;
+  margin-bottom: 10px;
+  color: #173f2c;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.ai-search-textarea {
+  display: block;
+  width: 100%;
+  min-height: 120px;
+  padding: 16px;
+  box-sizing: border-box;
+  border: 1px solid #cbd8cd;
+  border-radius: 12px;
+  background: #fbfcfa;
+  color: #173f2c;
+  font-family: inherit;
+  font-size: 16px;
+  line-height: 1.6;
+  resize: vertical;
+}
+
+.ai-search-textarea:focus-visible {
+  outline: 3px solid #8bc4a0;
+  outline-offset: 2px;
+  border-color: #206b48;
+}
+
+.ai-search-help {
+  margin: 9px 0 20px;
+  color: #68786c;
+  font-size: 13px;
+}
+
+.ai-suggestions > span {
+  display: block;
+  margin-bottom: 11px;
+  color: #4c6354;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.ai-suggestions-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+}
+
+.ai-suggestions-list button {
+  padding: 9px 14px;
+  border: 1px solid #d9e6d9;
+  border-radius: 30px;
+  background: #f4f8f1;
+  color: #206b48;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.ai-suggestions-list button:hover:not(:disabled) {
+  background: #e7f1e5;
+  border-color: #a9c7ac;
+}
+
+.ai-search-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-width: 225px;
+  min-height: 50px;
+  margin-top: 24px;
+  padding: 12px 24px;
+  border: none;
+  border-radius: 10px;
+  background: #206b48;
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.ai-search-button:hover:not(:disabled) {
+  background: #185637;
+}
+
+.ai-search-button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.ai-search-button:focus-visible,
+.ai-suggestions-list button:focus-visible {
+  outline: 3px solid #8bc4a0;
+  outline-offset: 3px;
+}
+
+.ai-loading {
+  margin-top: 22px;
+  padding: 18px;
+  border-radius: 12px;
+  background: #f0f7ef;
+  color: #173f2c;
+}
+
+.ai-loading p {
+  margin: 10px 0;
+  font-size: 14px;
+}
+
+.ai-loading small {
+  color: #68786c;
+}
+
+.ai-progress-track {
+  width: 100%;
+  height: 10px;
+  margin-top: 14px;
+  overflow: hidden;
+  border-radius: 10px;
+  background: #dce8dc;
+}
+
+.ai-progress-fill {
+  height: 100%;
+  border-radius: 10px;
+  background: #206b48;
+  transition: width 0.3s ease;
+}
+
+.ai-status {
+  margin: 18px 0 0;
+  color: #176b42;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+/* =========================================
+   AI Results
+   ========================================= */
+
+.ai-results-section {
+  width: calc(100% - 48px);
+  max-width: 1500px;
+  margin: 45px auto 0;
+}
+
+.ai-results-eyebrow {
+  color: #25814b;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.ai-results-heading h2 {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin: 10px 0;
+  color: #173f2c;
+  font-size: 26px;
+}
+
+.ai-results-heading > div > p {
+  margin: 0 0 20px;
+  color: #68786c;
+  font-size: 14px;
+}
+
+.ai-results-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.ai-result-card {
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid #e2e9df;
+  border-radius: 14px;
+  background: #ffffff;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.035);
+}
+
+.ai-result-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 14px 16px;
+  background: #f4f8f1;
+}
+
+.ai-result-rank {
+  color: #4c6354;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.ai-result-score {
+  padding: 6px 10px;
+  border-radius: 20px;
+  background: #e2f2e3;
+  color: #176b42;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.ai-result-info {
+  padding: 20px 16px;
+}
+
+.ai-result-info h3 {
+  margin: 0 0 12px;
+  color: #173f2c;
+  font-size: 19px;
+  line-height: 1.4;
+}
+
+.ai-result-info strong {
+  color: #176b42;
+  font-size: 20px;
+}
+
+.ai-result-info p {
+  margin: 14px 0 0;
+  color: #526456;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+/* =========================================
+   AI Result Product Photos and Links
+   ========================================= */
+
+.ai-result-product-link {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+}
+
+.ai-result-image {
+  width: 100%;
+  height: 220px;
+  overflow: hidden;
+  background: #f8f8f5;
+}
+
+.ai-result-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transition: transform 0.25s ease;
+}
+
+.ai-result-product-link:hover .ai-result-image img {
+  transform: scale(1.04);
+}
+
+.ai-result-product-link:hover h3 {
+  color: #176b42;
+}
+
+.ai-view-product {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 16px;
+  color: #176b42;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.ai-product-unavailable {
+  display: block;
+  margin-top: 15px;
+  color: #69786d;
+  font-size: 12px;
+}
+
+/* =========================================
+   Tablet
+   ========================================= */
+
+@media (max-width: 900px) {
+  .ai-hero-inner {
+    padding: 35px;
+  }
+
+  .ai-results-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* =========================================
+   Mobile
+   ========================================= */
+
+@media (max-width: 600px) {
+  .ai-page {
+    padding-bottom: 30px;
+  }
+
+  .ai-hero,
+  .ai-search-section,
+  .ai-results-section {
+    width: calc(100% - 24px);
+  }
+
+  .ai-hero {
+    min-height: 340px;
+    border-radius: 14px;
+    background-position: 60% center;
+  }
+
+  .ai-hero-inner {
+    padding: 25px 20px;
+  }
+
+  .ai-hero h1 {
+    font-size: 34px;
+  }
+
+  .ai-hero-content > p {
+    font-size: 14px;
+  }
+
+  .ai-hero-benefits {
+    gap: 10px;
+  }
+
+  .ai-search-card {
+    padding: 20px 16px;
+    border-radius: 14px;
+  }
+
+  .ai-search-heading h2 {
+    font-size: 20px;
+  }
+
+  .ai-search-button {
+    width: 100%;
+  }
+
+  .ai-results-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .ai-result-image {
+    height: 190px;
+  }
+}
+
+
+
 
 
 
