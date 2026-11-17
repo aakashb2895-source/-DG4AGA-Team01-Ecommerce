@@ -1,75 +1,89 @@
 
+import Link from "next/link";
 import { createClient } from "@/lib/supabase/server";
 import type { Product } from "@/lib/types";
 import { getProductImage } from "@/lib/product-images";
+import WishlistButton from "@/app/wishlist-button";
+import AddToCartButton from "@/app/add-to-cart-button";
 
 const fallbackPlantImage =
   "https://gmdjwptcunpirlilxhlz.supabase.co/storage/v1/object/public/indoor%20plants/WhatsApp%20Image%202026-10-30%20at%2010.41.42%20AM.jpeg";
 
-const demoProducts: Product[] = [
-  {
-    id: "demo-1",
-    name: "Example product",
-    description: "A beautiful indoor plant for your home.",
-    price: 12,
-    stock_quantity: 8,
-    image_url: fallbackPlantImage,
-    category: { name: "Indoor Plants" },
-  },
-  {
-    id: "demo-2",
-    name: "Second example",
-    description: "Bring greenery into your living space.",
-    price: 24,
-    stock_quantity: 2,
-    image_url: fallbackPlantImage,
-    category: { name: "Indoor Plants" },
-  },
-];
+type ProductsPageProps = {
+  searchParams: Promise<{ q?: string | string[] }>;
+};
 
-export default async function ProductsPage() {
+export default async function ProductsPage({
+  searchParams,
+}: ProductsPageProps) {
+  const params = await searchParams;
+
+  const searchTerm =
+    typeof params.q === "string" ? params.q.trim() : "";
+
   const supabase = await createClient();
 
-  let products: Product[] = demoProducts;
-  let setupMode = true;
+  let products: Product[] = [];
+  let errorMessage = "";
 
-  if (supabase) {
-    const { data, error } = await supabase
+  if (!supabase) {
+    errorMessage = "Supabase is not connected.";
+  } else {
+    let query = supabase
       .from("products")
       .select(
         "id,name,description,price,stock_quantity,image_url,category:categories(name)"
       )
-      .eq("is_active", true)
-      .order("name");
+      .eq("is_active", true);
+
+    if (searchTerm) {
+      query = query.ilike("name", `%${searchTerm}%`);
+    }
+
+    const { data, error } = await query.order("name");
 
     if (error) {
-      console.error("Supabase products error:", {
-        message: error.message,
-        code: error.code,
-        details: error.details,
-        hint: error.hint,
-      });
-    } else if (data) {
-      console.log("Products loaded:", data.length);
-
-      products = data as unknown as Product[];
-      setupMode = false;
+      console.log("Supabase products error:", error.message);
+      errorMessage = "Unable to load products. Please try again.";
+    } else {
+      products = (data ?? []) as unknown as Product[];
     }
-  } else {
-    console.error(
-      "Supabase client not created. Check environment variables."
-    );
   }
 
   return (
     <section className="section">
-      <span className="eyebrow">Sample catalogue</span>
+      <span className="eyebrow">PlantWISE catalogue</span>
 
-      <h1>Products</h1>
+      <h1>
+        {searchTerm
+          ? `Search results for "${searchTerm}"`
+          : "All Plants"}
+      </h1>
 
-      {setupMode && (
+      {searchTerm && (
+        <p>
+          {products.length}{" "}
+          {products.length === 1 ? "product" : "products"} found
+        </p>
+      )}
+
+      {searchTerm && (
+        <Link href="/products" className="clear-search">
+          Clear search — View all plants
+        </Link>
+      )}
+
+      {errorMessage && (
+        <p className="setup" role="alert">
+          {errorMessage}
+        </p>
+      )}
+
+      {!errorMessage && products.length === 0 && (
         <p className="setup">
-          Setup mode: connect Supabase to replace this temporary data.
+          {searchTerm
+            ? "No plants found. Try a different plant name."
+            : "No products available at the moment."}
         </p>
       )}
 
@@ -77,6 +91,21 @@ export default async function ProductsPage() {
         {products.map((product) => (
           <article className="product" key={product.id}>
             <div className="product-image">
+
+<WishlistButton
+  product={{
+    id: product.id,
+    name: product.name,
+    price: Number(product.price),
+    category: product.category?.name ?? "Uncategorised",
+    image: getProductImage(
+      product.name,
+      product.category?.name,
+      product.image_url || fallbackPlantImage
+    ),
+  }}
+/>
+
               <img
                 src={getProductImage(
                   product.name,
@@ -93,7 +122,6 @@ export default async function ProductsPage() {
             </span>
 
             <h2>{product.name}</h2>
-
             <p>{product.description}</p>
 
             <div className="product-meta">
@@ -107,14 +135,26 @@ export default async function ProductsPage() {
                   : "Out of stock"}
               </small>
             </div>
+
+<AddToCartButton
+  product={{
+    id: product.id,
+    name: product.name,
+    price: Number(product.price),
+    category: product.category?.name ?? "Uncategorised",
+    stock_quantity: product.stock_quantity,
+    image: getProductImage(
+      product.name,
+      product.category?.name,
+      product.image_url || fallbackPlantImage
+    ),
+  }}
+/>
+
           </article>
         ))}
       </div>
-
-      <p className="task-note">
-        <strong>Team task:</strong> implement justified search,
-        category and price filtering. Do not copy an unverified solution.
-      </p>
     </section>
   );
 }
+
