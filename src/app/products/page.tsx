@@ -131,17 +131,26 @@ export default async function ProductsPage({
                   }}
                 />
 
-                <img
-                  src={productImage}
-                  alt={product.name}
-                  className="product-photo"
-                />
+                <Link href={`/products/${product.id}`}>
+  <img
+    src={productImage}
+    alt={product.name}
+    className="product-photo"
+  />
+</Link>
               </div>
 
               <span>{categoryName}</span>
 
-              <h2>{product.name}</h2>
-              <p>{product.description}</p>
+              <h2>
+  <Link
+    href={`/products/${product.id}`}
+    className="product-name-link"
+  >
+    {product.name}
+  </Link>
+</h2>
+              
 
               <div className="product-meta">
                 <strong>

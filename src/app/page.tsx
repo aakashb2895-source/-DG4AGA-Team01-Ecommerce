@@ -2,6 +2,7 @@
 import Link from "next/link";
 import { Truck, Sprout, ShieldCheck, Sparkles, ArrowRight } from "lucide-react";
 import ShopByCategory from "./shop-by-category";
+import TrendingPlants from "./trending-plants";
 
 export default function Home() {
   return (
@@ -121,6 +122,9 @@ export default function Home() {
 </section>
 {/* Shop by Category */}
 <ShopByCategory />
+
+{/* Trending Plants */}
+<TrendingPlants />
     </>
   );
 }

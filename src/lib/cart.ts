@@ -20,7 +20,9 @@ export function getCart(): CartProduct[] {
     const saved = localStorage.getItem(STORAGE_KEY);
     const parsed: unknown = saved ? JSON.parse(saved) : [];
 
-    return Array.isArray(parsed) ? parsed as CartProduct[] : [];
+    return Array.isArray(parsed)
+      ? (parsed as CartProduct[])
+      : [];
   } catch {
     return [];
   }
@@ -31,26 +33,52 @@ function saveCart(items: CartProduct[]) {
   window.dispatchEvent(new Event("cart-updated"));
 }
 
-export function addToCart(product: CartProductInput): boolean {
-  if (product.stock_quantity <= 0) return false;
+// Add one or multiple products to the basket
+export function addToCart(
+  product: CartProductInput,
+  quantity: number = 1
+): boolean {
+  if (
+    !Number.isInteger(quantity) ||
+    quantity < 1 ||
+    product.stock_quantity <= 0
+  ) {
+    return false;
+  }
 
   const items = getCart();
-  const existing = items.find((item) => item.id === product.id);
+  const existing = items.find(
+    (item) => item.id === product.id
+  );
+
+  const currentQuantity = existing?.quantity ?? 0;
+
+  // Prevent adding more than available stock
+  if (
+    currentQuantity + quantity >
+    product.stock_quantity
+  ) {
+    return false;
+  }
 
   if (existing) {
-    if (existing.quantity >= product.stock_quantity) return false;
-
-    existing.quantity += 1;
+    existing.quantity += quantity;
     existing.stock_quantity = product.stock_quantity;
   } else {
-    items.push({ ...product, quantity: 1 });
+    items.push({
+      ...product,
+      quantity,
+    });
   }
 
   saveCart(items);
   return true;
 }
 
-export function updateCartQuantity(id: string, quantity: number) {
+export function updateCartQuantity(
+  id: string,
+  quantity: number
+) {
   const items = getCart();
 
   const updated = items.map((item) =>
@@ -59,7 +87,10 @@ export function updateCartQuantity(id: string, quantity: number) {
           ...item,
           quantity: Math.max(
             1,
-            Math.min(Math.floor(quantity), item.stock_quantity)
+            Math.min(
+              Math.floor(quantity),
+              item.stock_quantity
+            )
           ),
         }
       : item
@@ -69,12 +100,15 @@ export function updateCartQuantity(id: string, quantity: number) {
 }
 
 export function removeFromCart(id: string) {
-  saveCart(getCart().filter((item) => item.id !== id));
+  saveCart(
+    getCart().filter((item) => item.id !== id)
+  );
 }
 
 export function getCartTotal(): number {
   return getCart().reduce(
-    (total, item) => total + item.price * item.quantity,
+    (total, item) =>
+      total + item.price * item.quantity,
     0
   );
 }
@@ -85,3 +119,4 @@ export function getCartCount(): number {
     0
   );
 }
+
