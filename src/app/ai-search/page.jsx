@@ -10,6 +10,7 @@ import {
   CheckCircle2,
 } from "lucide-react";
 import PRODUCTS from "../../data/plants.json";
+import PlantChatbot from "./chatbot";
 
 
 const suggestions = [
@@ -499,6 +500,7 @@ export default function Page() {
           </div>
         </section>
       )}
+      <PlantChatbot />
     </main>
   );
 }
