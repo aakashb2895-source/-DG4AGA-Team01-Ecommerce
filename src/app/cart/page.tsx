@@ -1,7 +1,7 @@
 
 "use client";
 
-import { useEffect, useState } from "react";
+import { useSyncExternalStore } from "react";
 import Link from "next/link";
 import {
   getCart,
@@ -10,19 +10,40 @@ import {
   type CartProduct,
 } from "@/lib/cart";
 
+function subscribeToCart(callback: () => void) {
+  window.addEventListener("cart-updated", callback);
+
+  return () => {
+    window.removeEventListener("cart-updated", callback);
+  };
+}
+
+function getCartSnapshot() {
+  return localStorage.getItem("plantwise-cart") ?? "";
+}
+
+function getServerSnapshot() {
+  return "";
+}
+
 export default function CartPage() {
-  const [items, setItems] = useState<CartProduct[]>([]);
-  const [loaded, setLoaded] = useState(false);
+  const cartSnapshot = useSyncExternalStore(
+    subscribeToCart,
+    getCartSnapshot,
+    getServerSnapshot
+  );
 
-  useEffect(() => {
-    const refresh = () => setItems(getCart());
+  const loaded = useSyncExternalStore(
+    subscribeToCart,
+    () => true,
+    () => false
+  );
 
-    refresh();
-    setLoaded(true);
+  const items: CartProduct[] = loaded
+    ? getCart()
+    : [];
 
-    window.addEventListener("cart-updated", refresh);
-    return () => window.removeEventListener("cart-updated", refresh);
-  }, []);
+  void cartSnapshot;
 
   const total = items.reduce(
     (sum, item) => sum + item.price * item.quantity,

@@ -1,31 +1,46 @@
 
 "use client";
 
-import { useEffect, useState } from "react";
+import { useSyncExternalStore } from "react";
 import {
   isInWishlist,
   toggleWishlist,
   type WishlistProduct,
 } from "@/lib/wishlist";
 
+function subscribeToWishlist(callback: () => void) {
+  window.addEventListener("wishlist-updated", callback);
+
+  return () => {
+    window.removeEventListener("wishlist-updated", callback);
+  };
+}
+
+function getWishlistSnapshot() {
+  return localStorage.getItem("plantwise-wishlist") ?? "";
+}
+
+function getServerSnapshot() {
+  return "";
+}
+
 export default function WishlistButton({
   product,
 }: {
   product: WishlistProduct;
 }) {
-  const [saved, setSaved] = useState(false);
+  const wishlistSnapshot = useSyncExternalStore(
+    subscribeToWishlist,
+    getWishlistSnapshot,
+    getServerSnapshot
+  );
 
-  useEffect(() => {
-    setSaved(isInWishlist(product.id));
-
-    const update = () => setSaved(isInWishlist(product.id));
-
-    window.addEventListener("wishlist-updated", update);
-    return () => window.removeEventListener("wishlist-updated", update);
-  }, [product.id]);
+  const saved = wishlistSnapshot
+    ? isInWishlist(product.id)
+    : false;
 
   function handleClick() {
-    setSaved(toggleWishlist(product));
+    toggleWishlist(product);
   }
 
   return (
