@@ -5,6 +5,7 @@ export type WishlistProduct = {
   price: number;
   image: string;
   category: string;
+  stock_quantity?: number;
 };
 
 const STORAGE_KEY = "plantwise-wishlist";
@@ -14,7 +15,10 @@ export function getWishlist(): WishlistProduct[] {
 
   try {
     const stored = localStorage.getItem(STORAGE_KEY);
-    return stored ? JSON.parse(stored) : [];
+    const parsed: unknown = stored ? JSON.parse(stored) : [];
+    return Array.isArray(parsed)
+      ? (parsed as WishlistProduct[])
+      : [];
   } catch {
     return [];
   }
@@ -37,3 +41,4 @@ export function toggleWishlist(product: WishlistProduct): boolean {
 
   return !exists;
 }
+
