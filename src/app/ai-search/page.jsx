@@ -2,25 +2,83 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
+import {
+  Sparkles,
+  ArrowRight,
+  Leaf,
+  CheckCircle2,
+} from "lucide-react";
 import PRODUCTS from "../../data/plants.json";
+
+
+const suggestions = [
+  {
+    label: "Low-light plants",
+    query: "I need a plant that grows well in low-light conditions.",
+  },
+  {
+    label: "Easy-care indoor plants",
+    query: "I want an indoor plant that needs very little maintenance.",
+  },
+  {
+    label: "Plants for my office",
+    query: "I need a plant suitable for an office environment.",
+  },
+  {
+    label: "Plants for a sunny windowsill",
+    query: "I want a plant that enjoys bright sunlight near a window.",
+  },
+  {
+    label: "Pet-friendly plants",
+    query: "I need a plant that is non-toxic to cats and dogs.",
+  },
+  {
+    label: "Air-purifying plants",
+    query: "I want an indoor plant known for its air-purifying qualities.",
+  },
+  {
+    label: "Plants for my bedroom",
+    query: "I need a beautiful, easy-care plant for my bedroom.",
+  },
+  {
+    label: "Drought-tolerant plants",
+    query: "I want a plant that needs very little watering.",
+  },
+  {
+    label: "Small plants for a desk",
+    query: "I need a compact plant suitable for a small desk.",
+  },
+  {
+    label: "Flowering plants",
+    query: "I want a plant with beautiful colourful flowers.",
+  },
+  {
+    label: "Plants for my garden",
+    query: "I need an outdoor plant suitable for my garden.",
+  },
+  {
+    label: "Beginner-friendly plants",
+    query: "I am a beginner and want a plant that is easy to grow.",
+  },
+];
+
 
 export default function Page() {
   const worker = useRef(null);
+  const searchId = useRef(0);
 
-  // Search input
   const [query, setQuery] = useState("");
 
-  // AI status
   const [status, setStatus] = useState(
     "Ready to search. The first search may take longer while the AI model downloads."
   );
 
-  // Search results
   const [results, setResults] = useState([]);
-
-  // Loading state
+  const [catalogueProducts, setCatalogueProducts] = useState([]);
   const [isLoading, setIsLoading] = useState(false);
   const [loadingProgress, setLoadingProgress] = useState(null);
+  const [catalogueLoading, setCatalogueLoading] = useState(false);
 
   // Create AI Web Worker
   useEffect(() => {
@@ -31,11 +89,17 @@ export default function Page() {
 
     worker.current = aiWorker;
 
-    aiWorker.onmessage = ({ data }) => {
+    aiWorker.onmessage = async (event) => {
+      const data = event.data;
+
+      // AI model download progress
       if (data.type === "progress") {
         const progress = data.progress?.progress;
 
-        if (Number.isFinite(progress)) {
+        if (
+          typeof progress === "number" &&
+          Number.isFinite(progress)
+        ) {
           setLoadingProgress(
             Math.max(0, Math.min(100, progress))
           );
@@ -44,26 +108,71 @@ export default function Page() {
         setStatus("Downloading AI model...");
       }
 
+      // AI search results
       if (data.type === "result") {
-        setResults(data.ranked);
+        const ranked = data.ranked || [];
+        const currentSearch = searchId.current;
+
+        setResults(ranked);
         setIsLoading(false);
         setLoadingProgress(null);
 
-        if (data.ranked.length === 0) {
+        if (ranked.length === 0) {
+          setCatalogueProducts([]);
+          setCatalogueLoading(false);
           setStatus(
-            "No relevant plants found. Try describing an indoor plant, succulent, or another type of plant."
+            "No relevant plants found. Try another description."
           );
-        } else {
-          setStatus(
-            "Search complete. Plant recommendations are ready."
-          );
+          return;
+        }
+
+        setStatus(
+          "Search complete. Your plant recommendations are ready."
+        );
+
+        // Match AI results with real Supabase products
+        setCatalogueLoading(true);
+
+        try {
+          const response = await fetch("/api/ai-products", {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+            },
+            body: JSON.stringify({
+              names: ranked.map((product) => product.name),
+            }),
+          });
+
+          if (!response.ok) {
+            throw new Error("Unable to load catalogue products.");
+          }
+
+          const catalogueData = await response.json();
+
+          if (currentSearch === searchId.current) {
+            setCatalogueProducts(catalogueData.products || []);
+          }
+        } catch (error) {
+          console.error("AI catalogue lookup:", error);
+
+          if (currentSearch === searchId.current) {
+            setCatalogueProducts([]);
+          }
+        } finally {
+          if (currentSearch === searchId.current) {
+            setCatalogueLoading(false);
+          }
         }
       }
 
+      // AI errors
       if (data.type === "error") {
         setIsLoading(false);
         setLoadingProgress(null);
+        setCatalogueLoading(false);
         setResults([]);
+        setCatalogueProducts([]);
 
         setStatus(
           `An error occurred: ${data.message}`
@@ -77,15 +186,19 @@ export default function Page() {
     };
   }, []);
 
-  // Start AI search
+  // Start AI Search
   function search() {
     if (!query.trim() || isLoading || !worker.current) {
       return;
     }
 
+    searchId.current += 1;
+
     setIsLoading(true);
     setLoadingProgress(null);
     setResults([]);
+    setCatalogueProducts([]);
+    setCatalogueLoading(false);
 
     setStatus("Preparing your plant recommendations...");
 
@@ -95,230 +208,297 @@ export default function Page() {
     });
   }
 
+  function findCatalogueProduct(name) {
+    return catalogueProducts.find(
+      (item) =>
+        item.name.trim().toLowerCase() ===
+        name.trim().toLowerCase()
+    );
+  }
+
   return (
-    <>
-      {/* Keyboard accessibility */}
-      <style>{`
-        #plant-search:focus-visible,
-        #plant-search-button:focus-visible {
-          outline: 3px solid #087f70;
-          outline-offset: 3px;
-        }
+    <main className="ai-page">
+      {/* AI HERO BANNER */}
+      <section className="ai-hero">
+        <div className="ai-hero-inner">
+          <div className="ai-hero-content">
+            <span className="ai-eyebrow">
+              <Sparkles size={17} aria-hidden="true" />
+              PLANTWISE AI ASSISTANT
+            </span>
 
-        #plant-search-button:disabled {
-          cursor: not-allowed;
-          opacity: 0.6;
-        }
-      `}</style>
+            <h1>
+              Find your perfect
+              <br />
+              <span>plant with AI</span>
+            </h1>
 
-      <main
-        style={{
-          maxWidth: 850,
-          margin: "0 auto",
-          padding: 40,
-        }}
-      >
-        {/* Page heading */}
-        <p
-          style={{
-            color: "#159e8c",
-            fontWeight: 700,
-          }}
-        >
-          BROWSER AI
-        </p>
-
-        <h1>Semantic product search</h1>
-
-        <p>
-          No API key. The query is processed locally
-          after the model downloads.
-        </p>
-
-        {/* Accessible search field */}
-        <label
-          htmlFor="plant-search"
-          style={{
-            display: "block",
-            fontWeight: 600,
-            marginTop: 24,
-            marginBottom: 10,
-          }}
-        >
-          Describe your ideal plant
-        </label>
-
-        <textarea
-          id="plant-search"
-          value={query}
-          onChange={(event) =>
-            setQuery(event.target.value)
-          }
-          placeholder="Please describe the type of plant you are looking for."
-          aria-describedby="plant-search-help"
-          rows={4}
-          style={{
-            width: "100%",
-            padding: 14,
-            fontSize: 17,
-            boxSizing: "border-box",
-            border: "1px solid #777",
-            borderRadius: 6,
-          }}
-        />
-
-        {/* Helpful instructions */}
-        <p
-          id="plant-search-help"
-          style={{
-            fontSize: 14,
-            color: "#555",
-            marginTop: 8,
-          }}
-        >
-          Include details such as lighting conditions,
-          watering needs, or room type.
-        </p>
-
-        {/* Search button */}
-        <button
-          id="plant-search-button"
-          type="button"
-          onClick={search}
-          disabled={!query.trim() || isLoading}
-          aria-busy={isLoading}
-          style={{
-            marginTop: 14,
-            padding: "12px 20px",
-            borderRadius: 6,
-          }}
-        >
-          {isLoading
-            ? "Searching..."
-            : "Find matching products"}
-        </button>
-
-        {/* AI loading indicator */}
-        {isLoading && (
-          <div
-            aria-label="AI search is processing"
-            aria-busy="true"
-            style={{
-              marginTop: 20,
-              padding: 20,
-              background: "#edf4f7",
-              borderRadius: 8,
-            }}
-          >
-            <p style={{ fontWeight: 600 }}>
-              AI is preparing your plant recommendations...
+            <p>
+              Tell us about your space, lifestyle and
+              preferences. Our AI will help you discover
+              plants that suit your needs.
             </p>
 
-            {loadingProgress !== null ? (
-              <>
-                <div
-                  role="progressbar"
-                  aria-label="AI model download progress"
-                  aria-valuemin={0}
-                  aria-valuemax={100}
-                  aria-valuenow={Math.round(
-                    loadingProgress
-                  )}
-                  style={{
-                    width: "100%",
-                    height: 12,
-                    background: "#dce7e4",
-                    borderRadius: 8,
-                    overflow: "hidden",
-                  }}
-                >
-                  <div
-                    style={{
-                      width: `${loadingProgress}%`,
-                      height: "100%",
-                      background: "#159e8c",
-                      transition: "width 0.3s ease",
-                    }}
-                  />
-                </div>
+            <div className="ai-hero-benefits">
+              <span>
+                <CheckCircle2
+                  size={17}
+                  aria-hidden="true"
+                />
+                Personalised recommendations
+              </span>
 
-                <p>
-                  Downloading AI model:{" "}
-                  {Math.round(loadingProgress)}%
-                </p>
-              </>
-            ) : (
-              <p>
-                Processing your request. Please wait...
-              </p>
-            )}
-
-            <p
-              style={{
-                fontSize: 14,
-                color: "#555",
-              }}
-            >
-              The first search may take longer while
-              the AI model downloads.
-            </p>
+              <span>
+                <CheckCircle2
+                  size={17}
+                  aria-hidden="true"
+                />
+                Easy plant discovery
+              </span>
+            </div>
           </div>
-        )}
+        </div>
+      </section>
 
-        {/* Accessible status announcements */}
-        <p
-          role="status"
-          aria-live="polite"
-          aria-atomic="true"
-          style={{
-            color: "#087f70",
-            marginTop: 20,
-          }}
-        >
-          {status}
-        </p>
+      {/* AI SEARCH FORM */}
+      <section className="ai-search-section">
+        <div className="ai-search-card">
+          <div className="ai-search-heading">
+            <Leaf size={25} aria-hidden="true" />
 
-        {/* Accessible search results */}
-        <section
-          aria-label="AI search results"
-          aria-busy={isLoading}
-        >
-          {results.map((product, index) => (
-            <article
-              key={product.id}
-              style={{
-                background: "#edf4f7",
-                marginTop: 12,
-                padding: 16,
-                borderRadius: 8,
-              }}
+            <div>
+              <h2>Describe your ideal plant</h2>
+              <p>What kind of plant are you looking for?</p>
+            </div>
+          </div>
+
+          <label
+            className="ai-search-label"
+            htmlFor="plant-search"
+          >
+            Your plant preferences
+          </label>
+
+          <textarea
+            id="plant-search"
+            className="ai-search-textarea"
+            value={query}
+            onChange={(event) => setQuery(event.target.value)}
+            placeholder="e.g. I need an easy-care plant for a bedroom with little sunlight..."
+            aria-describedby="plant-search-help"
+            rows={4}
+          />
+
+          <p
+            id="plant-search-help"
+            className="ai-search-help"
+          >
+            Include lighting conditions, watering needs
+            or room type.
+          </p>
+
+          {/* QUICK SUGGESTIONS */}
+          <div className="ai-suggestions">
+            <span>Need inspiration? Try one of these:</span>
+
+            <div className="ai-suggestions-list">
+              {suggestions.map((suggestion) => (
+  <button
+    key={suggestion.label}
+    type="button"
+    onClick={() => setQuery(suggestion.query)}
+    disabled={isLoading}
+  >
+    {suggestion.label}
+  </button>
+))}
+            </div>
+          </div>
+
+          {/* SEARCH BUTTON */}
+          <button
+            id="plant-search-button"
+            className="ai-search-button"
+            type="button"
+            onClick={search}
+            disabled={!query.trim() || isLoading}
+            aria-busy={isLoading}
+          >
+            <Sparkles size={19} aria-hidden="true" />
+
+            {isLoading ? "Searching..." : "Find my plants"}
+
+            {!isLoading && (
+              <ArrowRight size={19} aria-hidden="true" />
+            )}
+          </button>
+
+          {/* LOADING PROGRESS */}
+          {isLoading && (
+            <div
+              className="ai-loading"
+              aria-busy="true"
+              aria-label="AI search is processing"
             >
-              <h2
-                style={{
-                  fontSize: 20,
-                  marginTop: 0,
-                  marginBottom: 8,
-                }}
-              >
-                {index + 1}. {product.name}
+              <strong>
+                AI is preparing your recommendations...
+              </strong>
+
+              {loadingProgress !== null ? (
+                <>
+                  <div
+                    className="ai-progress-track"
+                    role="progressbar"
+                    aria-label="AI model download progress"
+                    aria-valuemin={0}
+                    aria-valuemax={100}
+                    aria-valuenow={Math.round(loadingProgress)}
+                  >
+                    <div
+                      className="ai-progress-fill"
+                      style={{
+                        width: `${loadingProgress}%`,
+                      }}
+                    />
+                  </div>
+
+                  <p>
+                    Downloading AI model:{" "}
+                    {Math.round(loadingProgress)}%
+                  </p>
+                </>
+              ) : (
+                <p>
+                  Processing your request. Please wait...
+                </p>
+              )}
+
+              <small>
+                The first search may take longer while
+                the AI model downloads.
+              </small>
+            </div>
+          )}
+
+          {/* ACCESSIBLE STATUS */}
+          <p
+            className="ai-status"
+            role="status"
+            aria-live="polite"
+            aria-atomic="true"
+          >
+            {status}
+          </p>
+        </div>
+      </section>
+
+      {/* AI SEARCH RESULTS */}
+      {results.length > 0 && (
+        <section
+          className="ai-results-section"
+          aria-label="AI search results"
+          aria-busy={catalogueLoading}
+        >
+          <div className="ai-results-heading">
+            <div>
+              <span className="ai-results-eyebrow">
+                PERSONALISED FOR YOU
+              </span>
+
+              <h2>
+                <Leaf size={26} aria-hidden="true" />
+                Your AI Plant Matches
               </h2>
 
-              <div style={{ marginBottom: 10 }}>
-                <strong>
-                  £{Number(product.price).toFixed(2)}
-                </strong>
-                {" - Similarity score: "}
-                {(product.score * 100).toFixed(1)}%
-              </div>
-
-              <p style={{ marginBottom: 0 }}>
-                {product.description}
+              <p>
+                Discover plants that best match your description.
               </p>
-            </article>
-          ))}
+            </div>
+          </div>
+
+          {catalogueLoading && (
+            <p className="ai-status" role="status">
+              Loading plant photos and product links...
+            </p>
+          )}
+
+          <div className="ai-results-grid">
+            {results.map((product, index) => {
+              const catalogueProduct = findCatalogueProduct(
+                product.name
+              );
+
+              return (
+                <article
+                  className="ai-result-card"
+                  key={product.id ?? index}
+                >
+                  <div className="ai-result-card-top">
+                    <span className="ai-result-rank">
+                      Match #{index + 1}
+                    </span>
+
+                    <span className="ai-result-score">
+                      {(Number(product.score) * 100).toFixed(1)}%
+                      {" "}match
+                    </span>
+                  </div>
+
+                  {catalogueProduct ? (
+                    <Link
+                      href={`/products/${catalogueProduct.id}`}
+                      className="ai-result-product-link"
+                    >
+                      <div className="ai-result-image">
+                        <img
+                          src={catalogueProduct.image}
+                          alt={catalogueProduct.name}
+                        />
+                      </div>
+
+                      <div className="ai-result-info">
+                        <h3>{catalogueProduct.name}</h3>
+
+                        <strong>
+                          £{Number(
+                            catalogueProduct.price
+                          ).toFixed(2)}
+                        </strong>
+
+                        <p>{product.description}</p>
+
+                        <span className="ai-view-product">
+                          View product
+                          <ArrowRight
+                            size={17}
+                            aria-hidden="true"
+                          />
+                        </span>
+                      </div>
+                    </Link>
+                  ) : (
+                    <div className="ai-result-info">
+                      <h3>{product.name}</h3>
+
+                      <strong>
+                        £{Number(product.price).toFixed(2)}
+                      </strong>
+
+                      <p>{product.description}</p>
+
+                      {!catalogueLoading && (
+                        <small className="ai-product-unavailable">
+                          Product details unavailable in the catalogue
+                        </small>
+                      )}
+                    </div>
+                  )}
+                </article>
+              );
+            })}
+          </div>
         </section>
-      </main>
-    </>
+      )}
+    </main>
   );
 }
-
