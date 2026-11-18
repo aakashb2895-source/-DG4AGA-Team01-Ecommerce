@@ -1,7 +1,8 @@
 
+
 "use client";
 
-import { FormEvent, useState } from "react";
+import { FormEvent, useEffect, useState } from "react";
 import Link from "next/link";
 import { createClient } from "@/lib/supabase/client";
 
@@ -10,10 +11,50 @@ export default function ResetPasswordPage() {
   const [confirmPassword, setConfirmPassword] = useState("");
   const [message, setMessage] = useState("");
   const [busy, setBusy] = useState(false);
+  const [checkingSession, setCheckingSession] = useState(true);
+  const [hasSession, setHasSession] = useState(false);
+
+  useEffect(() => {
+    let active = true;
+
+    async function checkSession() {
+      try {
+        const supabase = createClient();
+        const { data, error } = await supabase.auth.getUser();
+
+        if (!active) return;
+
+        if (error || !data.user) {
+          setHasSession(false);
+        } else {
+          setHasSession(true);
+        }
+      } catch {
+        if (active) {
+          setHasSession(false);
+        }
+      } finally {
+        if (active) {
+          setCheckingSession(false);
+        }
+      }
+    }
+
+    checkSession();
+
+    return () => {
+      active = false;
+    };
+  }, []);
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setMessage("");
+
+    if (!hasSession) {
+      setMessage("Your session has expired. Please request a new reset link.");
+      return;
+    }
 
     if (password.length < 8) {
       setMessage("Password must be at least 8 characters.");
@@ -29,12 +70,15 @@ export default function ResetPasswordPage() {
 
     try {
       const supabase = createClient();
+
       const { error } = await supabase.auth.updateUser({
         password,
       });
 
       if (error) {
-        setMessage("Unable to reset password. Please request a new reset link.");
+        setMessage(
+          "Unable to reset password. Please request a new reset link."
+        );
       } else {
         setMessage("Password updated successfully. You can now sign in.");
         setPassword("");
@@ -45,6 +89,32 @@ export default function ResetPasswordPage() {
     } finally {
       setBusy(false);
     }
+  }
+
+  if (checkingSession) {
+    return (
+      <section className="section narrow">
+        <h1>Reset Password</h1>
+        <p>Checking your session...</p>
+      </section>
+    );
+  }
+
+  if (!hasSession) {
+    return (
+      <section className="section narrow">
+        <h1>Reset Password</h1>
+        <p>
+          Your reset link is invalid or has expired. Please request a new one.
+        </p>
+        <p>
+          <Link href="/forgot-password">Request a new reset link</Link>
+        </p>
+        <p>
+          <Link href="/login">Back to Login</Link>
+        </p>
+      </section>
+    );
   }
 
   return (

@@ -1,14 +1,29 @@
 
+
 import { NextRequest, NextResponse } from "next/server";
 import { createClient } from "@/lib/supabase/server";
 
 export async function GET(request: NextRequest) {
   const { searchParams, origin } = new URL(request.url);
+
   const code = searchParams.get("code");
+  const next = searchParams.get("next") || "/";
+
+  // Only allow safe internal destinations.
+  const allowedDestinations = ["/", "/reset-password"];
+
+  const destination = allowedDestinations.includes(next)
+    ? next
+    : "/";
 
   if (!code) {
+    const errorDestination =
+      destination === "/reset-password"
+        ? "/forgot-password?error=invalid_link"
+        : "/login?error=invalid_link";
+
     return NextResponse.redirect(
-      new URL("/forgot-password", origin)
+      new URL(errorDestination, origin)
     );
   }
 
@@ -16,7 +31,7 @@ export async function GET(request: NextRequest) {
 
   if (!supabase) {
     return NextResponse.redirect(
-      new URL("/forgot-password", origin)
+      new URL("/login?error=configuration", origin)
     );
   }
 
@@ -24,12 +39,17 @@ export async function GET(request: NextRequest) {
     await supabase.auth.exchangeCodeForSession(code);
 
   if (error) {
+    const errorDestination =
+      destination === "/reset-password"
+        ? "/forgot-password?error=expired_link"
+        : "/login?error=confirmation_failed";
+
     return NextResponse.redirect(
-      new URL("/forgot-password", origin)
+      new URL(errorDestination, origin)
     );
   }
 
   return NextResponse.redirect(
-    new URL("/reset-password", origin)
+    new URL(destination, origin)
   );
 }
