@@ -1,4 +1,4 @@
-# Week 6 Security Workshop Test Record
+<img width="757" height="833" alt="image" src="https://github.com/user-attachments/assets/f0918a7d-8622-4933-8f08-5e5afbea6e41" /># Week 6 Security Workshop Test Record
 
 ## Team Details
 
@@ -133,3 +133,22 @@ The fraud scoring prototype produced the expected ALLOW and REVIEW decisions, an
 The test record, SQL scripts, JavaScript fraud scoring files, and supporting screenshots are stored in the repository's `Evidence/` folder.
 
 **Final workshop status:** Practical tests completed; PR evidence verification, CI investigation, and reviewer approval pending.
+
+## CI and Deployment Review
+
+### Next.js CI
+- **Build status:** PASS
+- **Result:** The Next.js application build completed successfully.
+- **Warnings:** 11 warnings and 1 notice were reported.
+- **Notice:** Node.js 20 deprecation notice.
+- **ESLint:** Warnings were reported, including image optimisation suggestions and unused variables.
+- **Evidence:** GitHub Actions build job for PR #15.
+
+### Vercel Deployment
+- **Deployment status:** Not completed.
+- **Issue:** Vercel reported that the contributor was not a member of the project team.
+- **Team decision:** Deployment was not required for this workshop.
+- **Action:** No live deployment changes were made.
+
+### Final Status
+The Next.js CI build passed. Vercel deployment was not required, following the team's decision. The deployment access issue is documented for review.
