@@ -181,7 +181,11 @@ export default function Page() {
 
       // AI errors
       if (data.type === "error") {
-        setIsLoading(false);
+  if (data.searchId !== searchId.current) {
+    return;
+  }
+
+  setIsLoading(false);
         setLoadingProgress(null);
         setCatalogueLoading(false);
         setResults([]);
