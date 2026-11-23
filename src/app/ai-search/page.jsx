@@ -11,6 +11,16 @@ import {
 } from "lucide-react";
 import PRODUCTS from "../../data/plants.json";
 
+function extractBudget(query) {
+  const match = query.match(/£\s*(\d+(?:\.\d{1,2})?)/i);
+
+  if (match) {
+    return Number(match[1]);
+  }
+
+  return null;
+}
+
 
 const suggestions = [
   {
