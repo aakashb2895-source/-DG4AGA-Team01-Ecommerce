@@ -215,6 +215,9 @@ export default function Page() {
     worker.current.postMessage({
       query: query.trim(),
       products: PRODUCTS,
+      
+      budget: extractBudget(query),
+
     });
   }
 
