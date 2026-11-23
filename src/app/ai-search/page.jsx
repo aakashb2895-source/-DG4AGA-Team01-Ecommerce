@@ -120,9 +120,12 @@ export default function Page() {
 
       // AI search results
       if (data.type === "result") {
-        const ranked = data.ranked || [];
-        const currentSearch = searchId.current;
+  if (data.searchId !== searchId.current) {
+    return;
+  }
 
+  const ranked = data.ranked || [];
+  const currentSearch = searchId.current;
         setResults(ranked);
         setIsLoading(false);
         setLoadingProgress(null);
