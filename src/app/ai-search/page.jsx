@@ -220,6 +220,7 @@ export default function Page() {
       products: PRODUCTS,
       
       budget: extractBudget(query),
+      searchId: searchId.current,
 
     });
   }
