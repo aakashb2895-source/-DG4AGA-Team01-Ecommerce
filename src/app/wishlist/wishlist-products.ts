@@ -1,11 +1,14 @@
 
 import { createClient } from "@/lib/supabase/client";
+import { getProductRatings } from "@/lib/product-ratings";
 
 export type WishlistStockProduct = {
   id: string;
   name: string;
   price: number;
   stock_quantity: number;
+  rating: number | null;
+  review_count: number | null;
 };
 
 export async function getWishlistProducts(
@@ -29,10 +32,22 @@ export async function getWishlistProducts(
     throw new Error(error.message);
   }
 
-  return (data ?? []).map((product) => ({
+  const products = data ?? [];
+
+  const ratings = await getProductRatings(
+    supabase,
+    products.map((product) => String(product.id))
+  );
+
+  return products.map((product) => ({
     id: String(product.id),
     name: product.name,
     price: Number(product.price),
     stock_quantity: Number(product.stock_quantity),
+    rating:
+      ratings.get(String(product.id))?.rating ?? null,
+    review_count:
+      ratings.get(String(product.id))?.review_count ?? null,
   }));
 }
+

@@ -4,6 +4,7 @@
 import WishlistButton from "@/app/wishlist-button";
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import ProductRating from "@/app/product-rating";
 import {
   Heart,
   Share2,
@@ -204,6 +205,16 @@ export default function WishlistPage() {
                         {current?.name ?? product.name}
                       </Link>
                     </h2>
+
+                    {loading ? (
+                      <small>Loading rating...</small>
+                    ) : (
+                      <ProductRating
+                        productId={product.id}
+                        rating={current?.rating ?? null}
+                        reviewCount={current?.review_count ?? null}
+                      />
+                    )}
 
                     <div className="pw-wishlist-bottom">
                       <div className="pw-wishlist-price-row">

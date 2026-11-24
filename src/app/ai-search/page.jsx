@@ -3,6 +3,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import ProductRating from "@/app/product-rating";
 import {
   Sparkles,
   ArrowRight,
@@ -524,28 +525,12 @@ export default function Page() {
                     </strong>
 
                     {/* CUSTOMER RATING */}
-                    {product.rating != null ? (
-                      <p
-                        style={{
-                          color: "#d97706",
-                          fontSize: "0.9rem",
-                          margin: "8px 0",
-                        }}
-                      >
-                        <span aria-hidden="true">
-                          ★
-                        </span>{" "}
-                        {Number(product.rating).toFixed(1)}
-                        {" / 5"}
-                        {" "}
-                        ({product.review_count}{" "}
-                        {product.review_count === 1
-                          ? "review"
-                          : "reviews"})
-                      </p>
-                    ) : (
-                      <p>Rating unavailable</p>
-                    )}
+                    <ProductRating
+                      productId={product.id}
+                      rating={product.rating ?? null}
+                      reviewCount={product.review_count ?? null}
+                      clickable={false}
+                    />
 
                     {/* STOCK AVAILABILITY */}
                     <p

@@ -1,5 +1,6 @@
 
 import Link from "next/link";
+import ProductRating from "@/app/product-rating";
 import { notFound } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import type { Product } from "@/lib/types";
@@ -148,43 +149,13 @@ export default async function ProductDetailsPage({
 
             <h1>{product.name}</h1>
 
-            <div
-              className="product-rating-summary"
-              style={{
-                display: "flex",
-                alignItems: "center",
-                gap: "8px",
-                margin: "8px 0 12px",
-                fontSize: "0.95rem",
-              }}
-            >
-              {reviewsError ? (
-                <span>Reviews temporarily unavailable</span>
-              ) : averageRating ? (
-                <>
-                  <span
-                    style={{
-                      color: "#d97706",
-                      fontSize: "1.1rem",
-                    }}
-                    aria-hidden="true"
-                  >
-                    {renderStars(Number(averageRating))}
-                  </span>
-
-                  <strong>{averageRating} / 5</strong>
-
-                  <span style={{ color: "#6b7280" }}>
-                    ({totalReviews}{" "}
-                    {totalReviews === 1 ? "review" : "reviews"})
-                  </span>
-                </>
-              ) : (
-                <span style={{ color: "#6b7280" }}>
-                  No reviews yet
-                </span>
-              )}
-            </div>
+            <ProductRating
+              productId={product.id}
+              rating={reviewsError || averageRating === null
+                ? null
+                : Number(averageRating)}
+              reviewCount={reviewsError ? null : totalReviews}
+            />
 
             <strong className="product-details-price">
               £{Number(product.price).toFixed(2)}
@@ -269,6 +240,7 @@ export default async function ProductDetailsPage({
 
         {/* Customer Reviews Section */}
         <div
+          id="customer-reviews"
           className="product-reviews-section"
           style={{
             marginTop: "48px",

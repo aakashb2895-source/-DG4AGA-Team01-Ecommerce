@@ -1,5 +1,7 @@
 
 import Link from "next/link";
+import ProductRating from "@/app/product-rating";
+import { getProductRatings } from "@/lib/product-ratings";
 import { createClient } from "@/lib/supabase/server";
 import type { Product } from "@/lib/types";
 import { getProductImage } from "@/lib/product-images";
@@ -76,6 +78,13 @@ export default async function ProductsPage({
       products = (data ?? []) as unknown as Product[];
     }
   }
+
+  const ratings = supabase
+    ? await getProductRatings(
+        supabase,
+        products.map((product) => product.id)
+      )
+    : new Map();
 
   const pageTitle = selectedCategory
     ? selectedCategory
@@ -163,6 +172,12 @@ export default async function ProductsPage({
                   {product.name}
                 </Link>
               </h2>
+
+              <ProductRating
+                productId={product.id}
+                rating={ratings.get(product.id)?.rating ?? null}
+                reviewCount={ratings.get(product.id)?.review_count ?? null}
+              />
 
               <div className="product-meta">
                 <strong>

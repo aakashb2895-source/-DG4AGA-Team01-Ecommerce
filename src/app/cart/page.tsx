@@ -1,7 +1,12 @@
 
 "use client";
 
-import { useSyncExternalStore } from "react";
+import {
+  useEffect,
+  useState,
+  useSyncExternalStore,
+} from "react";
+import ProductRating from "@/app/product-rating";
 import Link from "next/link";
 import {
   getCart,
@@ -26,7 +31,66 @@ function getServerSnapshot() {
   return "";
 }
 
+type CartRating = {
+  id: string;
+  rating: number | null;
+  review_count: number | null;
+};
+
 export default function CartPage() {
+  const [ratings, setRatings] = useState<
+    Record<string, CartRating>
+  >({});
+
+  const [ratingsLoading, setRatingsLoading] =
+    useState(true);
+
+  useEffect(() => {
+    const controller = new AbortController();
+
+    async function loadRatings() {
+      try {
+        const response = await fetch("/api/ai-products", {
+          cache: "no-store",
+          signal: controller.signal,
+        });
+
+        if (!response.ok) {
+          throw new Error("Unable to load ratings");
+        }
+
+        const data = await response.json();
+
+        if (!Array.isArray(data.products)) {
+          throw new Error("Invalid product data");
+        }
+
+        if (!controller.signal.aborted) {
+          setRatings(
+            Object.fromEntries(
+              data.products.map((product: CartRating) => [
+                product.id,
+                product,
+              ])
+            )
+          );
+        }
+      } catch {
+        if (!controller.signal.aborted) {
+          setRatings({});
+        }
+      } finally {
+        if (!controller.signal.aborted) {
+          setRatingsLoading(false);
+        }
+      }
+    }
+
+    void loadRatings();
+
+    return () => controller.abort();
+  }, []);
+
   const cartSnapshot = useSyncExternalStore(
     subscribeToCart,
     getCartSnapshot,
@@ -91,6 +155,16 @@ export default function CartPage() {
                 <div className="cart-item-details">
                   <span className="eyebrow">{product.category}</span>
                   <h2>{product.name}</h2>
+
+                  {ratingsLoading ? (
+                    <small>Loading rating...</small>
+                  ) : (
+                    <ProductRating
+                      productId={product.id}
+                      rating={ratings[product.id]?.rating ?? null}
+                      reviewCount={ratings[product.id]?.review_count ?? null}
+                    />
+                  )}
 
                   <p>£{product.price.toFixed(2)} each</p>
 

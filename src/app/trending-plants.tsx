@@ -1,5 +1,7 @@
 
 import Link from "next/link";
+import ProductRating from "@/app/product-rating";
+import { getProductRatings } from "@/lib/product-ratings";
 import { createClient } from "@/lib/supabase/server";
 import type { Product } from "@/lib/types";
 import { getProductImage } from "@/lib/product-images";
@@ -45,6 +47,13 @@ export default async function TrendingPlants() {
       products = (data ?? []) as unknown as Product[];
     }
   }
+
+  const ratings = supabase
+    ? await getProductRatings(
+        supabase,
+        products.map((product) => product.id)
+      )
+    : new Map();
 
   if (products.length === 0) {
     return null;
@@ -121,6 +130,12 @@ export default async function TrendingPlants() {
                       {product.name}
                     </Link>
                   </h3>
+
+                  <ProductRating
+                    productId={product.id}
+                    rating={ratings.get(product.id)?.rating ?? null}
+                    reviewCount={ratings.get(product.id)?.review_count ?? null}
+                  />
 
                   <strong className="home-trending-price">
                     £{Number(product.price).toFixed(2)}

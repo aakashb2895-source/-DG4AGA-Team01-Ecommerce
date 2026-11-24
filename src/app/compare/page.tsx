@@ -8,6 +8,7 @@ import {
 } from "react";
 
 import Link from "next/link";
+import ProductRating from "@/app/product-rating";
 import AddToCartButton from "@/app/add-to-cart-button";
 import { Scale, X, Plus, Trash2 } from "lucide-react";
 
@@ -249,16 +250,12 @@ export default function ComparePage() {
 
                 {products.map((item) => (
                   <td key={item.id}>
-                    {item.details?.rating != null ? (
-                      <>
-                        <span className="compare-rating">
-                          ★ {item.details.rating.toFixed(1)} / 5
-                        </span>
-
-                        <p>
-                          ({item.details.review_count ?? 0} reviews)
-                        </p>
-                      </>
+                    {item.details ? (
+                      <ProductRating
+                        productId={item.id}
+                        rating={item.details.rating ?? null}
+                        reviewCount={item.details.review_count ?? null}
+                      />
                     ) : (
                       "Rating unavailable"
                     )}
