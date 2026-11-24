@@ -1,3 +1,4 @@
+import WishlistHeader from "./wishlist-header";
 
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -7,6 +8,7 @@ import { createClient } from "@/lib/supabase/server";
 import SignOutButton from "./sign-out-button";
 import ProductSearch from "./product-search";
 import CartHeader from "./cart-header";
+import CompareHeader from "./compare-header";
 
 import "./styles.css";
 
@@ -92,11 +94,9 @@ export default async function RootLayout({
                 </Link>
               )}
 
-             <Link href="/wishlist" className="header-wishlist-link">
-  <span className="header-wishlist-heart">♡</span>
-  <span>Wishlist</span>
-</Link>
+             <WishlistHeader />
 
+              <CompareHeader />
               <CartHeader />
             </nav>
           </div>

@@ -6,6 +6,7 @@ import type { Product } from "@/lib/types";
 import { getProductImage } from "@/lib/product-images";
 import WishlistButton from "@/app/wishlist-button";
 import ProductQuantity from "@/app/product-quantity";
+import CompareButton from "@/app/compare-button";
 
 type ProductDetailsProps = {
   params: Promise<{ id: string }>;
@@ -224,6 +225,23 @@ export default async function ProductDetailsPage({
                   </div>
                 ))}
               </dl>
+            </div>
+
+            {/* Compare Plants */}
+            <div className="product-compare-actions">
+              <CompareButton
+                product={{
+                  id: product.id,
+                  name: product.name,
+                }}
+              />
+
+              <Link
+                href="/compare"
+                className="view-compare-link"
+              >
+                Compare Plants →
+              </Link>
             </div>
 
             {/* Purchase Actions */}
