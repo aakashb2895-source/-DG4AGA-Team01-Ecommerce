@@ -2364,3 +2364,67 @@
   font-weight: 600;
   color: #176b46;
 }
+
+/* Individual Product Page - Plant Characteristics */
+
+.plant-characteristics {
+  margin: 24px 0;
+  padding: 22px;
+  background: #f5f8f5;
+  border: 1px solid #dce7dc;
+  border-radius: 12px;
+}
+
+.plant-characteristics h2 {
+  margin: 0 0 16px;
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #1f5138;
+}
+
+.plant-characteristics-list {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+}
+
+.plant-characteristic-row {
+  display: grid;
+  grid-template-columns: 145px minmax(0, 1fr);
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid #dce7dc;
+  align-items: start;
+}
+
+.plant-characteristic-row:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.plant-characteristic-row dt {
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: #1f5138;
+  line-height: 1.6;
+}
+
+.plant-characteristic-row dd {
+  margin: 0;
+  color: #374151;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 600px) {
+  .plant-characteristics {
+    padding: 16px;
+  }
+
+  .plant-characteristic-row {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+}

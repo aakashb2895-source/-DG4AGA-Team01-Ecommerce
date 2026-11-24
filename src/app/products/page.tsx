@@ -39,9 +39,22 @@ export default async function ProductsPage({
   } else {
     let query = supabase
       .from("products")
-      .select(
-        "id,name,description,price,stock_quantity,image_url,category:categories!inner(name)"
-      )
+      .select(`
+        id,
+        name,
+        short_description,
+        origin,
+        size,
+        care,
+        light_requirements,
+        watering,
+        soil_type,
+        care_level,
+        price,
+        stock_quantity,
+        image_url,
+        category:categories!inner(name)
+      `)
       .eq("is_active", true);
 
     // Filter products by plant name
@@ -51,7 +64,7 @@ export default async function ProductsPage({
 
     // Filter products by category
     if (selectedCategory) {
-      query = query.eq("categories.name", selectedCategory);
+      query = query.eq("category.name", selectedCategory);
     }
 
     const { data, error } = await query.order("name");
@@ -132,25 +145,24 @@ export default async function ProductsPage({
                 />
 
                 <Link href={`/products/${product.id}`}>
-  <img
-    src={productImage}
-    alt={product.name}
-    className="product-photo"
-  />
-</Link>
+                  <img
+                    src={productImage}
+                    alt={product.name}
+                    className="product-photo"
+                  />
+                </Link>
               </div>
 
               <span>{categoryName}</span>
 
               <h2>
-  <Link
-    href={`/products/${product.id}`}
-    className="product-name-link"
-  >
-    {product.name}
-  </Link>
-</h2>
-              
+                <Link
+                  href={`/products/${product.id}`}
+                  className="product-name-link"
+                >
+                  {product.name}
+                </Link>
+              </h2>
 
               <div className="product-meta">
                 <strong>
@@ -181,4 +193,3 @@ export default async function ProductsPage({
     </section>
   );
 }
-

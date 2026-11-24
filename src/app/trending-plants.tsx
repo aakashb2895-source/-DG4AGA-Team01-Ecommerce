@@ -18,9 +18,22 @@ export default async function TrendingPlants() {
   if (supabase) {
     const { data, error } = await supabase
       .from("products")
-      .select(
-        "id,name,description,price,stock_quantity,image_url,category:categories(name)"
-      )
+      .select(`
+        id,
+        name,
+        short_description,
+        origin,
+        size,
+        care,
+        light_requirements,
+        watering,
+        soil_type,
+        care_level,
+        price,
+        stock_quantity,
+        image_url,
+        category:categories(name)
+      `)
       .eq("is_active", true)
       .gt("stock_quantity", 0)
       .order("name")
@@ -40,7 +53,6 @@ export default async function TrendingPlants() {
   return (
     <section className="home-trending">
       <div className="home-trending-inner">
-
         <div className="home-trending-top">
           <h2>
             <img
@@ -88,15 +100,15 @@ export default async function TrendingPlants() {
                   />
 
                   <Link
-  href={`/products/${product.id}`}
-  className="home-trending-product-link"
->
-  <img
-    src={image}
-    alt={product.name}
-    loading="lazy"
-  />
-</Link>
+                    href={`/products/${product.id}`}
+                    className="home-trending-product-link"
+                  >
+                    <img
+                      src={image}
+                      alt={product.name}
+                      loading="lazy"
+                    />
+                  </Link>
                 </div>
 
                 <div className="home-trending-info">
@@ -105,10 +117,10 @@ export default async function TrendingPlants() {
                   </span>
 
                   <h3>
-  <Link href={`/products/${product.id}`}>
-    {product.name}
-  </Link>
-</h3>
+                    <Link href={`/products/${product.id}`}>
+                      {product.name}
+                    </Link>
+                  </h3>
 
                   <strong className="home-trending-price">
                     £{Number(product.price).toFixed(2)}
@@ -129,7 +141,6 @@ export default async function TrendingPlants() {
             );
           })}
         </div>
-
       </div>
     </section>
   );
