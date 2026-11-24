@@ -10,6 +10,7 @@ import {
   CheckCircle2,
 } from "lucide-react";
 import PRODUCTS from "../../data/plants.json";
+import PlantChatbot from "./chatbot";
 
 function extractBudget(query) {
   const match = query.match(/£\s*(\d+(?:\.\d{1,2})?)/i);
@@ -520,6 +521,7 @@ export default function Page() {
           </div>
         </section>
       )}
+      <PlantChatbot />
     </main>
   );
 }

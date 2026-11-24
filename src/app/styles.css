@@ -2101,8 +2101,266 @@
   }
 }
 
+/* PlantWISE AI Chatbot */
 
+.plant-chatbot {
+  width: min(900px, calc(100% - 32px));
+  margin: 48px auto 80px;
+  background: #ffffff;
+  border: 1px solid #dce9df;
+  border-radius: 22px;
+  overflow: hidden;
+  box-shadow: 0 12px 35px rgba(20, 70, 40, 0.09);
+}
 
+.plant-chatbot-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 22px;
+  background: #176b46;
+  color: #ffffff;
+}
 
+.plant-chatbot-header h2 {
+  margin: 0;
+  font-size: 21px;
+  color: #ffffff;
+}
 
+.plant-chatbot-header p {
+  margin: 5px 0 0;
+  font-size: 13px;
+  color: #e0f5e7;
+}
 
+.plant-chatbot-messages {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  height: 420px;
+  overflow-y: auto;
+  padding: 24px;
+  background: #f7faf7;
+}
+
+.plant-chatbot-message {
+  max-width: 85%;
+  padding: 14px 18px;
+  border-radius: 16px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.plant-chatbot-message p {
+  margin: 0;
+}
+
+.plant-chatbot-message.assistant {
+  align-self: flex-start;
+  background: #ffffff;
+  color: #24372b;
+  border: 1px solid #e2eae3;
+  border-bottom-left-radius: 4px;
+}
+
+.plant-chatbot-message.user {
+  align-self: flex-end;
+  background: #176b46;
+  color: #ffffff;
+  border-bottom-right-radius: 4px;
+}
+
+.plant-chatbot-product {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin-top: 12px;
+  padding: 14px;
+  border: 1px solid #dce9df;
+  border-radius: 12px;
+  background: #f2f8f3;
+}
+
+.plant-chatbot-product svg {
+  color: #176b46;
+  flex-shrink: 0;
+}
+
+.plant-chatbot-product strong {
+  display: block;
+  color: #174e35;
+  margin-bottom: 5px;
+}
+
+.plant-chatbot-product p {
+  font-size: 13px;
+  color: #526357;
+  margin-bottom: 7px;
+}
+
+.plant-chatbot-product span {
+  font-weight: 700;
+  color: #176b46;
+}
+
+.plant-chatbot-form {
+  display: flex;
+  gap: 12px;
+  padding: 18px;
+  background: #ffffff;
+  border-top: 1px solid #e2eae3;
+}
+
+.plant-chatbot-form input {
+  flex: 1;
+  min-width: 0;
+  padding: 14px 16px;
+  border: 1px solid #d2dfd5;
+  border-radius: 12px;
+  outline: none;
+  font-size: 14px;
+  color: #24372b;
+}
+
+.plant-chatbot-form input:focus {
+  border-color: #176b46;
+  box-shadow: 0 0 0 3px rgba(23, 107, 70, 0.12);
+}
+
+.plant-chatbot-form button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  border: none;
+  border-radius: 12px;
+  background: #176b46;
+  color: white;
+  cursor: pointer;
+}
+
+.plant-chatbot-form button:hover:not(:disabled) {
+  background: #105135;
+}
+
+.plant-chatbot-form button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.plant-chatbot-note {
+  margin: 0;
+  padding: 0 18px 18px;
+  font-size: 12px;
+  color: #69776d;
+  background: #ffffff;
+}
+
+@media (max-width: 600px) {
+  .plant-chatbot {
+    margin: 28px auto 50px;
+  }
+
+  .plant-chatbot-messages {
+    height: 360px;
+    padding: 14px;
+  }
+
+  .plant-chatbot-message {
+    max-width: 95%;
+  }
+
+  .plant-chatbot-header {
+    padding: 16px;
+  }
+}
+
+/* Fix PlantWISE chatbot product card layout */
+
+.plant-chatbot-product {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  gap: 16px;
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+.plant-chatbot-product-image {
+  display: block;
+  width: 100px;
+  height: 110px;
+  min-width: 100px;
+  max-width: 100px;
+  max-height: 110px;
+  object-fit: cover;
+  border-radius: 10px;
+  flex-shrink: 0;
+}
+
+.plant-chatbot-product > div {
+  flex: 1;
+  min-width: 0;
+}
+
+.plant-chatbot-product p {
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 600px) {
+  .plant-chatbot-product {
+    gap: 10px;
+  }
+
+  .plant-chatbot-product-image {
+    width: 75px;
+    height: 85px;
+    min-width: 75px;
+    max-width: 75px;
+    max-height: 85px;
+  }
+}
+
+/* Improve chatbot product card readability */
+
+.plant-chatbot-product {
+  text-decoration: none;
+}
+
+.plant-chatbot-product > div {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+}
+
+.plant-chatbot-product strong {
+  color: #174e35;
+  text-decoration: none;
+}
+
+.plant-chatbot-product p {
+  margin: 0;
+  color: #526357;
+  text-decoration: none;
+  line-height: 1.5;
+}
+
+.plant-chatbot-product span {
+  display: block;
+  text-decoration: none;
+}
+
+.plant-chatbot-product small {
+  display: block;
+  color: #526357;
+  text-decoration: none;
+}
+.plant-chatbot-view {
+  margin-top: 4px;
+  font-weight: 600;
+  color: #176b46;
+}
