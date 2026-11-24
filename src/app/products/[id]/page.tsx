@@ -8,6 +8,8 @@ import { getProductImage } from "@/lib/product-images";
 import WishlistButton from "@/app/wishlist-button";
 import ProductQuantity from "@/app/product-quantity";
 import CompareButton from "@/app/compare-button";
+import RecentlyViewedTracker from "@/app/recently-viewed-tracker";
+import RelatedPlants from "../related-plants";
 
 type ProductDetailsProps = {
   params: Promise<{ id: string }>;
@@ -118,6 +120,7 @@ export default async function ProductDetailsPage({
 
   return (
     <section className="product-details-section">
+      <RecentlyViewedTracker productId={product.id} />
       <div className="product-details-container">
         <nav className="product-breadcrumb" aria-label="Breadcrumb">
           <Link href="/">Home</Link>
@@ -391,6 +394,10 @@ export default async function ProductDetailsPage({
             </div>
           )}
         </div>
+
+        {/* Related Plants */}
+        <RelatedPlants currentProduct={product} />
+
       </div>
     </section>
   );

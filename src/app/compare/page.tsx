@@ -9,6 +9,7 @@ import {
 
 import Link from "next/link";
 import ProductRating from "@/app/product-rating";
+import StockStatus from "@/app/stock-status";
 import AddToCartButton from "@/app/add-to-cart-button";
 import { Scale, X, Plus, Trash2 } from "lucide-react";
 
@@ -238,9 +239,19 @@ export default function ComparePage() {
 
                 {products.map((item) => (
                   <td key={item.id} className="compare-price">
-                    {item.details
-                      ? `£${Number(item.details.price).toFixed(2)}`
-                      : "Unavailable"}
+                    {item.details ? (
+                      <div className="pw-price-stock-row">
+                        <strong>
+                          £{Number(item.details.price).toFixed(2)}
+                        </strong>
+
+                        <StockStatus
+                          quantity={item.details.stock_quantity}
+                        />
+                      </div>
+                    ) : (
+                      "Unavailable"
+                    )}
                   </td>
                 ))}
               </tr>
@@ -263,25 +274,7 @@ export default function ComparePage() {
                 ))}
               </tr>
 
-              <tr>
-                <th scope="row">Availability</th>
-
-                {products.map((item) => (
-                  <td key={item.id}>
-                    {!item.details ? (
-                      "Unavailable"
-                    ) : item.details.stock_quantity > 0 ? (
-                      <span className="compare-in-stock">
-                        In stock
-                      </span>
-                    ) : (
-                      <span className="compare-out-of-stock">
-                        Out of stock
-                      </span>
-                    )}
-                  </td>
-                ))}
-              </tr>
+              
 
               {attributes.map((attribute) => (
                 <tr key={attribute.key}>

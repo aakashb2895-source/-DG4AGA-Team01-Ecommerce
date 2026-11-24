@@ -2930,3 +2930,189 @@
 .product-details-info .product-rating-count {
   font-size: 14px;
 }
+
+/* =========================================
+   TRENDING PLANTS — COMPACT TYPOGRAPHY
+========================================= */
+
+.home-trending-card {
+  font-family: "Times New Roman", Times, serif;
+}
+
+.home-trending-card h3 {
+  font-family: "Times New Roman", Times, serif;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.3;
+  min-height: 0;
+  margin: 0 0 6px;
+}
+
+.home-trending-card h3 a {
+  color: #173b2c;
+}
+
+.home-trending-category {
+  font-size: 14px;
+  font-weight: 400;
+  color: #526b60;
+  margin-bottom: 5px;
+}
+
+.home-trending-card .product-rating {
+  margin: 4px 0 8px;
+  gap: 6px;
+}
+
+.home-trending-card .product-rating-stars {
+  font-family: Arial, sans-serif;
+  font-size: 21px;
+}
+
+.home-trending-card .product-rating-stars-filled {
+  color: #f59e0b;
+}
+
+.home-trending-card .product-rating-value {
+  font-size: 17px;
+  font-weight: 700;
+  color: #173b2c;
+}
+
+.home-trending-card .product-rating-count {
+  font-size: 16px;
+  font-weight: 400;
+  color: #006b3c;
+}
+
+.home-trending-price {
+  font-family: "Times New Roman", Times, serif;
+  font-size: 22px;
+  font-weight: 700;
+  color: #165b43;
+  margin: 4px 0 10px;
+}
+
+.home-trending-card .add-to-cart-wrapper {
+  margin-top: auto;
+}
+
+/* =========================================
+   UNIVERSAL STOCK STATUS
+========================================= */
+
+.pw-price-stock-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  width: 100%;
+  margin: 4px 0 10px;
+}
+
+.pw-price-stock-row > strong {
+  margin: 0;
+}
+
+.pw-stock-status {
+  font-family: "Times New Roman", Times, serif;
+  font-size: 14px;
+  font-weight: 400;
+  color: #526b60;
+  white-space: nowrap;
+}
+
+/* =========================================
+   STOCK STATUS - ALL SHOPPING PAGES
+========================================= */
+
+.pw-price-stock-row > strong,
+.pw-price-stock-row > p {
+  margin: 0;
+}
+
+.pw-price-stock-row .pw-stock-status {
+  margin-left: auto;
+  font-family: "Times New Roman", Times, serif;
+  font-size: 14px;
+  font-weight: 400;
+  color: #526b60;
+  white-space: nowrap;
+}
+
+.pw-cart-price-stock {
+  max-width: 320px;
+  margin: 8px 0 16px;
+}
+
+.home-trending-info .pw-price-stock-row {
+  margin: 8px 0 16px;
+}
+
+.ai-result-info .pw-price-stock-row {
+  margin: 8px 0;
+}
+
+.compare-price .pw-price-stock-row {
+  margin: 0;
+}
+
+/* =========================================
+   UNIVERSAL COMPARE CHECKBOX
+========================================= */
+
+.pw-compare-checkbox-wrapper {
+  width: 100%;
+  margin-top: 12px;
+}
+
+.pw-compare-checkbox {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-family: "Times New Roman", Times, serif;
+  font-size: 15px;
+  font-weight: 400;
+  color: #173b2c;
+  cursor: pointer;
+}
+
+.pw-compare-checkbox input {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  accent-color: #206b48;
+  cursor: pointer;
+}
+
+.pw-compare-checkbox input:focus-visible {
+  outline: 2px solid #206b48;
+  outline-offset: 3px;
+}
+
+.pw-compare-checkbox-message {
+  margin: 6px 0 0;
+  font-size: 13px;
+  color: #b45309;
+  text-align: center;
+}
+
+/* COMPARE - CART AND AI SEARCH */
+
+.cart-item-details .pw-compare-checkbox-wrapper {
+  margin-top: 12px;
+}
+
+.cart-item-details .pw-compare-checkbox {
+  justify-content: flex-start;
+}
+
+.ai-compare-actions {
+  padding: 0 16px 16px;
+}
+
+.ai-compare-actions .pw-compare-checkbox {
+  justify-content: center;
+}

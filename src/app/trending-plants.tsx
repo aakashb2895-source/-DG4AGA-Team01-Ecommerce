@@ -1,6 +1,8 @@
 
 import Link from "next/link";
 import ProductRating from "@/app/product-rating";
+import CompareCheckbox from "@/app/compare-checkbox";
+import StockStatus from "@/app/stock-status";
 import { getProductRatings } from "@/lib/product-ratings";
 import { createClient } from "@/lib/supabase/server";
 import type { Product } from "@/lib/types";
@@ -137,9 +139,15 @@ export default async function TrendingPlants() {
                     reviewCount={ratings.get(product.id)?.review_count ?? null}
                   />
 
-                  <strong className="home-trending-price">
-                    £{Number(product.price).toFixed(2)}
-                  </strong>
+                  <div className="pw-price-stock-row">
+                    <strong className="home-trending-price">
+                      £{Number(product.price).toFixed(2)}
+                    </strong>
+
+                    <StockStatus
+                      quantity={product.stock_quantity}
+                    />
+                  </div>
 
                   <AddToCartButton
                     product={{
@@ -151,6 +159,12 @@ export default async function TrendingPlants() {
                       image,
                     }}
                   />
+              <CompareCheckbox
+                product={{
+                  id: product.id,
+                  name: product.name,
+                }}
+              />
                 </div>
               </article>
             );

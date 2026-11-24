@@ -4,6 +4,8 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import ProductRating from "@/app/product-rating";
+import StockStatus from "@/app/stock-status";
+import CompareCheckbox from "@/app/compare-checkbox";
 import {
   Sparkles,
   ArrowRight,
@@ -520,9 +522,15 @@ export default function Page() {
 
                     <p>{product.category}</p>
 
-                    <strong>
-                      £{Number(product.price).toFixed(2)}
-                    </strong>
+                    <div className="pw-price-stock-row">
+                      <strong>
+                        £{Number(product.price).toFixed(2)}
+                      </strong>
+
+                      <StockStatus
+                        quantity={product.stock_quantity}
+                      />
+                    </div>
 
                     {/* CUSTOMER RATING */}
                     <ProductRating
@@ -532,20 +540,7 @@ export default function Page() {
                       clickable={false}
                     />
 
-                    {/* STOCK AVAILABILITY */}
-                    <p
-                      style={{
-                        color:
-                          product.stock_quantity > 0
-                            ? "#15803d"
-                            : "#b91c1c",
-                        fontSize: "0.85rem",
-                      }}
-                    >
-                      {product.stock_quantity > 0
-                        ? "In stock"
-                        : "Out of stock"}
-                    </p>
+                    
 
                     {/* SHORT DESCRIPTION */}
                     <p>
@@ -610,6 +605,16 @@ export default function Page() {
                     </span>
                   </div>
                 </Link>
+
+                <div className="ai-compare-actions">
+                  <CompareCheckbox
+                    product={{
+                      id: product.id,
+                      name: product.name,
+                    }}
+                  />
+                </div>
+
               </article>
             ))}
           </div>

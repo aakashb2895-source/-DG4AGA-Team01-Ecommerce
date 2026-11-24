@@ -7,6 +7,8 @@ import {
   useSyncExternalStore,
 } from "react";
 import ProductRating from "@/app/product-rating";
+import StockStatus from "@/app/stock-status";
+import CompareCheckbox from "@/app/compare-checkbox";
 import Link from "next/link";
 import {
   getCart,
@@ -33,6 +35,7 @@ function getServerSnapshot() {
 
 type CartRating = {
   id: string;
+  stock_quantity: number;
   rating: number | null;
   review_count: number | null;
 };
@@ -166,7 +169,19 @@ export default function CartPage() {
                     />
                   )}
 
-                  <p>£{product.price.toFixed(2)} each</p>
+                  <div className="pw-price-stock-row pw-cart-price-stock">
+                    <p>£{product.price.toFixed(2)} each</p>
+
+                    {ratingsLoading ? (
+                      <span className="pw-stock-status">
+                        Checking stock...
+                      </span>
+                    ) : (
+                      <StockStatus
+                        quantity={ratings[product.id]?.stock_quantity}
+                      />
+                    )}
+                  </div>
 
                   <div className="cart-quantity">
                     <button
@@ -209,6 +224,13 @@ export default function CartPage() {
                   >
                     Remove
                   </button>
+
+                  <CompareCheckbox
+                    product={{
+                      id: product.id,
+                      name: product.name,
+                    }}
+                  />
                 </div>
 
                 <strong className="cart-item-total">
