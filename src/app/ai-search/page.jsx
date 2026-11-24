@@ -11,6 +11,16 @@ import {
 } from "lucide-react";
 import PRODUCTS from "../../data/plants.json";
 
+function extractBudget(query) {
+  const match = query.match(/£\s*(\d+(?:\.\d{1,2})?)/i);
+
+  if (match) {
+    return Number(match[1]);
+  }
+
+  return null;
+}
+
 
 const suggestions = [
   {
@@ -110,9 +120,12 @@ export default function Page() {
 
       // AI search results
       if (data.type === "result") {
-        const ranked = data.ranked || [];
-        const currentSearch = searchId.current;
+  if (data.searchId !== searchId.current) {
+    return;
+  }
 
+  const ranked = data.ranked || [];
+  const currentSearch = searchId.current;
         setResults(ranked);
         setIsLoading(false);
         setLoadingProgress(null);
@@ -168,7 +181,11 @@ export default function Page() {
 
       // AI errors
       if (data.type === "error") {
-        setIsLoading(false);
+  if (data.searchId !== searchId.current) {
+    return;
+  }
+
+  setIsLoading(false);
         setLoadingProgress(null);
         setCatalogueLoading(false);
         setResults([]);
@@ -205,6 +222,10 @@ export default function Page() {
     worker.current.postMessage({
       query: query.trim(),
       products: PRODUCTS,
+      
+      budget: extractBudget(query),
+      searchId: searchId.current,
+
     });
   }
 
