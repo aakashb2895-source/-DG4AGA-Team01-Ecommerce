@@ -23,12 +23,13 @@ export default function ForgotPasswordPage() {
       const { error } = await supabase.auth.resetPasswordForEmail(
         email,
         {
-          redirectTo: `${window.location.origin}/auth/callback`,
+          redirectTo: `${window.location.origin}/auth/callback?next=/reset-password`,
         }
       );
 
       if (error) {
-        setMessage("Unable to send reset email. Please try again.");
+        console.error("Password reset error:", error);
+        setMessage(`Reset error: ${error.message}`);
       } else {
         setMessage(
           "If an account exists for this email, a password reset link will be sent."
