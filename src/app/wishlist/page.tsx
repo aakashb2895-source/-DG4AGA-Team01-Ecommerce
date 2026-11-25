@@ -4,6 +4,9 @@
 import WishlistButton from "@/app/wishlist-button";
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import ProductRating from "@/app/product-rating";
+import CompareCheckbox from "@/app/compare-checkbox";
+import StockStatus from "@/app/stock-status";
 import {
   Heart,
   Share2,
@@ -205,21 +208,29 @@ export default function WishlistPage() {
                       </Link>
                     </h2>
 
+                    {loading ? (
+                      <small>Loading rating...</small>
+                    ) : (
+                      <ProductRating
+                        productId={product.id}
+                        rating={current?.rating ?? null}
+                        reviewCount={current?.review_count ?? null}
+                      />
+                    )}
+
                     <div className="pw-wishlist-bottom">
-                      <div className="pw-wishlist-price-row">
+                      <div className="pw-wishlist-price-row pw-price-stock-row">
                         <strong>
                           £{(current?.price ?? product.price).toFixed(2)}
                         </strong>
 
-                        <small>
-                          {loading
-                            ? "Checking stock..."
-                            : stock === undefined
-                              ? "Unavailable"
-                              : stock > 0
-                                ? `${stock} in stock`
-                                : "Out of stock"}
-                        </small>
+                        {loading ? (
+                          <span className="pw-stock-status">
+                            Checking stock...
+                          </span>
+                        ) : (
+                          <StockStatus quantity={stock} />
+                        )}
                       </div>
 
                       {current && !loading ? (
@@ -244,6 +255,13 @@ export default function WishlistPage() {
                             : "Unavailable"}
                         </button>
                       )}
+
+                      <CompareCheckbox
+                        product={{
+                          id: product.id,
+                          name: current?.name ?? product.name,
+                        }}
+                      />
                     </div>
                   </div>
                 </article>

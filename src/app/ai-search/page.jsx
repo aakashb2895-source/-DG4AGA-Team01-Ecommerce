@@ -3,25 +3,34 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import ProductRating from "@/app/product-rating";
+import StockStatus from "@/app/stock-status";
+import CompareCheckbox from "@/app/compare-checkbox";
 import {
   Sparkles,
   ArrowRight,
   Leaf,
   CheckCircle2,
 } from "lucide-react";
-import PRODUCTS from "../../data/plants.json";
 import PlantChatbot from "./chatbot";
 
 function extractBudget(query) {
-  const match = query.match(/£\s*(\d+(?:\.\d{1,2})?)/i);
+  const patterns = [
+    /£\s*(\d+(?:\.\d{1,2})?)/i,
+    /(\d+(?:\.\d{1,2})?)\s*(?:pounds?|gbp|quid)\b/i,
+    /(?:budget(?:\s+of|\s+is)?|under|up to|maximum|max|no more than|less than)\s*(\d+(?:\.\d{1,2})?)(?![\d.]|\s*(?:cm|mm|metres?|meters?|feet|inches|stars?))/i,
+  ];
 
-  if (match) {
-    return Number(match[1]);
+  for (const pattern of patterns) {
+    const match = query.match(pattern);
+
+    if (match) {
+      return Number(match[1]);
+    }
   }
 
   return null;
 }
-
 
 const suggestions = [
   {
@@ -33,24 +42,24 @@ const suggestions = [
     query: "I want an indoor plant that needs very little maintenance.",
   },
   {
-    label: "Plants for my office",
-    query: "I need a plant suitable for an office environment.",
+    label: "Plants under £5",
+    query: "I need a plant under £5.",
   },
   {
     label: "Plants for a sunny windowsill",
     query: "I want a plant that enjoys bright sunlight near a window.",
   },
   {
-    label: "Pet-friendly plants",
-    query: "I need a plant that is non-toxic to cats and dogs.",
+    label: "Highly rated plants",
+    query: "I want plants rated 4 stars or higher.",
   },
   {
-    label: "Air-purifying plants",
-    query: "I want an indoor plant known for its air-purifying qualities.",
+    label: "Plants from South Africa",
+    query: "I want plants originating from South Africa.",
   },
   {
     label: "Plants for my bedroom",
-    query: "I need a beautiful, easy-care plant for my bedroom.",
+    query: "I need a beautiful, easy-care indoor plant for my bedroom.",
   },
   {
     label: "Drought-tolerant plants",
@@ -65,8 +74,8 @@ const suggestions = [
     query: "I want a plant with beautiful colourful flowers.",
   },
   {
-    label: "Plants for my garden",
-    query: "I need an outdoor plant suitable for my garden.",
+    label: "Plants for sandy soil",
+    query: "I need a plant suitable for sandy soil.",
   },
   {
     label: "Beginner-friendly plants",
@@ -74,10 +83,10 @@ const suggestions = [
   },
 ];
 
-
 export default function Page() {
   const worker = useRef(null);
   const searchId = useRef(0);
+  const searchInProgress = useRef(false);
 
   const [query, setQuery] = useState("");
 
@@ -86,10 +95,8 @@ export default function Page() {
   );
 
   const [results, setResults] = useState([]);
-  const [catalogueProducts, setCatalogueProducts] = useState([]);
   const [isLoading, setIsLoading] = useState(false);
   const [loadingProgress, setLoadingProgress] = useState(null);
-  const [catalogueLoading, setCatalogueLoading] = useState(false);
 
   // Create AI Web Worker
   useEffect(() => {
@@ -100,11 +107,13 @@ export default function Page() {
 
     worker.current = aiWorker;
 
-    aiWorker.onmessage = async (event) => {
+    aiWorker.onmessage = (event) => {
       const data = event.data;
 
       // AI model download progress
       if (data.type === "progress") {
+        if (!searchInProgress.current) return;
+
         const progress = data.progress?.progress;
 
         if (
@@ -117,80 +126,43 @@ export default function Page() {
         }
 
         setStatus("Downloading AI model...");
+        return;
+      }
+
+      // Ignore outdated search results
+      if (data.searchId !== searchId.current) {
+        return;
       }
 
       // AI search results
       if (data.type === "result") {
-  if (data.searchId !== searchId.current) {
-    return;
-  }
+        const ranked = data.ranked || [];
 
-  const ranked = data.ranked || [];
-  const currentSearch = searchId.current;
         setResults(ranked);
         setIsLoading(false);
         setLoadingProgress(null);
+        searchInProgress.current = false;
 
         if (ranked.length === 0) {
-          setCatalogueProducts([]);
-          setCatalogueLoading(false);
           setStatus(
-            "No relevant plants found. Try another description."
+            "No plants match your requirements. Try changing your preferences."
           );
           return;
         }
 
         setStatus(
-          "Search complete. Your plant recommendations are ready."
+          `Search complete. ${ranked.length} matching ${
+            ranked.length === 1 ? "plant" : "plants"
+          } found.`
         );
-
-        // Match AI results with real Supabase products
-        setCatalogueLoading(true);
-
-        try {
-          const response = await fetch("/api/ai-products", {
-            method: "POST",
-            headers: {
-              "Content-Type": "application/json",
-            },
-            body: JSON.stringify({
-              names: ranked.map((product) => product.name),
-            }),
-          });
-
-          if (!response.ok) {
-            throw new Error("Unable to load catalogue products.");
-          }
-
-          const catalogueData = await response.json();
-
-          if (currentSearch === searchId.current) {
-            setCatalogueProducts(catalogueData.products || []);
-          }
-        } catch (error) {
-          console.error("AI catalogue lookup:", error);
-
-          if (currentSearch === searchId.current) {
-            setCatalogueProducts([]);
-          }
-        } finally {
-          if (currentSearch === searchId.current) {
-            setCatalogueLoading(false);
-          }
-        }
       }
 
       // AI errors
       if (data.type === "error") {
-  if (data.searchId !== searchId.current) {
-    return;
-  }
-
-  setIsLoading(false);
+        setIsLoading(false);
         setLoadingProgress(null);
-        setCatalogueLoading(false);
         setResults([]);
-        setCatalogueProducts([]);
+        searchInProgress.current = false;
 
         setStatus(
           `An error occurred: ${data.message}`
@@ -198,52 +170,113 @@ export default function Page() {
       }
     };
 
+    aiWorker.onerror = () => {
+      setIsLoading(false);
+      setLoadingProgress(null);
+      setResults([]);
+      searchInProgress.current = false;
+
+      setStatus(
+        "The AI model could not complete the search. Please refresh the page and try again."
+      );
+    };
+
     return () => {
+      searchId.current += 1;
+      searchInProgress.current = false;
       aiWorker.terminate();
       worker.current = null;
     };
   }, []);
 
-  // Start AI Search
-  function search() {
-    if (!query.trim() || isLoading || !worker.current) {
+  // Start AI Search using live Supabase products
+  async function search() {
+    if (
+      !query.trim() ||
+      searchInProgress.current ||
+      !worker.current
+    ) {
       return;
     }
 
-    searchId.current += 1;
+    const currentSearch = ++searchId.current;
+    const searchQuery = query.trim();
+
+    searchInProgress.current = true;
 
     setIsLoading(true);
     setLoadingProgress(null);
     setResults([]);
-    setCatalogueProducts([]);
-    setCatalogueLoading(false);
 
-    setStatus("Preparing your plant recommendations...");
+    setStatus("Loading the latest plant catalogue...");
 
-    worker.current.postMessage({
-      query: query.trim(),
-      products: PRODUCTS,
-      
-      budget: extractBudget(query),
-      searchId: searchId.current,
+    try {
+      // Fetch current products from Supabase API
+      const response = await fetch("/api/ai-products", {
+        method: "GET",
+        cache: "no-store",
+      });
 
-    });
-  }
+      if (!response.ok) {
+        throw new Error(
+          "Unable to load the plant catalogue."
+        );
+      }
 
-  function findCatalogueProduct(name) {
-    return catalogueProducts.find(
-      (item) =>
-        item.name.trim().toLowerCase() ===
-        name.trim().toLowerCase()
-    );
+      const data = await response.json();
+
+      if (!Array.isArray(data.products)) {
+        throw new Error("Invalid catalogue data.");
+      }
+
+      if (
+        currentSearch !== searchId.current ||
+        !worker.current
+      ) {
+        return;
+      }
+
+      if (data.products.length === 0) {
+        setStatus("No plants are currently available.");
+        setIsLoading(false);
+        searchInProgress.current = false;
+        return;
+      }
+
+      setStatus("Analysing your plant preferences...");
+
+      // Send live catalogue data to AI Worker
+      worker.current.postMessage({
+        query: searchQuery,
+        products: data.products,
+        budget: extractBudget(searchQuery),
+        ratingsAvailable: data.ratings_available,
+        searchId: currentSearch,
+      });
+    } catch (error) {
+      if (currentSearch !== searchId.current) {
+        return;
+      }
+
+      setIsLoading(false);
+      setLoadingProgress(null);
+      setResults([]);
+      searchInProgress.current = false;
+
+      setStatus(
+        `An error occurred: ${error.message}`
+      );
+    }
   }
 
   return (
     <main className="ai-page">
+
       {/* AI HERO BANNER */}
       <section className="ai-hero">
         <div className="ai-hero-inner">
           <div className="ai-hero-content">
+
             <span className="ai-eyebrow">
               <Sparkles size={17} aria-hidden="true" />
               PLANTWISE AI ASSISTANT
@@ -278,6 +311,7 @@ export default function Page() {
                 Easy plant discovery
               </span>
             </div>
+
           </div>
         </div>
       </section>
@@ -285,6 +319,7 @@ export default function Page() {
       {/* AI SEARCH FORM */}
       <section className="ai-search-section">
         <div className="ai-search-card">
+
           <div className="ai-search-heading">
             <Leaf size={25} aria-hidden="true" />
 
@@ -305,35 +340,43 @@ export default function Page() {
             id="plant-search"
             className="ai-search-textarea"
             value={query}
-            onChange={(event) => setQuery(event.target.value)}
-            placeholder="e.g. I need an easy-care plant for a bedroom with little sunlight..."
+            onChange={(event) =>
+              setQuery(event.target.value)
+            }
+            placeholder="e.g. I need an easy-care indoor plant for a low-light room under £15..."
             aria-describedby="plant-search-help"
             rows={4}
+            disabled={isLoading}
           />
 
           <p
             id="plant-search-help"
             className="ai-search-help"
           >
-            Include lighting conditions, watering needs
-            or room type.
+            Describe your preferred plant, budget,
+            category, origin, size, lighting, watering,
+            soil type, care level or customer rating.
           </p>
 
           {/* QUICK SUGGESTIONS */}
           <div className="ai-suggestions">
-            <span>Need inspiration? Try one of these:</span>
+            <span>
+              Need inspiration? Try one of these:
+            </span>
 
             <div className="ai-suggestions-list">
               {suggestions.map((suggestion) => (
-  <button
-    key={suggestion.label}
-    type="button"
-    onClick={() => setQuery(suggestion.query)}
-    disabled={isLoading}
-  >
-    {suggestion.label}
-  </button>
-))}
+                <button
+                  key={suggestion.label}
+                  type="button"
+                  onClick={() =>
+                    setQuery(suggestion.query)
+                  }
+                  disabled={isLoading}
+                >
+                  {suggestion.label}
+                </button>
+              ))}
             </div>
           </div>
 
@@ -348,10 +391,15 @@ export default function Page() {
           >
             <Sparkles size={19} aria-hidden="true" />
 
-            {isLoading ? "Searching..." : "Find my plants"}
+            {isLoading
+              ? "Searching..."
+              : "Find my plants"}
 
             {!isLoading && (
-              <ArrowRight size={19} aria-hidden="true" />
+              <ArrowRight
+                size={19}
+                aria-hidden="true"
+              />
             )}
           </button>
 
@@ -374,7 +422,9 @@ export default function Page() {
                     aria-label="AI model download progress"
                     aria-valuemin={0}
                     aria-valuemax={100}
-                    aria-valuenow={Math.round(loadingProgress)}
+                    aria-valuenow={Math.round(
+                      loadingProgress
+                    )}
                   >
                     <div
                       className="ai-progress-fill"
@@ -411,6 +461,7 @@ export default function Page() {
           >
             {status}
           </p>
+
         </div>
       </section>
 
@@ -419,7 +470,6 @@ export default function Page() {
         <section
           className="ai-results-section"
           aria-label="AI search results"
-          aria-busy={catalogueLoading}
         >
           <div className="ai-results-heading">
             <div>
@@ -433,95 +483,146 @@ export default function Page() {
               </h2>
 
               <p>
-                Discover plants that best match your description.
+                Discover plants that best match your
+                description.
               </p>
             </div>
           </div>
 
-          {catalogueLoading && (
-            <p className="ai-status" role="status">
-              Loading plant photos and product links...
-            </p>
-          )}
-
           <div className="ai-results-grid">
-            {results.map((product, index) => {
-              const catalogueProduct = findCatalogueProduct(
-                product.name
-              );
+            {results.map((product, index) => (
+              <article
+                className="ai-result-card"
+                key={product.id}
+              >
+                <div className="ai-result-card-top">
+                  <span className="ai-result-rank">
+                    Match #{index + 1}
+                  </span>
 
-              return (
-                <article
-                  className="ai-result-card"
-                  key={product.id ?? index}
+                  <span className="ai-result-score">
+                    {(Number(product.score) * 100).toFixed(1)}%
+                    {" "}similarity
+                  </span>
+                </div>
+
+                <Link
+                  href={`/products/${product.id}`}
+                  className="ai-result-product-link"
                 >
-                  <div className="ai-result-card-top">
-                    <span className="ai-result-rank">
-                      Match #{index + 1}
-                    </span>
-
-                    <span className="ai-result-score">
-                      {(Number(product.score) * 100).toFixed(1)}%
-                      {" "}match
-                    </span>
+                  <div className="ai-result-image">
+                    <img
+                      src={product.image}
+                      alt={product.name}
+                    />
                   </div>
 
-                  {catalogueProduct ? (
-                    <Link
-                      href={`/products/${catalogueProduct.id}`}
-                      className="ai-result-product-link"
-                    >
-                      <div className="ai-result-image">
-                        <img
-                          src={catalogueProduct.image}
-                          alt={catalogueProduct.name}
-                        />
-                      </div>
+                  <div className="ai-result-info">
+                    <h3>{product.name}</h3>
 
-                      <div className="ai-result-info">
-                        <h3>{catalogueProduct.name}</h3>
+                    <p>{product.category}</p>
 
-                        <strong>
-                          £{Number(
-                            catalogueProduct.price
-                          ).toFixed(2)}
-                        </strong>
-
-                        <p>{product.description}</p>
-
-                        <span className="ai-view-product">
-                          View product
-                          <ArrowRight
-                            size={17}
-                            aria-hidden="true"
-                          />
-                        </span>
-                      </div>
-                    </Link>
-                  ) : (
-                    <div className="ai-result-info">
-                      <h3>{product.name}</h3>
-
+                    <div className="pw-price-stock-row">
                       <strong>
                         £{Number(product.price).toFixed(2)}
                       </strong>
 
-                      <p>{product.description}</p>
-
-                      {!catalogueLoading && (
-                        <small className="ai-product-unavailable">
-                          Product details unavailable in the catalogue
-                        </small>
-                      )}
+                      <StockStatus
+                        quantity={product.stock_quantity}
+                      />
                     </div>
-                  )}
-                </article>
-              );
-            })}
+
+                    {/* CUSTOMER RATING */}
+                    <ProductRating
+                      productId={product.id}
+                      rating={product.rating ?? null}
+                      reviewCount={product.review_count ?? null}
+                      clickable={false}
+                    />
+
+                    
+
+                    {/* SHORT DESCRIPTION */}
+                    <p>
+                      {product.short_description ||
+                        "No description available."}
+                    </p>
+
+                    {/* PLANT CHARACTERISTICS */}
+                    <div
+                      style={{
+                        fontSize: "0.85rem",
+                        lineHeight: 1.6,
+                        margin: "12px 0",
+                      }}
+                    >
+                      <p>
+                        <b>Origin:</b>{" "}
+                        {product.origin || "Not specified"}
+                      </p>
+
+                      <p>
+                        <b>Size:</b>{" "}
+                        {product.size || "Not specified"}
+                      </p>
+
+                      <p>
+                        <b>Care:</b>{" "}
+                        {product.care || "Not specified"}
+                      </p>
+
+                      <p>
+                        <b>Light:</b>{" "}
+                        {product.light_requirements ||
+                          "Not specified"}
+                      </p>
+
+                      <p>
+                        <b>Watering:</b>{" "}
+                        {product.watering ||
+                          "Not specified"}
+                      </p>
+
+                      <p>
+                        <b>Soil:</b>{" "}
+                        {product.soil_type ||
+                          "Not specified"}
+                      </p>
+
+                      <p>
+                        <b>Care Level:</b>{" "}
+                        {product.care_level ||
+                          "Not specified"}
+                      </p>
+                    </div>
+
+                    <span className="ai-view-product">
+                      View product
+                      <ArrowRight
+                        size={17}
+                        aria-hidden="true"
+                      />
+                    </span>
+                  </div>
+                </Link>
+
+                <div className="ai-compare-actions">
+                  <CompareCheckbox
+                    product={{
+                      id: product.id,
+                      name: product.name,
+                    }}
+                  />
+                </div>
+
+              </article>
+            ))}
           </div>
         </section>
       )}
+
       <PlantChatbot />
+
     </main>
   );
 }

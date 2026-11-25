@@ -2364,3 +2364,755 @@
   font-weight: 600;
   color: #176b46;
 }
+
+/* Individual Product Page - Plant Characteristics */
+
+.plant-characteristics {
+  margin: 24px 0;
+  padding: 22px;
+  background: #f5f8f5;
+  border: 1px solid #dce7dc;
+  border-radius: 12px;
+}
+
+.plant-characteristics h2 {
+  margin: 0 0 16px;
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #1f5138;
+}
+
+.plant-characteristics-list {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+}
+
+.plant-characteristic-row {
+  display: grid;
+  grid-template-columns: 145px minmax(0, 1fr);
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid #dce7dc;
+  align-items: start;
+}
+
+.plant-characteristic-row:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.plant-characteristic-row dt {
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: #1f5138;
+  line-height: 1.6;
+}
+
+.plant-characteristic-row dd {
+  margin: 0;
+  color: #374151;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 600px) {
+  .plant-characteristics {
+    padding: 16px;
+  }
+
+  .plant-characteristic-row {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+}
+
+/* =========================================
+   COMPARE PLANTS BUTTON
+========================================= */
+
+.product-compare-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin: 20px 0;
+}
+
+.compare-button-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.compare-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 12px 20px;
+  border: 1.5px solid #286345;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #286345;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.compare-button:hover {
+  background: #edf5ef;
+}
+
+.compare-button.compare-selected {
+  background: #286345;
+  color: #ffffff;
+}
+
+.compare-button.compare-selected:hover {
+  background: #1d4d35;
+}
+
+.compare-button:focus-visible,
+.view-compare-link:focus-visible {
+  outline: 3px solid #286345;
+  outline-offset: 4px;
+}
+
+.compare-message {
+  color: #b45309;
+  font-size: 13px;
+  margin: 0;
+}
+
+.view-compare-link {
+  color: #286345;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.view-compare-link:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 600px) {
+  .product-compare-actions {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .compare-button-wrapper,
+  .compare-button {
+    width: 100%;
+  }
+}
+
+/* =========================================
+   COMPARE PLANTS PAGE
+========================================= */
+
+.compare-page {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 32px 24px 60px;
+}
+
+.compare-page-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 20px;
+  margin: 28px 0;
+}
+
+.compare-page-heading h1 {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #244b35;
+  font-size: 32px;
+  margin: 0 0 10px;
+}
+
+.compare-page-heading p {
+  color: #647067;
+  margin: 0;
+}
+
+.compare-counter {
+  background: #edf5ef;
+  color: #286345;
+  padding: 10px 16px;
+  border-radius: 8px;
+  font-weight: 600;
+}
+
+.compare-toolbar {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.compare-add-link,
+.compare-clear-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 18px;
+  border: 1px solid #286345;
+  border-radius: 8px;
+  background: white;
+  color: #286345;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.compare-clear-button {
+  color: #b91c1c;
+  border-color: #e5caca;
+}
+
+.compare-table-container {
+  overflow-x: auto;
+  border: 1px solid #dce5de;
+  border-radius: 12px;
+}
+
+.compare-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: white;
+}
+
+.compare-table th,
+.compare-table td {
+  padding: 18px;
+  border-bottom: 1px solid #dce5de;
+  border-right: 1px solid #dce5de;
+  text-align: left;
+  vertical-align: top;
+  line-height: 1.6;
+}
+
+.compare-table th:first-child {
+  min-width: 160px;
+  width: 180px;
+  background: #edf5ef;
+  color: #244b35;
+}
+
+.compare-table th:not(:first-child),
+.compare-table td {
+  min-width: 210px;
+}
+
+.compare-table tbody tr:nth-child(even) td {
+  background: #f8faf8;
+}
+
+.compare-product-card {
+  position: relative;
+  text-align: center;
+  padding-top: 20px;
+}
+
+.compare-product-image {
+  width: 100%;
+  height: 190px;
+  object-fit: contain;
+  border-radius: 8px;
+}
+
+.compare-product-card h2 {
+  font-size: 17px;
+  color: #244b35;
+  margin: 14px 0;
+}
+
+.compare-remove-button {
+  position: absolute;
+  right: 0;
+  top: 0;
+  border: 0;
+  border-radius: 50%;
+  background: #f3f4f6;
+  color: #555;
+  padding: 6px;
+  cursor: pointer;
+  display: flex;
+}
+
+.compare-remove-button:hover {
+  color: #b91c1c;
+  background: #fee2e2;
+}
+
+.compare-view-product {
+  color: #286345;
+  font-weight: 600;
+  text-decoration: underline;
+}
+
+.compare-price {
+  color: #286345;
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.compare-rating {
+  color: #b7791f;
+  font-weight: 600;
+}
+
+.compare-in-stock {
+  color: #15803d;
+  font-weight: 600;
+}
+
+.compare-out-of-stock {
+  color: #b91c1c;
+  font-weight: 600;
+}
+
+.compare-shop-link {
+  display: inline-block;
+  background: #286345;
+  color: white;
+  padding: 12px 20px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.compare-shop-link:hover {
+  background: #1d4d35;
+}
+
+.compare-empty {
+  padding: 70px 24px;
+  text-align: center;
+  background: #f5f8f5;
+  border-radius: 12px;
+  color: #286345;
+}
+
+.compare-empty p {
+  color: #647067;
+  margin-bottom: 24px;
+}
+
+.compare-page a:focus-visible,
+.compare-page button:focus-visible,
+.compare-table-container:focus-visible {
+  outline: 3px solid #286345;
+  outline-offset: 3px;
+}
+
+.compare-visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (max-width: 600px) {
+  .compare-page {
+    padding: 20px 12px 40px;
+  }
+
+  .compare-page-heading h1 {
+    font-size: 25px;
+  }
+
+  .compare-table th,
+  .compare-table td {
+    padding: 12px;
+  }
+}
+
+/* =========================================
+   HEADER COMPARE LINK
+========================================= */
+
+.header-compare-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #244b35;
+  text-decoration: none;
+  white-space: nowrap;
+  font-size: 14px;
+  font-weight: 500;
+  position: relative;
+}
+
+.header-compare-link:hover {
+  color: #286345;
+}
+
+.header-compare-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 5px;
+  border-radius: 50px;
+  background: #286345;
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.header-compare-link:focus-visible {
+  outline: 2px solid #286345;
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+
+/* Unified Wishlist and Compare Header */
+
+.plantwise-navigation .header-wishlist-link,
+.plantwise-navigation .header-compare-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  color: #283d32;
+  text-decoration: none;
+  white-space: nowrap;
+  font-size: inherit;
+  font-weight: inherit;
+}
+
+.header-wishlist-link .header-cart-icon,
+.header-compare-link .header-cart-icon {
+  flex-shrink: 0;
+}
+
+.header-wishlist-link:focus-visible,
+.header-compare-link:focus-visible {
+  outline: 2px solid #006b3c;
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+/* Consistent Header Font Style */
+
+.plantwise-navigation .header-wishlist-link,
+.plantwise-navigation .header-compare-link {
+  color: #283d32;
+  font-weight: 700;
+}
+
+.header-wishlist-link .header-cart-icon svg,
+.header-compare-link .header-cart-icon svg {
+  color: #283d32;
+  stroke-width: 1.9;
+}
+/* Compare Page - Purchase Actions */
+
+.compare-purchase-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+}
+
+.compare-purchase-actions .add-to-cart-wrapper {
+  width: 100%;
+}
+
+.compare-purchase-actions .add-to-cart-button {
+  width: 100%;
+  min-height: 44px;
+}
+
+.compare-purchase-actions .basket-quantity-control {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.compare-purchase-actions .compare-shop-link {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  text-align: center;
+  background: #ffffff;
+  color: #286345;
+  border: 1px solid #286345;
+}
+
+.compare-purchase-actions .compare-shop-link:hover {
+  background: #edf5ef;
+}
+
+/* =========================================
+   UNIVERSAL PRODUCT RATING
+========================================= */
+
+.product-rating {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 8px 0;
+  line-height: 1.3;
+}
+
+.product-rating-stars {
+  position: relative;
+  display: inline-block;
+  font-family: Arial, sans-serif;
+  font-size: 19px;
+  letter-spacing: 1px;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.product-rating-stars-empty {
+  color: #d1d5db;
+}
+
+.product-rating-stars-filled {
+  position: absolute;
+  top: 0;
+  left: 0;
+  overflow: hidden;
+  color: #f59e0b;
+  white-space: nowrap;
+}
+
+.product-rating-value {
+  color: #283d32;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.product-rating-count {
+  color: #006b3c;
+  font-size: 13px;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.product-rating-count:hover {
+  text-decoration: underline;
+}
+
+.product-rating-count:focus-visible {
+  outline: 2px solid #006b3c;
+  outline-offset: 3px;
+}
+/* Customer Reviews Navigation */
+
+#customer-reviews {
+  scroll-margin-top: 120px;
+}
+
+.product-details-info .product-rating-stars {
+  font-size: 22px;
+}
+
+.product-details-info .product-rating-value {
+  font-size: 16px;
+}
+
+.product-details-info .product-rating-count {
+  font-size: 14px;
+}
+
+/* =========================================
+   TRENDING PLANTS — COMPACT TYPOGRAPHY
+========================================= */
+
+.home-trending-card {
+  font-family: "Times New Roman", Times, serif;
+}
+
+.home-trending-card h3 {
+  font-family: "Times New Roman", Times, serif;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.3;
+  min-height: 0;
+  margin: 0 0 6px;
+}
+
+.home-trending-card h3 a {
+  color: #173b2c;
+}
+
+.home-trending-category {
+  font-size: 14px;
+  font-weight: 400;
+  color: #526b60;
+  margin-bottom: 5px;
+}
+
+.home-trending-card .product-rating {
+  margin: 4px 0 8px;
+  gap: 6px;
+}
+
+.home-trending-card .product-rating-stars {
+  font-family: Arial, sans-serif;
+  font-size: 21px;
+}
+
+.home-trending-card .product-rating-stars-filled {
+  color: #f59e0b;
+}
+
+.home-trending-card .product-rating-value {
+  font-size: 17px;
+  font-weight: 700;
+  color: #173b2c;
+}
+
+.home-trending-card .product-rating-count {
+  font-size: 16px;
+  font-weight: 400;
+  color: #006b3c;
+}
+
+.home-trending-price {
+  font-family: "Times New Roman", Times, serif;
+  font-size: 22px;
+  font-weight: 700;
+  color: #165b43;
+  margin: 4px 0 10px;
+}
+
+.home-trending-card .add-to-cart-wrapper {
+  margin-top: auto;
+}
+
+/* =========================================
+   UNIVERSAL STOCK STATUS
+========================================= */
+
+.pw-price-stock-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  width: 100%;
+  margin: 4px 0 10px;
+}
+
+.pw-price-stock-row > strong {
+  margin: 0;
+}
+
+.pw-stock-status {
+  font-family: "Times New Roman", Times, serif;
+  font-size: 14px;
+  font-weight: 400;
+  color: #526b60;
+  white-space: nowrap;
+}
+
+/* =========================================
+   STOCK STATUS - ALL SHOPPING PAGES
+========================================= */
+
+.pw-price-stock-row > strong,
+.pw-price-stock-row > p {
+  margin: 0;
+}
+
+.pw-price-stock-row .pw-stock-status {
+  margin-left: auto;
+  font-family: "Times New Roman", Times, serif;
+  font-size: 14px;
+  font-weight: 400;
+  color: #526b60;
+  white-space: nowrap;
+}
+
+.pw-cart-price-stock {
+  max-width: 320px;
+  margin: 8px 0 16px;
+}
+
+.home-trending-info .pw-price-stock-row {
+  margin: 8px 0 16px;
+}
+
+.ai-result-info .pw-price-stock-row {
+  margin: 8px 0;
+}
+
+.compare-price .pw-price-stock-row {
+  margin: 0;
+}
+
+/* =========================================
+   UNIVERSAL COMPARE CHECKBOX
+========================================= */
+
+.pw-compare-checkbox-wrapper {
+  width: 100%;
+  margin-top: 12px;
+}
+
+.pw-compare-checkbox {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-family: "Times New Roman", Times, serif;
+  font-size: 15px;
+  font-weight: 400;
+  color: #173b2c;
+  cursor: pointer;
+}
+
+.pw-compare-checkbox input {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  accent-color: #206b48;
+  cursor: pointer;
+}
+
+.pw-compare-checkbox input:focus-visible {
+  outline: 2px solid #206b48;
+  outline-offset: 3px;
+}
+
+.pw-compare-checkbox-message {
+  margin: 6px 0 0;
+  font-size: 13px;
+  color: #b45309;
+  text-align: center;
+}
+
+/* COMPARE - CART AND AI SEARCH */
+
+.cart-item-details .pw-compare-checkbox-wrapper {
+  margin-top: 12px;
+}
+
+.cart-item-details .pw-compare-checkbox {
+  justify-content: flex-start;
+}
+
+.ai-compare-actions {
+  padding: 0 16px 16px;
+}
+
+.ai-compare-actions .pw-compare-checkbox {
+  justify-content: center;
+}

@@ -1,10 +1,15 @@
+
 import Link from "next/link";
+import ProductRating from "@/app/product-rating";
 import { notFound } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import type { Product } from "@/lib/types";
 import { getProductImage } from "@/lib/product-images";
 import WishlistButton from "@/app/wishlist-button";
 import ProductQuantity from "@/app/product-quantity";
+import CompareButton from "@/app/compare-button";
+import RecentlyViewedTracker from "@/app/recently-viewed-tracker";
+import RelatedPlants from "../related-plants";
 
 type ProductDetailsProps = {
   params: Promise<{ id: string }>;
@@ -35,9 +40,22 @@ export default async function ProductDetailsPage({
 
   const { data, error } = await supabase
     .from("products")
-    .select(
-      "id,name,description,price,stock_quantity,image_url,category:categories(name)"
-    )
+    .select(`
+      id,
+      name,
+      short_description,
+      origin,
+      size,
+      care,
+      light_requirements,
+      watering,
+      soil_type,
+      care_level,
+      price,
+      stock_quantity,
+      image_url,
+      category:categories(name)
+    `)
     .eq("id", id)
     .eq("is_active", true)
     .single();
@@ -57,13 +75,18 @@ export default async function ProductDetailsPage({
     console.error("Product reviews error:", reviewsError.message);
   }
 
-  const reviews: ProductReview[] = (reviewsData ?? []) as ProductReview[];
+  const reviews: ProductReview[] =
+    (reviewsData ?? []) as ProductReview[];
+
   const totalReviews = reviews.length;
+
   const averageRating =
     totalReviews > 0
       ? (
-          reviews.reduce((sum, review) => sum + Number(review.rating || 0), 0) /
-          totalReviews
+          reviews.reduce(
+            (sum, review) => sum + Number(review.rating || 0),
+            0
+          ) / totalReviews
         ).toFixed(1)
       : null;
 
@@ -76,15 +99,30 @@ export default async function ProductDetailsPage({
     product.image_url || ""
   );
 
+  const plantAttributes = [
+    { label: "Origin", value: product.origin },
+    { label: "Size", value: product.size },
+    { label: "Care", value: product.care },
+    { label: "Light Requirements", value: product.light_requirements },
+    { label: "Watering", value: product.watering },
+    { label: "Soil Type", value: product.soil_type },
+    { label: "Care Level", value: product.care_level },
+  ];
+
   const renderStars = (rating: number) => {
-    const safeRating = Math.max(0, Math.min(5, Math.round(rating)));
+    const safeRating = Math.max(
+      0,
+      Math.min(5, Math.round(rating))
+    );
+
     return "★".repeat(safeRating) + "☆".repeat(5 - safeRating);
   };
 
   return (
     <section className="product-details-section">
+      <RecentlyViewedTracker productId={product.id} />
       <div className="product-details-container">
-        <nav className="product-breadcrumb">
+        <nav className="product-breadcrumb" aria-label="Breadcrumb">
           <Link href="/">Home</Link>
           <span>/</span>
           <Link href="/products">All Plants</Link>
@@ -108,35 +146,19 @@ export default async function ProductDetailsPage({
           </div>
 
           <div className="product-details-info">
-            <span className="product-details-category">{categoryName}</span>
+            <span className="product-details-category">
+              {categoryName}
+            </span>
 
             <h1>{product.name}</h1>
 
-            <div
-              className="product-rating-summary"
-              style={{
-                display: "flex",
-                alignItems: "center",
-                gap: "8px",
-                margin: "8px 0 12px",
-                fontSize: "0.95rem",
-              }}
-            >
-              {averageRating ? (
-                <>
-                  <span style={{ color: "#d97706", fontSize: "1.1rem" }}>
-                    {renderStars(Number(averageRating))}
-                  </span>
-                  <strong>{averageRating} / 5</strong>
-                  <span style={{ color: "#6b7280" }}>
-                    ({totalReviews}{" "}
-                    {totalReviews === 1 ? "review" : "reviews"})
-                  </span>
-                </>
-              ) : (
-                <span style={{ color: "#6b7280" }}>No reviews yet</span>
-              )}
-            </div>
+            <ProductRating
+              productId={product.id}
+              rating={reviewsError || averageRating === null
+                ? null
+                : Number(averageRating)}
+              reviewCount={reviewsError ? null : totalReviews}
+            />
 
             <strong className="product-details-price">
               £{Number(product.price).toFixed(2)}
@@ -148,11 +170,55 @@ export default async function ProductDetailsPage({
                 : "Out of stock"}
             </p>
 
+            {/* Plant Description */}
             <div className="product-details-description">
               <h2>About this plant</h2>
-              <p>{product.description || "No description available."}</p>
+
+              <p>
+                {product.short_description?.trim() ||
+                  "No description available."}
+              </p>
             </div>
 
+            {/* Plant Characteristics */}
+            <div className="plant-characteristics">
+              <h2>Plant Characteristics</h2>
+
+              <dl className="plant-characteristics-list">
+                {plantAttributes.map((attribute) => (
+                  <div
+                    className="plant-characteristic-row"
+                    key={attribute.label}
+                  >
+                    <dt>{attribute.label}:</dt>
+
+                    <dd>
+                      {attribute.value?.trim() ||
+                        "Information unavailable"}
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+
+            {/* Compare Plants */}
+            <div className="product-compare-actions">
+              <CompareButton
+                product={{
+                  id: product.id,
+                  name: product.name,
+                }}
+              />
+
+              <Link
+                href="/compare"
+                className="view-compare-link"
+              >
+                Compare Plants →
+              </Link>
+            </div>
+
+            {/* Purchase Actions */}
             <div className="product-details-actions">
               <ProductQuantity
                 product={{
@@ -166,7 +232,10 @@ export default async function ProductDetailsPage({
               />
             </div>
 
-            <Link href="/products" className="product-back-link">
+            <Link
+              href="/products"
+              className="product-back-link"
+            >
               ← Continue shopping
             </Link>
           </div>
@@ -174,6 +243,7 @@ export default async function ProductDetailsPage({
 
         {/* Customer Reviews Section */}
         <div
+          id="customer-reviews"
           className="product-reviews-section"
           style={{
             marginTop: "48px",
@@ -192,17 +262,46 @@ export default async function ProductDetailsPage({
             }}
           >
             <div>
-              <h2 style={{ margin: 0 }}>Customer Reviews</h2>
-              {averageRating ? (
-                <p style={{ margin: "6px 0 0", color: "#4b5563" }}>
-                  <span style={{ color: "#d97706", marginRight: "6px" }}>
+              <h2 style={{ margin: 0 }}>
+                Customer Reviews
+              </h2>
+
+              {reviewsError ? (
+                <p role="alert">
+                  Unable to load customer reviews.
+                </p>
+              ) : averageRating ? (
+                <p
+                  style={{
+                    margin: "6px 0 0",
+                    color: "#4b5563",
+                  }}
+                >
+                  <span
+                    style={{
+                      color: "#d97706",
+                      marginRight: "6px",
+                    }}
+                    aria-hidden="true"
+                  >
                     {renderStars(Number(averageRating))}
                   </span>
-                  <strong>{averageRating} out of 5</strong> · Based on{" "}
-                  {totalReviews} {totalReviews === 1 ? "review" : "reviews"}
+
+                  <strong>
+                    {averageRating} out of 5
+                  </strong>
+
+                  {" · Based on "}
+                  {totalReviews}{" "}
+                  {totalReviews === 1 ? "review" : "reviews"}
                 </p>
               ) : (
-                <p style={{ margin: "6px 0 0", color: "#6b7280" }}>
+                <p
+                  style={{
+                    margin: "6px 0 0",
+                    color: "#6b7280",
+                  }}
+                >
                   There are no reviews for this plant yet.
                 </p>
               )}
@@ -236,17 +335,24 @@ export default async function ProductDetailsPage({
                       marginBottom: "6px",
                     }}
                   >
-                    <strong>{review.customer_name}</strong>
-                    <span style={{ color: "#6b7280", fontSize: "0.85rem" }}>
+                    <strong>
+                      {review.customer_name}
+                    </strong>
+
+                    <span
+                      style={{
+                        color: "#6b7280",
+                        fontSize: "0.85rem",
+                      }}
+                    >
                       {review.created_at
-                        ? new Date(review.created_at).toLocaleDateString(
-                            "en-GB",
-                            {
-                              day: "numeric",
-                              month: "short",
-                              year: "numeric",
-                            }
-                          )
+                        ? new Date(
+                            review.created_at
+                          ).toLocaleDateString("en-GB", {
+                            day: "numeric",
+                            month: "short",
+                            year: "numeric",
+                          })
                         : ""}
                     </span>
                   </div>
@@ -288,7 +394,12 @@ export default async function ProductDetailsPage({
             </div>
           )}
         </div>
+
+        {/* Related Plants */}
+        <RelatedPlants currentProduct={product} />
+
       </div>
     </section>
   );
 }
+

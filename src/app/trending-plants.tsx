@@ -1,5 +1,9 @@
 
 import Link from "next/link";
+import ProductRating from "@/app/product-rating";
+import CompareCheckbox from "@/app/compare-checkbox";
+import StockStatus from "@/app/stock-status";
+import { getProductRatings } from "@/lib/product-ratings";
 import { createClient } from "@/lib/supabase/server";
 import type { Product } from "@/lib/types";
 import { getProductImage } from "@/lib/product-images";
@@ -18,9 +22,22 @@ export default async function TrendingPlants() {
   if (supabase) {
     const { data, error } = await supabase
       .from("products")
-      .select(
-        "id,name,description,price,stock_quantity,image_url,category:categories(name)"
-      )
+      .select(`
+        id,
+        name,
+        short_description,
+        origin,
+        size,
+        care,
+        light_requirements,
+        watering,
+        soil_type,
+        care_level,
+        price,
+        stock_quantity,
+        image_url,
+        category:categories(name)
+      `)
       .eq("is_active", true)
       .gt("stock_quantity", 0)
       .order("name")
@@ -33,6 +50,13 @@ export default async function TrendingPlants() {
     }
   }
 
+  const ratings = supabase
+    ? await getProductRatings(
+        supabase,
+        products.map((product) => product.id)
+      )
+    : new Map();
+
   if (products.length === 0) {
     return null;
   }
@@ -40,7 +64,6 @@ export default async function TrendingPlants() {
   return (
     <section className="home-trending">
       <div className="home-trending-inner">
-
         <div className="home-trending-top">
           <h2>
             <img
@@ -88,15 +111,15 @@ export default async function TrendingPlants() {
                   />
 
                   <Link
-  href={`/products/${product.id}`}
-  className="home-trending-product-link"
->
-  <img
-    src={image}
-    alt={product.name}
-    loading="lazy"
-  />
-</Link>
+                    href={`/products/${product.id}`}
+                    className="home-trending-product-link"
+                  >
+                    <img
+                      src={image}
+                      alt={product.name}
+                      loading="lazy"
+                    />
+                  </Link>
                 </div>
 
                 <div className="home-trending-info">
@@ -105,14 +128,26 @@ export default async function TrendingPlants() {
                   </span>
 
                   <h3>
-  <Link href={`/products/${product.id}`}>
-    {product.name}
-  </Link>
-</h3>
+                    <Link href={`/products/${product.id}`}>
+                      {product.name}
+                    </Link>
+                  </h3>
 
-                  <strong className="home-trending-price">
-                    £{Number(product.price).toFixed(2)}
-                  </strong>
+                  <ProductRating
+                    productId={product.id}
+                    rating={ratings.get(product.id)?.rating ?? null}
+                    reviewCount={ratings.get(product.id)?.review_count ?? null}
+                  />
+
+                  <div className="pw-price-stock-row">
+                    <strong className="home-trending-price">
+                      £{Number(product.price).toFixed(2)}
+                    </strong>
+
+                    <StockStatus
+                      quantity={product.stock_quantity}
+                    />
+                  </div>
 
                   <AddToCartButton
                     product={{
@@ -124,12 +159,17 @@ export default async function TrendingPlants() {
                       image,
                     }}
                   />
+              <CompareCheckbox
+                product={{
+                  id: product.id,
+                  name: product.name,
+                }}
+              />
                 </div>
               </article>
             );
           })}
         </div>
-
       </div>
     </section>
   );
