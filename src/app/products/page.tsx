@@ -39,7 +39,9 @@ export default async function ProductsPage({
     return (
       <section className="section">
         <p role="alert">
-          Supabase is not connected.
+          Supabase is not configured in this environment. Set
+          {" "}NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_ANON_KEY
+          {" "}to connect to the team&apos;s existing project.
         </p>
       </section>
     );
