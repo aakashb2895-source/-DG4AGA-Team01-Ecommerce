@@ -1,4 +1,5 @@
 import WishlistHeader from "./wishlist-header";
+import WishlistSync from "./wishlist-sync";
 
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -34,6 +35,7 @@ export default async function RootLayout({
   return (
     <html lang="en">
       <body>
+        <WishlistSync userId={user?.id ?? null} />
         <header className="plantwise-header">
           <div className="plantwise-header-inner">
 

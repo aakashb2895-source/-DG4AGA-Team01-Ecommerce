@@ -17,7 +17,6 @@ import {
 
 import {
   getWishlist,
-  toggleWishlist,
   type WishlistProduct,
 } from "@/lib/wishlist";
 
@@ -77,16 +76,15 @@ export default function WishlistPage() {
     void update();
 
     window.addEventListener("wishlist-updated", update);
+    window.addEventListener("storage", update);
 
     return () => {
       active = false;
       window.removeEventListener("wishlist-updated", update);
+      window.removeEventListener("storage", update);
     };
   }, []);
 
-  function removeProduct(product: WishlistProduct) {
-    toggleWishlist(product);
-  }
 
   async function shareWishlist() {
     const text = [

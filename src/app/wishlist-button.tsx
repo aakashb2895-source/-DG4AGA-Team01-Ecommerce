@@ -1,27 +1,27 @@
-
 "use client";
 
-import { useSyncExternalStore } from "react";
+import { useState, useSyncExternalStore } from "react";
+
 import {
   isInWishlist,
   toggleWishlist,
+  getWishlistSnapshot,
+  isWishlistReady,
   type WishlistProduct,
 } from "@/lib/wishlist";
 
-function subscribeToWishlist(callback: () => void) {
+function subscribe(callback: () => void) {
   window.addEventListener("wishlist-updated", callback);
+  window.addEventListener("storage", callback);
 
   return () => {
     window.removeEventListener("wishlist-updated", callback);
+    window.removeEventListener("storage", callback);
   };
 }
 
-function getWishlistSnapshot() {
-  return localStorage.getItem("plantwise-wishlist") ?? "";
-}
-
 function getServerSnapshot() {
-  return "";
+  return "[]";
 }
 
 export default function WishlistButton({
@@ -29,34 +29,61 @@ export default function WishlistButton({
 }: {
   product: WishlistProduct;
 }) {
-  const wishlistSnapshot = useSyncExternalStore(
-    subscribeToWishlist,
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState("");
+
+  useSyncExternalStore(
+    subscribe,
     getWishlistSnapshot,
     getServerSnapshot
   );
 
-  const saved = wishlistSnapshot
-    ? isInWishlist(product.id)
-    : false;
+  const ready = useSyncExternalStore(
+    subscribe,
+    isWishlistReady,
+    () => false
+  );
 
-  function handleClick() {
-    toggleWishlist(product);
+  const saved = isInWishlist(product.id);
+
+  async function handleClick() {
+    if (busy || !ready) return;
+
+    setBusy(true);
+    setError("");
+
+    try {
+      await toggleWishlist(product);
+    } catch {
+      setError("Unable to update wishlist. Please try again.");
+    } finally {
+      setBusy(false);
+    }
   }
 
   return (
-    <button
-      type="button"
-      className={`wishlist-button ${saved ? "saved" : ""}`}
-      onClick={handleClick}
-      aria-label={
-        saved
-          ? `Remove ${product.name} from wishlist`
-          : `Add ${product.name} to wishlist`
-      }
-      aria-pressed={saved}
-      title={saved ? "Remove from wishlist" : "Add to wishlist"}
-    >
-      {saved ? "♥" : "♡"}
-    </button>
+    <>
+      <button
+        type="button"
+        className={`wishlist-button ${saved ? "saved" : ""}`}
+        onClick={handleClick}
+        disabled={busy || !ready}
+        aria-label={
+          saved
+            ? `Remove ${product.name} from wishlist`
+            : `Add ${product.name} to wishlist`
+        }
+        aria-pressed={saved}
+        title={saved ? "Remove from wishlist" : "Add to wishlist"}
+      >
+        {saved ? "♥" : "♡"}
+      </button>
+
+      {error && (
+        <span role="alert" className="pw-wishlist-feedback">
+          {error}
+        </span>
+      )}
+    </>
   );
 }
