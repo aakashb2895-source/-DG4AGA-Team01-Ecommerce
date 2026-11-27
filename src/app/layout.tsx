@@ -5,7 +5,7 @@ import Link from "next/link";
 import Image from "next/image";
 
 import { createClient } from "@/lib/supabase/server";
-import SignOutButton from "./sign-out-button";
+import MyAccountMenu from "./my-account-menu";
 import ProductSearch from "./product-search";
 import CartHeader from "./cart-header";
 import CompareHeader from "./compare-header";
@@ -70,7 +70,7 @@ export default async function RootLayout({
               </Link>
 
               {user ? (
-                <SignOutButton />
+                <MyAccountMenu email={user.email} />
               ) : (
                 <Link
                   href="/login"
