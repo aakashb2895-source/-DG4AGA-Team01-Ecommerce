@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import ProfileForm from "./profile-form";
+import DeliveryAddresses from "./delivery-addresses";
 import {
   House,
   UserRound,
@@ -185,10 +186,7 @@ export default function AccountDashboard({
           )}
 
           {activeTab === "addresses" && (
-            <div className="pw-account-panel">
-              <h1>Delivery Addresses</h1>
-              <p>Address management is not connected yet.</p>
-            </div>
+            <DeliveryAddresses />
           )}
 
           {activeTab === "settings" && (

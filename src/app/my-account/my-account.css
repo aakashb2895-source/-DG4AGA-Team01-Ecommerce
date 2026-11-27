@@ -779,3 +779,266 @@
   }
 }
 
+
+/* ========================================
+   DELIVERY ADDRESSES
+======================================== */
+
+.pw-address-panel {
+  font-family: Arial, sans-serif;
+  color: #24372c;
+}
+
+.pw-address-heading {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 30px;
+}
+
+.pw-address-heading > svg {
+  color: #286749;
+  flex-shrink: 0;
+}
+
+.pw-address-heading h1 {
+  font-family: Georgia, serif;
+  font-size: 30px;
+  margin: 0 0 7px;
+  color: #214b36;
+}
+
+.pw-address-heading p {
+  color: #718078;
+  font-size: 14px;
+  margin: 0;
+}
+
+.pw-address-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.pw-address-card {
+  background: #fff;
+  border: 1px solid #dce7de;
+  border-radius: 14px;
+  padding: 22px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.pw-address-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.pw-address-card-top h3 {
+  margin: 0;
+  color: #28563d;
+  font-size: 18px;
+}
+
+.pw-address-default {
+  background: #e5f1e7;
+  color: #286749;
+  border-radius: 20px;
+  padding: 6px 11px;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.pw-address-details {
+  font-size: 14px;
+  line-height: 1.7;
+  color: #52635a;
+}
+
+.pw-address-details p {
+  margin: 3px 0;
+}
+
+.pw-address-details strong {
+  color: #253c30;
+}
+
+.pw-address-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+  border-top: 1px solid #e5ebe6;
+  margin-top: 20px;
+  padding-top: 16px;
+}
+
+.pw-address-actions button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: transparent;
+  border: none;
+  padding: 0;
+  font-size: 13px;
+  color: #286749;
+  cursor: pointer;
+}
+
+.pw-address-actions button:hover {
+  text-decoration: underline;
+}
+
+.pw-address-actions .pw-address-delete {
+  color: #a94444;
+}
+
+.pw-address-add {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 240px;
+  border: 2px dashed #b9d1bf;
+  border-radius: 14px;
+  background: #f6faf6;
+  color: #286749;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.pw-address-add:hover {
+  background: #eaf4eb;
+}
+
+.pw-address-add strong {
+  font-size: 16px;
+}
+
+.pw-address-add small {
+  color: #718078;
+}
+
+.pw-address-form {
+  margin-top: 28px;
+  padding: 25px;
+  border: 1px solid #dce7de;
+  border-radius: 14px;
+  background: #f8fbf8;
+}
+
+.pw-address-form h2 {
+  font-family: Georgia, serif;
+  color: #214b36;
+  margin: 0 0 24px;
+  font-size: 23px;
+}
+
+.pw-address-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.pw-address-form-grid label {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.pw-address-form-grid input {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  padding: 12px 14px;
+  border: 1px solid #d2ddd4;
+  border-radius: 8px;
+  background: white;
+  color: #253c30;
+  font-size: 14px;
+}
+
+.pw-address-form-grid input:focus {
+  outline: 2px solid #8bb69a;
+  outline-offset: 1px;
+}
+
+.pw-address-form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 25px;
+}
+
+.pw-address-save,
+.pw-address-cancel {
+  border-radius: 8px;
+  padding: 12px 25px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.pw-address-save {
+  background: #286749;
+  border: 1px solid #286749;
+  color: white;
+}
+
+.pw-address-save:hover {
+  background: #1d5138;
+}
+
+.pw-address-cancel {
+  background: white;
+  border: 1px solid #cbd9cf;
+  color: #52635a;
+}
+
+.pw-address-success,
+.pw-address-error {
+  padding: 12px 16px;
+  border-radius: 8px;
+  font-size: 14px;
+  margin-bottom: 20px;
+}
+
+.pw-address-success {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #e7f4e9;
+  color: #286749;
+}
+
+.pw-address-error {
+  background: #fceaea;
+  color: #a94444;
+}
+
+.pw-address-panel button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+@media (max-width: 750px) {
+  .pw-address-grid,
+  .pw-address-form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .pw-address-heading h1 {
+    font-size: 25px;
+  }
+
+  .pw-address-form {
+    padding: 18px;
+  }
+}
