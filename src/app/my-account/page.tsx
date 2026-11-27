@@ -18,16 +18,32 @@ export default async function MyAccountPage() {
     redirect("/login");
   }
 
-  const { data: profile } = await supabase
+  const { data: profile, error } = await supabase
     .from("profiles")
-    .select("display_name")
+    .select(
+      "display_name, first_name, last_name, phone, created_at"
+    )
     .eq("id", user.id)
     .maybeSingle();
 
+  if (error || !profile) {
+    return <p>Unable to load your profile. Please try again.</p>;
+  }
+
   return (
     <AccountDashboard
-      name={profile?.display_name?.trim() || "Plant Lover"}
+      name={
+        profile.first_name?.trim() ||
+        profile.display_name?.trim() ||
+        "Plant Lover"
+      }
       email={user.email || ""}
+      profile={{
+        first_name: profile.first_name || "",
+        last_name: profile.last_name || "",
+        phone: profile.phone || "",
+        created_at: profile.created_at || "",
+      }}
     />
   );
 }

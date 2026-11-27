@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import ProfileForm from "./profile-form";
 import {
   House,
   UserRound,
@@ -17,11 +18,18 @@ import SignOutButton from "../sign-out-button";
 type Props = {
   name: string;
   email: string;
+  profile: {
+    first_name: string;
+    last_name: string;
+    phone: string;
+    created_at: string;
+  };
 };
 
 export default function AccountDashboard({
   name,
   email,
+  profile,
 }: Props) {
   const [activeTab, setActiveTab] = useState("overview");
   const [wishlistCount, setWishlistCount] = useState(0);
@@ -166,14 +174,7 @@ export default function AccountDashboard({
           )}
 
           {activeTab === "profile" && (
-            <div className="pw-account-panel">
-              <h1>My Profile</h1>
-              <p>Manage your personal information.</p>
-              <label>Display name</label>
-              <input value={name} readOnly />
-              <label>Email address</label>
-              <input value={email} readOnly />
-            </div>
+            <ProfileForm profile={profile} email={email} />
           )}
 
           {activeTab === "orders" && (

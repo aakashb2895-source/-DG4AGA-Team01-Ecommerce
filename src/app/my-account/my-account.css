@@ -637,3 +637,145 @@
   stroke-width: 2.2;
 }
 
+
+/* My Profile */
+
+.pw-profile-panel {
+  font-family: Arial, Helvetica, sans-serif;
+  color: #111111;
+  padding: 20px;
+}
+
+.pw-profile-heading {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding-bottom: 25px;
+  margin-bottom: 25px;
+  border-bottom: 1px solid #e5e9e3;
+}
+
+.pw-profile-heading h1 {
+  font-size: 36px;
+  margin: 0 0 8px;
+}
+
+.pw-profile-heading p {
+  margin: 0;
+  color: #555555;
+}
+
+.pw-profile-panel form {
+  max-width: 800px;
+}
+
+.pw-profile-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.pw-profile-panel label {
+  display: block;
+  margin: 20px 0 9px;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.pw-profile-panel input {
+  width: 100%;
+  max-width: none;
+  min-height: 48px;
+  padding: 12px 15px;
+  background: #ffffff;
+  border: 1px solid #d4ded1;
+  border-radius: 9px;
+  font-size: 16px;
+  color: #222222;
+}
+
+.pw-profile-panel input:focus {
+  outline: 2px solid #79a77a;
+  outline-offset: 1px;
+}
+
+.pw-profile-panel input[readonly] {
+  background: #f4f6f3;
+  color: #666666;
+}
+
+.pw-profile-locked {
+  position: relative;
+}
+
+.pw-profile-locked input {
+  padding-right: 45px;
+}
+
+.pw-profile-locked svg {
+  position: absolute;
+  right: 15px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #71806f;
+}
+
+.pw-profile-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-top: 30px;
+}
+
+.pw-profile-actions button {
+  padding: 13px 30px;
+  border-radius: 10px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.pw-profile-actions button[type="submit"] {
+  background: #075518;
+  color: white;
+  border: 1px solid #075518;
+}
+
+.pw-profile-actions button[type="button"] {
+  background: white;
+  color: #183b23;
+  border: 1px solid #ccd8ca;
+}
+
+.pw-profile-actions button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.pw-profile-success,
+.pw-profile-error {
+  margin-top: 20px;
+  padding: 14px;
+  border-radius: 8px;
+}
+
+.pw-profile-success {
+  background: #e7f4e4;
+  color: #075518;
+}
+
+.pw-profile-error {
+  background: #fff0f0;
+  color: #a12626;
+}
+
+@media (max-width: 600px) {
+  .pw-profile-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .pw-profile-panel {
+    padding: 5px;
+  }
+}
+
