@@ -284,3 +284,13 @@
     font-size: 16px;
   }
 }
+
+
+/* Reduce spacing below PlantWISE branding */
+.brand {
+  margin-bottom: 10px;
+}
+
+.brand + .heading {
+  margin-top: 0;
+}
