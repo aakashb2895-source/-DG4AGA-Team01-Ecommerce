@@ -3116,3 +3116,143 @@
 .ai-compare-actions .pw-compare-checkbox {
   justify-content: center;
 }
+/* ==========================================
+   PlantWISE Floating Homepage Chatbot
+   ========================================== */
+
+.plant-chatbot-floating {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 12px;
+}
+
+.plant-chatbot-toggle {
+  width: 60px;
+  height: 60px;
+  border: none;
+  border-radius: 50%;
+  background: #176b46;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+  transition: background 0.2s, transform 0.2s;
+}
+
+.plant-chatbot-toggle:hover {
+  background: #105336;
+  transform: scale(1.05);
+}
+
+.plant-chatbot-floating .plant-chatbot {
+  width: min(400px, calc(100vw - 48px));
+  max-height: min(580px, calc(100dvh - 120px));
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  background: #ffffff;
+  overflow: hidden;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.2);
+}
+
+.plant-chatbot-floating .plant-chatbot-header {
+  padding: 16px;
+  flex-shrink: 0;
+}
+
+.plant-chatbot-floating .plant-chatbot-header h2 {
+  font-size: 17px;
+}
+
+.plant-chatbot-close {
+  margin-left: auto;
+  background: transparent;
+  color: #ffffff;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 40px;
+  min-height: 40px;
+  border-radius: 8px;
+}
+
+.plant-chatbot-close:hover {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.plant-chatbot-floating .plant-chatbot-messages {
+  flex: 1;
+  min-height: 0;
+  height: auto;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 14px;
+}
+
+.plant-chatbot-floating .plant-chatbot-form {
+  flex-shrink: 0;
+  padding: 12px;
+}
+
+.plant-chatbot-floating .plant-chatbot-form input {
+  min-width: 0;
+  font-size: 16px;
+}
+
+.plant-chatbot-floating .plant-chatbot-note {
+  flex-shrink: 0;
+  font-size: 11px;
+  padding: 8px 12px;
+}
+
+.plant-chatbot-floating .plant-chatbot-product {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.plant-chatbot-floating .plant-chatbot-product-image {
+  width: 65px;
+  height: 65px;
+  object-fit: cover;
+}
+
+.plant-chatbot-toggle:focus-visible,
+.plant-chatbot-close:focus-visible,
+.plant-chatbot-floating button:focus-visible,
+.plant-chatbot-floating a:focus-visible,
+.plant-chatbot-floating input:focus-visible {
+  outline: 3px solid #d4a72c;
+  outline-offset: 2px;
+}
+
+/* Mobile responsive chatbot */
+
+@media (max-width: 600px) {
+  .plant-chatbot-floating {
+    right: 12px;
+    bottom: 12px;
+  }
+
+  .plant-chatbot-floating .plant-chatbot {
+    width: min(400px, calc(100vw - 24px));
+    max-height: calc(100dvh - 100px);
+  }
+
+  .plant-chatbot-toggle {
+    width: 54px;
+    height: 54px;
+  }
+
+  .plant-chatbot-floating .plant-chatbot-header {
+    padding: 12px;
+  }
+}
