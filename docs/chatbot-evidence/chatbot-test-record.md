@@ -49,12 +49,13 @@ Dependency installation reported seven moderate and one high vulnerability. Thes
 
 ## 5. Evidence Screenshots
 
-- 06-chatbot-product-link-verification.png
-- 07-chatbot-supabase-price-verification.png
-- 08-chatbot-combined-preferences-product.png
-- 09-chatbot-combined-preferences-response.png
-- 10-chatbot-remaining-recommendations.png
+All uploaded functional testing screenshots are available in the following evidence folder:
 
+[View Chatbot Testing Screenshots](./Screenshots/)
+
+The evidence includes chatbot functionality, budget filtering, no-match handling, product navigation and combined preference testing.
+
+Budget filtering and combined preference matching remain partially verified.
 ## 6. Conclusion
 
 The AI chatbot successfully retrieved live catalogue recommendations, displayed product information, handled unavailable results and provided working product navigation.
