@@ -12,7 +12,7 @@ import {
   Leaf,
   CheckCircle2,
 } from "lucide-react";
-import PlantChatbot from "./chatbot";
+
 
 function extractBudget(query) {
   const patterns = [
@@ -621,7 +621,7 @@ export default function Page() {
         </section>
       )}
 
-      <PlantChatbot />
+      
 
     </main>
   );
