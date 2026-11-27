@@ -4,6 +4,8 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import ProfileForm from "./profile-form";
 import AccountSettings from "./account-settings";
+import { MyOrders, RecentOrders } from "./orders";
+import type { Order } from "./order-types";
 import DeliveryAddresses from "./delivery-addresses";
 import {
   House,
@@ -34,6 +36,10 @@ export default function AccountDashboard({
   profile,
 }: Props) {
   const [activeTab, setActiveTab] = useState("overview");
+
+  // Real orders will be connected after Functional Checkout.
+  const orders: Order[] = [];
+
   const [wishlistCount, setWishlistCount] = useState(0);
 
   useEffect(() => {
@@ -153,25 +159,10 @@ export default function AccountDashboard({
                 </button>
               </div>
 
-              <div className="pw-account-orders">
-                <div className="pw-account-section-heading">
-                  <h2>Recent Orders</h2>
-                  <button onClick={() => setActiveTab("orders")}>
-                    View All Orders →
-                  </button>
-                </div>
-
-                <div className="pw-account-empty">
-                  <img
-                  src="/images/Front%20page/My%20Account%20Box.png"
-                  alt=""
-                  className="pw-account-empty-icon"
-                />
-                  <h3>You haven’t placed any orders yet.</h3>
-                  <p>Start shopping for your favourite plants!</p>
-                  <Link href="/products">Shop Plants</Link>
-                </div>
-              </div>
+              <RecentOrders
+                orders={orders}
+                onViewAll={() => setActiveTab("orders")}
+              />
             </>
           )}
 
@@ -180,10 +171,7 @@ export default function AccountDashboard({
           )}
 
           {activeTab === "orders" && (
-            <div className="pw-account-panel">
-              <h1>My Orders</h1>
-              <p>Order history is not connected yet.</p>
-            </div>
+            <MyOrders orders={orders} />
           )}
 
           {activeTab === "addresses" && (
