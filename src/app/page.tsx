@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Truck, Sprout, ShieldCheck, Sparkles, ArrowRight } from "lucide-react";
 import ShopByCategory from "./shop-by-category";
 import TrendingPlants from "./trending-plants";
+import PlantChatbot from "./ai-search/chatbot";
 
 export default function Home() {
   return (
@@ -125,8 +126,10 @@ export default function Home() {
 
 {/* Trending Plants */}
 <TrendingPlants />
+
+{/* Homepage Floating AI Chatbot */}
+<PlantChatbot />
     </>
   );
 }
-
 
