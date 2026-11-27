@@ -2,10 +2,11 @@
 "use client";
 
 import { useState } from "react";
+import { LogOut } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
 
-export default function SignOutButton() {
+export default function SignOutButton({ accountStyle = false }: { accountStyle?: boolean }) {
   const router = useRouter();
   const [busy, setBusy] = useState(false);
   const [errorMessage, setErrorMessage] = useState("");
@@ -40,7 +41,8 @@ export default function SignOutButton() {
         onClick={handleSignOut}
         disabled={busy}
       >
-        {busy ? "Signing out..." : "Sign out"}
+        {accountStyle && <LogOut size={26} strokeWidth={2} aria-hidden="true" />}
+        {busy ? "Signing out..." : accountStyle ? "Log Out" : "Sign out"}
       </button>
       {errorMessage && <span role="alert">{errorMessage}</span>}
     </>

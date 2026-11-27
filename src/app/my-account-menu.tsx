@@ -1,57 +1,33 @@
-"use client";
-
-import { useState } from "react";
-import SignOutButton from "./sign-out-button";
+import Link from "next/link";
 
 type MyAccountMenuProps = {
   email?: string;
 };
 
-export default function MyAccountMenu({ email }: MyAccountMenuProps) {
-  const [isOpen, setIsOpen] = useState(false);
-
+export default function MyAccountMenu(
+  _props: MyAccountMenuProps
+) {
   return (
-    <div
-      className="account-menu"
-      onKeyDown={(event) => {
-        if (event.key === "Escape") setIsOpen(false);
-      }}
+    <Link
+      href="/my-account"
+      className="account-link"
     >
-      <button
-        type="button"
-        className="account-menu-trigger"
-        aria-expanded={isOpen}
-        aria-controls="account-menu-panel"
-        onClick={() => setIsOpen((open) => !open)}
+      <svg
+        width="23"
+        height="23"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.8"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        aria-hidden="true"
       >
-        <svg
-          width="23"
-          height="23"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="1.8"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          aria-hidden="true"
-        >
-          <circle cx="12" cy="7" r="4" />
-          <path d="M4 21v-2a8 8 0 0 1 16 0v2" />
-        </svg>
-        <span>My Account</span>
-      </button>
+        <circle cx="12" cy="7" r="4" />
+        <path d="M4 21v-2a8 8 0 0 1 16 0v2" />
+      </svg>
 
-      {isOpen && (
-        <div
-          id="account-menu-panel"
-          className="account-menu-panel"
-        >
-          <p className="account-menu-email">
-            {email ?? "Signed in"}
-          </p>
-          <SignOutButton />
-        </div>
-      )}
-    </div>
+      <span>My Account</span>
+    </Link>
   );
 }
