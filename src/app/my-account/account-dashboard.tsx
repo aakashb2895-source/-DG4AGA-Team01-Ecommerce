@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import ProfileForm from "./profile-form";
+import AccountSettings from "./account-settings";
 import DeliveryAddresses from "./delivery-addresses";
 import {
   House,
@@ -190,13 +191,7 @@ export default function AccountDashboard({
           )}
 
           {activeTab === "settings" && (
-            <div className="pw-account-panel">
-              <h1>Account Settings</h1>
-              <p>Manage your account security.</p>
-              <Link href="/forgot-password">
-                Reset Password
-              </Link>
-            </div>
+            <AccountSettings email={email} />
           )}
 
         </div>

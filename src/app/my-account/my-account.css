@@ -1042,3 +1042,195 @@
     padding: 18px;
   }
 }
+
+/* ========================================
+   ACCOUNT SETTINGS
+======================================== */
+
+.pw-settings-panel {
+  font-family: Arial, sans-serif;
+  color: #24372c;
+}
+
+.pw-settings-heading {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 30px;
+}
+
+.pw-settings-heading > svg {
+  color: #286749;
+  flex-shrink: 0;
+}
+
+.pw-settings-heading h1 {
+  font-family: Georgia, serif;
+  font-size: 30px;
+  color: #214b36;
+  margin: 0 0 7px;
+}
+
+.pw-settings-heading p {
+  color: #718078;
+  font-size: 14px;
+  margin: 0;
+}
+
+.pw-settings-card {
+  border: 1px solid #dce7de;
+  background: #fff;
+  border-radius: 14px;
+  padding: 25px;
+  margin-bottom: 22px;
+}
+
+.pw-settings-card h2 {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-family: Georgia, serif;
+  font-size: 21px;
+  color: #214b36;
+  margin: 0 0 12px;
+}
+
+.pw-settings-card h2 svg {
+  color: #286749;
+  width: 23px;
+}
+
+.pw-settings-card p {
+  font-size: 14px;
+  color: #718078;
+  margin-bottom: 22px;
+}
+
+.pw-settings-card form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  max-width: 520px;
+}
+
+.pw-settings-card form label {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.pw-settings-card form input {
+  width: 100%;
+  box-sizing: border-box;
+  border: 1px solid #d2ddd4;
+  border-radius: 8px;
+  padding: 12px 14px;
+  font-size: 14px;
+  color: #253c30;
+  background: #fff;
+}
+
+.pw-settings-card input[readonly] {
+  background: #f4f7f4;
+  color: #718078;
+}
+
+.pw-settings-card input:focus-visible {
+  outline: 2px solid #8bb69a;
+  outline-offset: 2px;
+}
+
+.pw-settings-card button {
+  align-self: flex-start;
+  background: #286749;
+  color: white;
+  border: 1px solid #286749;
+  border-radius: 8px;
+  padding: 12px 24px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.pw-settings-card button:hover {
+  background: #1d5138;
+}
+
+.pw-settings-card button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.pw-settings-card small {
+  color: #718078;
+  font-size: 12px;
+}
+
+.pw-settings-card a {
+  color: #286749;
+  font-size: 13px;
+}
+
+.pw-settings-toggle-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 15px 0;
+  border-bottom: 1px solid #e5ebe6;
+  font-size: 14px;
+}
+
+.pw-settings-toggle {
+  appearance: none;
+  width: 44px;
+  height: 24px;
+  border: none;
+  border-radius: 20px;
+  background: #c3ccc5;
+  position: relative;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background 0.2s;
+}
+
+.pw-settings-toggle::before {
+  content: "";
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  left: 3px;
+  top: 3px;
+  border-radius: 50%;
+  background: white;
+  transition: transform 0.2s;
+}
+
+.pw-settings-toggle:checked {
+  background: #286749;
+}
+
+.pw-settings-toggle:checked::before {
+  transform: translateX(20px);
+}
+
+.pw-settings-toggle:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.pw-settings-card > button {
+  margin-top: 22px;
+}
+
+@media (max-width: 750px) {
+  .pw-settings-card {
+    padding: 18px;
+  }
+
+  .pw-settings-heading h1 {
+    font-size: 25px;
+  }
+}
