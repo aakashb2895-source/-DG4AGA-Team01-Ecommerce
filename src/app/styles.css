@@ -3173,3 +3173,39 @@
 .ai-compare-actions .pw-compare-checkbox {
   justify-content: center;
 }
+
+/* AI Search - Explainable AI card alignment */
+
+.ai-results-grid {
+  align-items: stretch;
+}
+
+.ai-result-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.ai-result-card .ai-result-product-link {
+  flex: 1;
+}
+
+.ai-result-card .ai-explanation {
+  display: flex;
+  flex-direction: column;
+  min-height: 260px;
+}
+
+.ai-result-card .ai-explanation > p:last-child {
+  margin-top: auto;
+}
+
+.ai-result-card .ai-compare-actions {
+  margin-top: auto;
+}
+
+@media (max-width: 768px) {
+  .ai-result-card .ai-explanation {
+    min-height: 0;
+  }
+}
