@@ -13,6 +13,7 @@ import {
   CheckCircle2,
 } from "lucide-react";
 import PlantChatbot from "./chatbot";
+import { buildExplanations } from "./explanations.js";
 
 function extractBudget(query) {
   const patterns = [
@@ -87,11 +88,12 @@ export default function Page() {
   const worker = useRef(null);
   const searchId = useRef(0);
   const searchInProgress = useRef(false);
+  const submittedQuery = useRef("");
 
   const [query, setQuery] = useState("");
 
   const [status, setStatus] = useState(
-    "Ready to search. The first search may take longer while the AI model downloads."
+    "Ready to find personalised plant recommendations."
   );
 
   const [results, setResults] = useState([]);
@@ -136,7 +138,14 @@ export default function Page() {
 
       // AI search results
       if (data.type === "result") {
-        const ranked = data.ranked || [];
+        const ranked = (data.ranked || []).map((product) => ({
+          ...product,
+          recommendation_source: "semantic",
+          explanations: buildExplanations(
+            product,
+            submittedQuery.current
+          ),
+        }));
 
         setResults(ranked);
         setIsLoading(false);
@@ -151,7 +160,7 @@ export default function Page() {
         }
 
         setStatus(
-          `Search complete. ${ranked.length} matching ${
+          `Semantic Search complete. ${ranked.length} matching ${
             ranked.length === 1 ? "plant" : "plants"
           } found.`
         );
@@ -201,6 +210,7 @@ export default function Page() {
 
     const currentSearch = ++searchId.current;
     const searchQuery = query.trim();
+    submittedQuery.current = searchQuery;
 
     searchInProgress.current = true;
 
@@ -208,9 +218,85 @@ export default function Page() {
     setLoadingProgress(null);
     setResults([]);
 
-    setStatus("Loading the latest plant catalogue...");
+    setStatus("Analysing your preferences with Gemini AI...");
 
     try {
+      let geminiData = null;
+
+      try {
+        const response = await fetch("/api/gemini-search", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          cache: "no-store",
+          signal: AbortSignal.timeout(32000),
+          body: JSON.stringify({
+            query: searchQuery,
+          }),
+        });
+
+        const payload = await response.json();
+
+        if (response.status === 422 || response.status === 400) {
+          if (currentSearch !== searchId.current) return;
+
+          setStatus(
+            payload.error || "Please revise your search."
+          );
+          setIsLoading(false);
+          setLoadingProgress(null);
+          searchInProgress.current = false;
+          return;
+        }
+
+        if (response.ok) {
+          geminiData = payload;
+        }
+      } catch {
+        // Network errors and timeouts trigger fallback.
+      }
+
+      if (currentSearch !== searchId.current) return;
+
+      if (
+        geminiData?.mode === "gemini" &&
+        geminiData.fallback === false &&
+        Array.isArray(geminiData.products)
+      ) {
+        const ranked = geminiData.products.map((product) => ({
+          ...product,
+          recommendation_source: "gemini",
+          explanations: buildExplanations(
+            product,
+            searchQuery
+          ),
+        }));
+
+        setResults(ranked);
+        setIsLoading(false);
+        setLoadingProgress(null);
+        searchInProgress.current = false;
+
+        if (ranked.length === 0) {
+          setStatus(
+            "No plants match your requirements. Try changing your preferences."
+          );
+        } else {
+          setStatus(
+            `Gemini AI Search complete. ${ranked.length} matching ${
+              ranked.length === 1 ? "plant" : "plants"
+            } found.`
+          );
+        }
+
+        return;
+      }
+
+      setStatus(
+        "Gemini is temporarily unavailable. Switching to Semantic Search..."
+      );
+
       // Fetch current products from Supabase API
       const response = await fetch("/api/ai-products", {
         method: "GET",
@@ -243,7 +329,7 @@ export default function Page() {
         return;
       }
 
-      setStatus("Analysing your plant preferences...");
+      setStatus("Analysing your preferences with Semantic Search...");
 
       // Send live catalogue data to AI Worker
       worker.current.postMessage({
@@ -346,6 +432,7 @@ export default function Page() {
             placeholder="e.g. I need an easy-care indoor plant for a low-light room under £15..."
             aria-describedby="plant-search-help"
             rows={4}
+            maxLength={1000}
             disabled={isLoading}
           />
 
@@ -446,8 +533,8 @@ export default function Page() {
               )}
 
               <small>
-                The first search may take longer while
-                the AI model downloads.
+                If Gemini is unavailable, the backup search
+                model will be used automatically.
               </small>
             </div>
           )}
@@ -501,8 +588,11 @@ export default function Page() {
                   </span>
 
                   <span className="ai-result-score">
-                    {(Number(product.score) * 100).toFixed(1)}%
-                    {" "}similarity
+                    {product.recommendation_source === "gemini"
+                      ? "Gemini AI"
+                      : Number.isFinite(Number(product.score))
+                        ? `${(Number(product.score) * 100).toFixed(1)}% similarity`
+                        : "Semantic Search"}
                   </span>
                 </div>
 
@@ -605,6 +695,79 @@ export default function Page() {
                     </span>
                   </div>
                 </Link>
+
+                {product.explanations?.length > 0 && (
+                  <div
+                    className="ai-explanation"
+                    style={{
+                      background: "#eff5eb",
+                      border: "1px solid #d5e3ce",
+                      borderRadius: "12px",
+                      padding: "16px",
+                      margin: "12px 16px",
+                      color: "#294936",
+                      fontSize: "0.85rem",
+                      lineHeight: 1.6,
+                    }}
+                  >
+                    <h4
+                      style={{
+                        display: "flex",
+                        alignItems: "center",
+                        gap: "8px",
+                        margin: "0 0 12px",
+                        fontSize: "0.95rem",
+                      }}
+                    >
+                      <Sparkles size={18} aria-hidden="true" />
+                      Why we recommend this plant
+                    </h4>
+
+                    <ul
+                      style={{
+                        listStyle: "none",
+                        padding: 0,
+                        margin: 0,
+                      }}
+                    >
+                      {product.explanations.map((reason, i) => (
+                        <li
+                          key={i}
+                          style={{
+                            display: "flex",
+                            alignItems: "flex-start",
+                            gap: "8px",
+                            marginBottom: "8px",
+                          }}
+                        >
+                          <CheckCircle2
+                            size={16}
+                            aria-hidden="true"
+                            style={{
+                              flexShrink: 0,
+                              marginTop: "3px",
+                            }}
+                          />
+                          <span>
+                            <strong>{reason.label}:</strong>{" "}
+                            {reason.value}
+                          </span>
+                        </li>
+                      ))}
+                    </ul>
+
+                    <p
+                      style={{
+                        borderTop: "1px solid #d5e3ce",
+                        paddingTop: "10px",
+                        marginBottom: 0,
+                        fontSize: "0.75rem",
+                      }}
+                    >
+                      Based on PlantWISE catalogue data.
+                    </p>
+                  </div>
+                )}
 
                 <div className="ai-compare-actions">
                   <CompareCheckbox
