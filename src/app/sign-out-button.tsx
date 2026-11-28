@@ -34,7 +34,12 @@ export default function SignOutButton() {
 
   return (
     <>
-      <button type="button" onClick={handleSignOut} disabled={busy}>
+      <button
+        type="button"
+        className="account-menu-sign-out"
+        onClick={handleSignOut}
+        disabled={busy}
+      >
         {busy ? "Signing out..." : "Sign out"}
       </button>
       {errorMessage && <span role="alert">{errorMessage}</span>}

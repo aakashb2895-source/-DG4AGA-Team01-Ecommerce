@@ -144,6 +144,63 @@
   flex-shrink: 0;
 }
 
+.account-menu {
+  position: relative;
+}
+
+.plantwise-navigation .account-menu-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  white-space: nowrap;
+}
+
+.account-menu-panel {
+  position: absolute;
+  top: calc(100% + 12px);
+  right: 0;
+  z-index: 110;
+  width: max-content;
+  min-width: 220px;
+  max-width: min(320px, calc(100vw - 32px));
+  padding: 14px;
+  border: 1px solid #e1e8e2;
+  border-radius: 12px;
+  background: #ffffff;
+  box-shadow: 0 12px 32px rgba(18, 54, 32, 0.16);
+}
+
+.account-menu-email {
+  margin: 0 0 12px;
+  color: #53645a;
+  font-size: 13px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.account-menu-panel .account-menu-sign-out {
+  width: 100%;
+  padding: 9px 10px;
+  border: 1px solid #d7dfd8;
+  border-radius: 8px;
+  background: #f7faf7;
+  color: #245c36;
+  text-align: left;
+}
+
+.account-menu-panel .account-menu-sign-out:hover:not(:disabled) {
+  background: #eef5ef;
+}
+
+.account-menu-panel .account-menu-sign-out:focus-visible,
+.account-menu-trigger:focus-visible {
+  outline: 3px solid #8bbd98;
+  outline-offset: 3px;
+}
+
 
 /* Header Navigation - Unified Style */
 
@@ -3254,5 +3311,40 @@
 
   .plant-chatbot-floating .plant-chatbot-header {
     padding: 12px;
+  }
+}
+/* AI Search - Explainable AI card alignment */
+
+.ai-results-grid {
+  align-items: stretch;
+}
+
+.ai-result-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.ai-result-card .ai-result-product-link {
+  flex: 1;
+}
+
+.ai-result-card .ai-explanation {
+  display: flex;
+  flex-direction: column;
+  min-height: 260px;
+}
+
+.ai-result-card .ai-explanation > p:last-child {
+  margin-top: auto;
+}
+
+.ai-result-card .ai-compare-actions {
+  margin-top: auto;
+}
+
+@media (max-width: 768px) {
+  .ai-result-card .ai-explanation {
+    min-height: 0;
   }
 }

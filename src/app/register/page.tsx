@@ -1,13 +1,21 @@
 
 "use client";
 
-import { FormEvent, useState } from "react";
 import Link from "next/link";
+import { type FormEvent, useState } from "react";
+import { useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
+import styles from "../login/login.module.css";
 
 export default function RegisterPage() {
+  const router = useRouter();
   const [message, setMessage] = useState("");
+  const [messageType, setMessageType] = useState<"error" | "success">(
+    "success"
+  );
   const [busy, setBusy] = useState(false);
+  const [showPassword, setShowPassword] = useState(false);
+  const [showConfirmPassword, setShowConfirmPassword] = useState(false);
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -15,6 +23,7 @@ export default function RegisterPage() {
 
     setBusy(true);
     setMessage("");
+    setMessageType("success");
 
     const form = new FormData(event.currentTarget);
     const email = String(form.get("email") ?? "").trim();
@@ -23,12 +32,14 @@ export default function RegisterPage() {
 
     if (password !== confirmPassword) {
       setMessage("Passwords do not match.");
+      setMessageType("error");
       setBusy(false);
       return;
     }
 
     if (password.length < 8) {
       setMessage("Password must be at least 8 characters.");
+      setMessageType("error");
       setBusy(false);
       return;
     }
@@ -46,11 +57,13 @@ export default function RegisterPage() {
 
       if (error) {
         setMessage(error.message);
+        setMessageType("error");
       } else if (data.session) {
-        setMessage("Account created successfully. You can now sign in.");
+        router.refresh();
+        router.replace("/");
       } else {
         setMessage(
-          "Registration submitted. Check your email for a confirmation link if required."
+          "If this email can be registered, check your inbox for a verification link. If you already have an account, sign in instead."
         );
       }
     } catch (error) {
@@ -59,67 +72,185 @@ export default function RegisterPage() {
           ? error.message
           : "Unable to register. Please try again."
       );
+      setMessageType("error");
     } finally {
       setBusy(false);
     }
   }
 
   return (
-    <section className="section narrow">
-      <span className="eyebrow">Account Registration</span>
-      <h1>Create Account</h1>
+    <section className={styles.loginPage}>
+      <div className={styles.loginCard}>
+        <div className={styles.brand}>
+          <svg
+            width="42"
+            height="42"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.8"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M20 4C10 3 4 8 4 14a6 6 0 0 0 6 6c6 0 11-6 10-16Z" />
+            <path d="M4 20 15 9" />
+          </svg>
+          <span>PlantWISE</span>
+        </div>
 
-      <form className="form" onSubmit={submit}>
-        <label>
-          Email
-          <input
-            name="email"
-            type="email"
-            autoComplete="email"
-            required
-          />
-        </label>
+        <h1 className={styles.heading}>Create account</h1>
+        <p className={styles.subtitle}>
+          Join our green community.
+        </p>
 
-        <label>
-          Password
-          <input
-            name="password"
-            type="password"
-            autoComplete="new-password"
-            minLength={8}
-            required
-          />
-        </label>
+        <form className={styles.form} onSubmit={submit}>
+          <label htmlFor="email">Email address</label>
+          <div className={styles.inputGroup}>
+            <svg
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.7"
+              aria-hidden="true"
+            >
+              <rect x="3" y="5" width="18" height="14" rx="2" />
+              <path d="m3 7 9 6 9-6" />
+            </svg>
+            <input
+              id="email"
+              name="email"
+              type="email"
+              placeholder="Enter your email"
+              autoComplete="email"
+              required
+            />
+          </div>
 
-        <label>
-          Confirm Password
-          <input
-            name="confirmPassword"
-            type="password"
-            autoComplete="new-password"
-            minLength={8}
-            required
-          />
-        </label>
+          <label htmlFor="password">Password</label>
+          <div className={styles.inputGroup}>
+            <svg
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.7"
+              aria-hidden="true"
+            >
+              <rect x="5" y="10" width="14" height="11" rx="2" />
+              <path d="M8 10V7a4 4 0 0 1 8 0v3" />
+            </svg>
+            <input
+              id="password"
+              name="password"
+              type={showPassword ? "text" : "password"}
+              placeholder="Create a password"
+              autoComplete="new-password"
+              minLength={8}
+              required
+            />
+            <button
+              type="button"
+              className={styles.eyeButton}
+              onClick={() => setShowPassword(!showPassword)}
+              aria-label={showPassword ? "Hide password" : "Show password"}
+            >
+              <svg
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.7"
+                aria-hidden="true"
+              >
+                <path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12Z" />
+                <circle cx="12" cy="12" r="3" />
+                {showPassword && <path d="M3 3l18 18" />}
+              </svg>
+            </button>
+          </div>
 
-        <button
-          className="button primary"
-          type="submit"
-          disabled={busy}
-        >
-          {busy ? "Creating account..." : "Register"}
-        </button>
+          <label htmlFor="confirmPassword">Confirm password</label>
+          <div className={styles.inputGroup}>
+            <svg
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.7"
+              aria-hidden="true"
+            >
+              <rect x="5" y="10" width="14" height="11" rx="2" />
+              <path d="M8 10V7a4 4 0 0 1 8 0v3" />
+            </svg>
+            <input
+              id="confirmPassword"
+              name="confirmPassword"
+              type={showConfirmPassword ? "text" : "password"}
+              placeholder="Confirm your password"
+              autoComplete="new-password"
+              minLength={8}
+              required
+            />
+            <button
+              type="button"
+              className={styles.eyeButton}
+              onClick={() => setShowConfirmPassword(!showConfirmPassword)}
+              aria-label={
+                showConfirmPassword ? "Hide password" : "Show password"
+              }
+            >
+              <svg
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.7"
+                aria-hidden="true"
+              >
+                <path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12Z" />
+                <circle cx="12" cy="12" r="3" />
+                {showConfirmPassword && <path d="M3 3l18 18" />}
+              </svg>
+            </button>
+          </div>
 
-        {message && (
-          <p role="status" className="form-message">
-            {message}
-          </p>
-        )}
-      </form>
+          <button
+            className={styles.signInButton}
+            type="submit"
+            disabled={busy}
+          >
+            {busy ? "Creating account..." : "Create account"}
+          </button>
 
-      <p>
-        Already have an account? <Link href="/login">Sign in</Link>
-      </p>
+          {message && (
+            <p
+              role={messageType === "error" ? "alert" : "status"}
+              className={`${styles.message} ${
+                messageType === "error"
+                  ? styles.messageError
+                  : styles.messageSuccess
+              }`}
+            >
+              {message}
+            </p>
+          )}
+        </form>
+
+        <div className={styles.divider}>
+          <span>OR</span>
+        </div>
+
+        <p className={styles.register}>
+          Already have an account? <Link href="/login">Sign in</Link>
+        </p>
+      </div>
     </section>
   );
 }
