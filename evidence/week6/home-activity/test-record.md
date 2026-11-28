@@ -2,41 +2,59 @@
 
 ## 1. Selected Pathway
 - **Pathway D – Transparent Risk Review**
-- **Component:** AI Plant Search (`/ai-search` – `src/app/ai-search/page.jsx`)
+- **Component:** AI Plant Search (`/ai-search` – `src/app/ai-search/page.jsx` & `src/app/ai-search/risk-review.js`)
 - **Gap Defined:** The PlantWISE AI Search previously returned plant recommendations with similarity percentages but did not flag conflicting, unrealistic, vague, or low-confidence queries for human review. Without a transparent rule-based check, a user could rely on misleading plant recommendations.
 
-> **Important Claim Boundary:** The implemented `evaluateRiskReview` check is a transparent, rule-based prototype that recommends `ALLOW` or `REVIEW`. It is **not** a trained machine-learning fraud or risk detector. A human user always makes the final decision.
+> **Important Claim Boundary:** The implemented `evaluateRiskReview` check is a transparent, rule-based prototype that calculates a `0–100` risk score and recommends `ALLOW` or `REVIEW`. It is **not** a trained machine-learning fraud or risk detector. A human user always makes the final decision.
 
 ---
 
 ## 2. Baseline & Security Control
 - **Baseline:** Recorded in `evidence/week6/home-activity/baseline.md` and Supabase Security Advisor screenshot (`screenshots/leaked-password-warning.png`). Duplicate `.png.png` screenshot was removed in commit `9ee3705`.
-- **Controlled Improvement:** Added `evaluateRiskReview(queryText, score)` in `src/app/ai-search/page.jsx` (commit `b56433a`, merged with `main` in `bf20d76`).
-  - Recommends **REVIEW** (amber badge) if:
-    1. Query contains conflicting/unrealistic terms (e.g., `"no water"`, `"complete darkness"`, `"zero light"`, `"never water"`), OR
-    2. Query is minimal/vague (`< 10` characters or `< 2` words), OR
-    3. Similarity score is below `35%` (`< 0.35`).
-  - Recommends **ALLOW** (green badge) for clear requests meeting the threshold.
-  - Displays a visible note: *"Rule-based prototype — user makes the final decision."*
+- **Controlled Improvement:** Implemented `evaluateRiskReview(queryText, score)` in `src/app/ai-search/risk-review.js` and integrated it into `src/app/ai-search/page.jsx`.
+  - **Rule-Based Risk Score (`0–100`, capped at `100`):**
+    1. Conflicting/unrealistic terms (e.g., `"no water"`, `"complete darkness"`, `"zero light"`, `"never water"`): **+60**
+    2. Minimal/vague input (`< 10` characters or `< 2` words): **+40**
+    3. Low similarity score (`< 35%` / `< 0.35`): **+40**
+  - **Decision Threshold:**
+    - Score `>= 40` → **REVIEW** (amber badge)
+    - Score `< 40` → **ALLOW** (green badge)
+  - Displays a visible note on every card: *"Rule-based prototype — user makes the final decision."*
+  - Evaluates against the submitted query state so typing in the search box without submitting does not alter displayed results.
 
 ---
 
 ## 3. Test Plan & Results (Given–When–Then)
 
 ### Test 1 (T1) – Normal Case
-- **Given:** A user is on the PlantWISE AI Search page (`/ai-search`) using synthetic/catalogue plant data.
-- **When:** The user submits a clear, realistic query: `"I need an easy-care plant for a bedroom with little sunlight."`
-- **Then:** The system returns relevant plant recommendations with similarity scores (`>= 35%`) and displays `Rule Recommendation: ALLOW` ("Clear request and acceptable match score."), allowing the user to make the final decision.
+- **Given:** A user is on `/ai-search` using the live Supabase plant catalogue (209 products).
+- **When:** The user submits `"I need an easy-care indoor plant for my bedroom"`.
+- **Then:** Returns 3 plant matches (`42.9%–48.3%` similarity) with `Rule Risk Score: 0/100 | Recommendation: ALLOW`.
 
 ### Test 2 (T2) – High-Risk / Conflicting Case
-- **Given:** A user is on the PlantWISE AI Search page (`/ai-search`).
-- **When:** The user submits conflicting/unrealistic requirements: `"I want a plant that needs no water, survives in complete darkness and grows very fast."`
-- **Then:** The system handles the query without crashing, displays recommendations, and flags them with `Rule Recommendation: REVIEW` ("Conflicting or unrealistic plant requirements detected.") so the user reviews before deciding.
+- **Given:** A user is on `/ai-search`.
+- **When:** The user submits `"I want a plant that needs no water and complete darkness"`.
+- **Then:** Handles the query without crashing, returns 3 matches, and flags each card with `Rule Risk Score: 60/100 | Recommendation: REVIEW` ("Conflicting or unrealistic plant requirements detected (+60).").
 
 ### Test 3 (T3) – Boundary / Minimal Input Case
-- **Given:** A user is on the PlantWISE AI Search page (`/ai-search`).
-- **When:** The user submits a minimal single-word query: `"plant"`
-- **Then:** The system handles the minimal input without errors and flags the results with `Rule Recommendation: REVIEW` ("Minimal or vague input (under 10 characters or 2 words).") for user review.
+- **Given:** A user is on `/ai-search`.
+- **When:** The user submits `"plant"`.
+- **Then:** Handles the minimal input without errors and flags each card with `Rule Risk Score: 40/100 | Recommendation: REVIEW` ("Minimal or vague input — under 10 characters or 2 words (+40).").
+
+### Tests 4–6 (T4–T6) – Threshold & Cap Verification (Unit Checks)
+- **Given:** `evaluateRiskReview` in `src/app/ai-search/risk-review.js`.
+- **When:** Tested via Node against boundary similarity scores (`0.34` vs `0.35`) and combined triggers.
+- **Then:** `< 0.35` adds `+40` (`REVIEW`), `>= 0.35` with a clear query scores `0/100` (`ALLOW`), and combined rules cap cleanly at `100/100` (`REVIEW`).
+
+### Test 7 (T7) – Zero-Light Conflicting Query
+- **Given:** A user is on `/ai-search`.
+- **When:** The user submits `"I want a plant with zero light"`.
+- **Then:** Returns 3 matches and flags each card with `Rule Risk Score: 60/100 | Recommendation: REVIEW`.
+
+### Test 8 (T8) – Edit Without Submit (State Isolation)
+- **Given:** T1 results (`ALLOW`, `0/100`) are displayed on `/ai-search`.
+- **When:** The user types `"zero light"` into the search box without clicking **Find my plants**.
+- **Then:** Displayed cards remain `Rule Risk Score: 0/100 | Recommendation: ALLOW` until the new query is explicitly submitted.
 
 ---
 
@@ -44,32 +62,35 @@
 
 | Test ID | Scenario | Expected | Actual | Result | Evidence |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **T1** | Normal authorised AI Search query (`"I need an easy-care plant for a bedroom with little sunlight."`) | Relevant recommendations returned with match scores and `ALLOW` recommendation for user review | AI Search returned 3 plant matches with similarity scores (`37.8%–38.3%`); `evaluateRiskReview` rule evaluates as `ALLOW` | **PASS** | `Week 6 .docx` (T1 screenshots) & commit `b56433a` |
-| **T2** | High-risk / conflicting query (`"I want a plant that needs no water, survives in complete darkness and grows very fast."`) | System handles query safely without crashing and flags `REVIEW` for human decision | AI Search returned 3 matches without crashing; `evaluateRiskReview` triggers `REVIEW` ("Conflicting or unrealistic plant requirements detected.") | **PASS** | `Week 6 .docx` (T2 screenshots) & commit `b56433a` |
-| **T3** | Boundary / minimal input (`"plant"`) | System handles minimal input without error and flags `REVIEW` due to vague input | AI Search returned 3 matches without errors; `evaluateRiskReview` triggers `REVIEW` ("Minimal or vague input (under 10 characters or 2 words).") | **PASS** | `Week 6 .docx` (T3 screenshots) & commit `b56433a` |
+| **T1** | Normal query (`"I need an easy-care indoor plant for my bedroom"`) | `0/100` & `ALLOW` | 3 matches (`42.9%–48.3%`); `0/100 \| ALLOW` | **PASS** | `screenshots/t1-allow.png` |
+| **T2** | Conflicting query (`"I want a plant that needs no water and complete darkness"`) | `60/100` & `REVIEW` | 3 matches; `60/100 \| REVIEW` | **PASS** | `screenshots/t2-conflicting-review.png` |
+| **T3** | Minimal input (`"plant"`) | `40/100` & `REVIEW` | 3 matches; `40/100 \| REVIEW` | **PASS** | `screenshots/t3-minimal-review.png` |
+| **T4–T6** | Threshold (`< 35%` vs `>= 35%`) & score cap (`100`) unit checks | Exact score & `ALLOW`/`REVIEW` transitions | All boundary assertions passed in Node | **PASS** | `src/app/ai-search/risk-review.js` |
+| **T7** | Zero-light query (`"I want a plant with zero light"`) | `60/100` & `REVIEW` | 3 matches; `60/100 \| REVIEW` | **PASS** | `screenshots/t7-zero-light-review.png` |
+| **T8** | Edit box to `"zero light"` without submitting after T1 | Cards stay `0/100` & `ALLOW` | Cards remained `0/100 \| ALLOW` | **PASS** | `screenshots/t8-edit-without-submit.png` |
 
-*(Note: CI/Vercel preview build on PR #16 currently fails due to a pre-existing ESLint error in `src/app/products/products-catalogue.tsx:319` from `main`, unrelated to `src/app/ai-search/page.jsx` which passed ESLint with 0 errors.)*
+*(Build & CI Note: **Next.js CI / build** on PR #16 passes cleanly after resolving the pre-existing ESLint error in `src/app/products/products-catalogue.tsx` and adding `src/app/ai-search/chatbot.d.ts`. Vercel Preview deployment is blocked solely by Vercel Hobby plan private-repository contributor permissions, not code errors.)*
 
 ---
 
 ## 5. Review, Rollback & Traceability
 - **Owner / Driver:** Arjun (PR #16, branch `Prem-kumar/week6-security-improvement`)
 - **Reviewer:** Karina (Review requested on PR #16)
-- **Review Date:** Pending final approval (25 Nov 2026)
-- **Rollback Plan:** Because all changes are isolated on branch `Prem-kumar/week6-security-improvement` and only modify `src/app/ai-search/page.jsx`, the team can safely undo the change at any time by reverting commit `b56433a` (`git revert b56433a`) or closing PR #16 without merging into `main`. No database schema or production data was altered.
+- **Review Date:** Pending final approval (28 Nov 2026)
+- **Rollback Plan:** All changes are isolated on branch `Prem-kumar/week6-security-improvement`. The team can safely undo the change at any time by reverting the PR commits or closing PR #16 without merging into `main`. No database schema or production data was altered.
 - **Traceability:** Linked to Week 6 Home Activity tasks in Team Planner and Pull Request #16 (`evidence/week6/home-activity/pull-request-link.txt`).
 
 ---
 
 ## 6. Conclusion
 1. **What did the team protect?**
-   We protected users from blindly trusting AI Search recommendations on vague, conflicting, or low-confidence plant queries by adding a transparent, rule-based `ALLOW` / `REVIEW` indicator.
+   We protected users from blindly trusting AI Search recommendations on vague, conflicting, or low-confidence plant queries by adding a transparent, rule-based `0–100` risk score and `ALLOW` / `REVIEW` indicator.
 2. **What did the team try to break?**
-   We tested the AI Search against unrealistic/conflicting requirements (no water + complete darkness) and minimal single-word boundary inputs (`"plant"`), alongside a normal realistic query.
+   We tested the AI Search against unrealistic/conflicting requirements (no water, complete darkness, zero light), minimal single-word boundary inputs (`"plant"`), low-confidence thresholds, and unsubmitted input edits.
 3. **What happened?**
-   All three tests passed without crashes or errors. Normal queries meet the `ALLOW` rule, while conflicting and minimal queries are flagged as `REVIEW` with a clear reason so the user makes the final decision.
+   All tests (T1–T8) passed without crashes or errors, and **Next.js CI / build** passed on PR #16.
 4. **Where can another person find the evidence?**
-   - **Code change:** `src/app/ai-search/page.jsx` (commit `b56433a` on branch `Prem-kumar/week6-security-improvement`)
+   - **Code change:** `src/app/ai-search/risk-review.js` and `src/app/ai-search/page.jsx` (branch `Prem-kumar/week6-security-improvement`)
    - **Baseline & Test Record:** `evidence/week6/home-activity/baseline.md` and `evidence/week6/home-activity/test-record.md`
-   - **Screenshots & Word Report:** `evidence/week6/home-activity/screenshots/` and `Week 6 .docx`
+   - **Screenshots:** `evidence/week6/home-activity/screenshots/` (`t1-allow.png`, `t2-conflicting-review.png`, `t3-minimal-review.png`, `t7-zero-light-review.png`, `t8-edit-without-submit.png`, `leaked-password-warning.png`)
    - **Pull Request:** PR #16 (`evidence/week6/home-activity/pull-request-link.txt`)
