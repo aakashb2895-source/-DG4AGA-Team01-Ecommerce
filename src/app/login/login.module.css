@@ -1,0 +1,286 @@
+
+/* Full-page plant background */
+
+.loginPage {
+  width: 100%;
+  min-height: calc(100dvh - 80px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 20px;
+  box-sizing: border-box;
+
+  background-image:
+    linear-gradient(
+      rgba(0, 25, 10, 0.12),
+      rgba(0, 25, 10, 0.18)
+    ),
+    url("/images/login-background.png");
+
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+/* White login card */
+
+.loginCard {
+  width: 100%;
+  max-width: 440px;
+  box-sizing: border-box;
+  padding: 40px 36px;
+  background: rgba(255, 255, 255, 0.98);
+  border-radius: 24px;
+  box-shadow: 0 15px 50px rgba(0, 0, 0, 0.18);
+  color: #24352a;
+}
+
+/* PlantWISE branding */
+
+.brand {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  color: #245c36;
+  margin-bottom: 24px;
+}
+
+.brand span {
+  font-size: 30px;
+  font-weight: 700;
+  letter-spacing: -1px;
+}
+
+/* Heading and subtitle */
+
+.heading {
+  font-size: 32px;
+  font-weight: 700;
+  text-align: center;
+  color: #245c36;
+  margin: 0 0 8px;
+}
+
+.subtitle {
+  text-align: center;
+  font-size: 14px;
+  color: #718075;
+  margin: 0 0 30px;
+}
+
+/* Login form */
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.form label {
+  font-size: 14px;
+  font-weight: 600;
+  color: #34473a;
+}
+
+/* Input fields */
+
+.inputGroup {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 52px;
+  padding: 0 14px;
+  margin-bottom: 10px;
+  border: 1px solid #d7dfd8;
+  border-radius: 10px;
+  background: #ffffff;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.inputGroup:focus-within {
+  border-color: #36764a;
+  box-shadow: 0 0 0 3px rgba(54, 118, 74, 0.12);
+}
+
+.inputGroup svg {
+  color: #728477;
+  flex-shrink: 0;
+}
+
+.inputGroup input {
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+  border: none;
+  outline: none;
+  box-shadow: none;
+  background: transparent;
+  font-size: 14px;
+  color: #24352a;
+  padding: 14px 0;
+  margin: 0;
+}
+
+.inputGroup input::placeholder {
+  color: #89948c;
+}
+
+/* Show and hide password button */
+
+.eyeButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: none;
+  padding: 5px;
+  cursor: pointer;
+  color: #728477;
+}
+
+.eyeButton:hover svg {
+  color: #245c36;
+}
+
+.eyeButton:focus-visible {
+  outline: 2px solid #36764a;
+  border-radius: 4px;
+}
+
+/* Green sign-in button */
+
+.signInButton {
+  width: 100%;
+  min-height: 52px;
+  border: none;
+  border-radius: 10px;
+  background: #245c36;
+  color: #ffffff;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  margin-top: 8px;
+  transition: background 0.2s, transform 0.2s;
+}
+
+.signInButton:hover:not(:disabled) {
+  background: #194629;
+  transform: translateY(-1px);
+}
+
+.signInButton:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.signInButton:focus-visible {
+  outline: 3px solid #8bbd98;
+  outline-offset: 3px;
+}
+
+/* Forgot password link */
+
+.forgotPassword {
+  text-align: center;
+  margin-top: 20px;
+}
+
+.forgotPassword a,
+.register a {
+  color: #245c36;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.forgotPassword a:hover,
+.register a:hover {
+  text-decoration: underline;
+}
+
+/* Divider */
+
+.divider {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 24px 0;
+  color: #87928a;
+  font-size: 12px;
+}
+
+.divider::before,
+.divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: #dfe5df;
+}
+
+/* Create account */
+
+.register {
+  text-align: center;
+  font-size: 14px;
+  color: #68776d;
+  margin: 0;
+  line-height: 1.6;
+}
+
+/* Authentication feedback */
+
+.message {
+  padding: 12px;
+  border-radius: 8px;
+  background: #eef5ef;
+  color: #245c36;
+  font-size: 13px;
+  text-align: center;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.messageError {
+  background: #fff0ed;
+  color: #8a2f20;
+}
+
+.messageSuccess {
+  background: #eef5ef;
+  color: #245c36;
+}
+
+/* Mobile responsive design */
+
+@media (max-width: 768px) {
+  .loginPage {
+    padding: 32px 20px;
+  }
+}
+
+@media (max-width: 600px) {
+  .loginPage {
+    padding: 24px 16px;
+    background-position: center;
+  }
+
+  .loginCard {
+    padding: 30px 24px;
+    border-radius: 20px;
+  }
+
+  .brand span {
+    font-size: 26px;
+  }
+
+  .heading {
+    font-size: 28px;
+  }
+
+  .inputGroup input {
+    font-size: 16px;
+  }
+}

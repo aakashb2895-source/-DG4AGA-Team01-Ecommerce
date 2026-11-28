@@ -1,15 +1,18 @@
 
+
 "use client";
 
 import Link from "next/link";
 import { FormEvent, useState } from "react";
 import { useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
+import styles from "./login.module.css";
 
 export default function LoginPage() {
   const router = useRouter();
   const [message, setMessage] = useState("");
   const [busy, setBusy] = useState(false);
+  const [showPassword, setShowPassword] = useState(false);
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -39,70 +42,157 @@ export default function LoginPage() {
       }
 
       setMessage("Signed in successfully.");
-
-      // Refresh server components so the navigation
-      // recognises the authenticated user.
       router.refresh();
-
-      // Navigate to the homepage after successful login.
       router.replace("/");
-    } catch {
-      setMessage("Unable to sign in. Please try again later.");
+    } catch (error) {
+      setMessage(
+        error instanceof Error &&
+          error.message === "Supabase environment variables are missing."
+          ? "Sign in is not configured. Set NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_ANON_KEY for this environment."
+          : "Unable to sign in. Please try again later."
+      );
     } finally {
       setBusy(false);
     }
   }
 
   return (
-    <section className="section narrow">
-      <span className="eyebrow">Authentication foundation</span>
-      <h1>Sign in</h1>
+    <section className={styles.loginPage}>
+      <div className={styles.loginCard}>
 
-      <form className="form" onSubmit={submit}>
-        <label>
-          Email
-          <input
-            name="email"
-            type="email"
-            autoComplete="email"
-            required
-          />
-        </label>
+        <div className={styles.brand}>
+          <svg
+            width="42"
+            height="42"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.8"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M20 4C10 3 4 8 4 14a6 6 0 0 0 6 6c6 0 11-6 10-16Z" />
+            <path d="M4 20 15 9" />
+          </svg>
+          <span>PlantWISE</span>
+        </div>
 
-        <label>
-          Password
-          <input
-            name="password"
-            type="password"
-            autoComplete="current-password"
-            minLength={8}
-            required
-          />
-        </label>
+        <h1 className={styles.heading}>Sign in</h1>
 
-        <button
-          className="button primary"
-          type="submit"
-          disabled={busy}
-        >
-          {busy ? "Signing in..." : "Sign in"}
-        </button>
+        <p className={styles.subtitle}>
+          Welcome back to your green world.
+        </p>
 
-        {message && (
-          <p role="status" className="form-message">
-            {message}
-          </p>
-        )}
-      </form>
+        <form className={styles.form} onSubmit={submit}>
 
-      <p>
-        <Link href="/forgot-password">Forgot Password?</Link>
-      </p>
+          <label htmlFor="email">Email address</label>
 
-      <p>
-        Don&apos;t have an account?{" "}
-        <Link href="/register">Create Account</Link>
-      </p>
+          <div className={styles.inputGroup}>
+            <svg
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.7"
+              aria-hidden="true"
+            >
+              <rect x="3" y="5" width="18" height="14" rx="2" />
+              <path d="m3 7 9 6 9-6" />
+            </svg>
+
+            <input
+              id="email"
+              name="email"
+              type="email"
+              placeholder="Enter your email"
+              autoComplete="email"
+              required
+            />
+          </div>
+
+          <label htmlFor="password">Password</label>
+
+          <div className={styles.inputGroup}>
+            <svg
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.7"
+              aria-hidden="true"
+            >
+              <rect x="5" y="10" width="14" height="11" rx="2" />
+              <path d="M8 10V7a4 4 0 0 1 8 0v3" />
+            </svg>
+
+            <input
+              id="password"
+              name="password"
+              type={showPassword ? "text" : "password"}
+              placeholder="Enter your password"
+              autoComplete="current-password"
+              minLength={8}
+              required
+            />
+
+            <button
+              type="button"
+              className={styles.eyeButton}
+              onClick={() => setShowPassword(!showPassword)}
+              aria-label={
+                showPassword ? "Hide password" : "Show password"
+              }
+            >
+              <svg
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.7"
+                aria-hidden="true"
+              >
+                <path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12Z" />
+                <circle cx="12" cy="12" r="3" />
+                {showPassword && <path d="M3 3l18 18" />}
+              </svg>
+            </button>
+          </div>
+
+          <button
+            className={styles.signInButton}
+            type="submit"
+            disabled={busy}
+          >
+            {busy ? "Signing in..." : "Sign in"}
+          </button>
+
+          {message && (
+            <p role="status" className={styles.message}>
+              {message}
+            </p>
+          )}
+        </form>
+
+        <div className={styles.forgotPassword}>
+          <Link href="/forgot-password">
+            Forgot Password?
+          </Link>
+        </div>
+
+        <div className={styles.divider}>
+          <span>OR</span>
+        </div>
+
+        <p className={styles.register}>
+          Don&apos;t have an account?{" "}
+          <Link href="/register">Create Account</Link>
+        </p>
+
+      </div>
     </section>
   );
 }

@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useEffect, useRef, useState } from "react";
@@ -12,6 +13,8 @@ import {
   CheckCircle2,
 } from "lucide-react";
 import PlantChatbot from "./chatbot";
+import { evaluateRiskReview } from "./risk-review";
+import { buildExplanations } from "./explanations.js";
 
 function extractBudget(query) {
   const patterns = [
@@ -29,46 +32,6 @@ function extractBudget(query) {
   }
 
   return null;
-}
-
-// Pathway D: Transparent rule-based risk review prototype
-function evaluateRiskReview(queryText, score) {
-  const trimmed = (queryText || "").trim();
-  const wordCount = trimmed.split(/\s+/).filter(Boolean).length;
-  const lower = trimmed.toLowerCase();
-  const numericScore = Number(score) || 0;
-
-  const hasConflictingTerms =
-    lower.includes("no water") ||
-    lower.includes("complete darkness") ||
-    lower.includes("zero light") ||
-    lower.includes("never water");
-
-  if (hasConflictingTerms) {
-    return {
-      decision: "REVIEW",
-      reason: "Conflicting or unrealistic plant requirements detected.",
-    };
-  }
-
-  if (trimmed.length < 10 || wordCount < 2) {
-    return {
-      decision: "REVIEW",
-      reason: "Minimal or vague input (under 10 characters or 2 words).",
-    };
-  }
-
-  if (numericScore < 0.35) {
-    return {
-      decision: "REVIEW",
-      reason: "Low similarity score (below 35% threshold).",
-    };
-  }
-
-  return {
-    decision: "ALLOW",
-    reason: "Clear request and acceptable match score.",
-  };
 }
 
 const suggestions = [
@@ -126,11 +89,12 @@ export default function Page() {
   const worker = useRef(null);
   const searchId = useRef(0);
   const searchInProgress = useRef(false);
+  const submittedQuery = useRef("");
 
   const [query, setQuery] = useState("");
-
+  const [submittedQueryText, setSubmittedQueryText] = useState("");
   const [status, setStatus] = useState(
-    "Ready to search. The first search may take longer while the AI model downloads."
+    "Ready to find personalised plant recommendations."
   );
 
   const [results, setResults] = useState([]);
@@ -175,7 +139,14 @@ export default function Page() {
 
       // AI search results
       if (data.type === "result") {
-        const ranked = data.ranked || [];
+        const ranked = (data.ranked || []).map((product) => ({
+          ...product,
+          recommendation_source: "semantic",
+          explanations: buildExplanations(
+            product,
+            submittedQuery.current
+          ),
+        }));
 
         setResults(ranked);
         setIsLoading(false);
@@ -190,7 +161,7 @@ export default function Page() {
         }
 
         setStatus(
-          `Search complete. ${ranked.length} matching ${
+          `Semantic Search complete. ${ranked.length} matching ${
             ranked.length === 1 ? "plant" : "plants"
           } found.`
         );
@@ -240,6 +211,8 @@ export default function Page() {
 
     const currentSearch = ++searchId.current;
     const searchQuery = query.trim();
+    setSubmittedQueryText(searchQuery);
+    submittedQuery.current = searchQuery;
 
     searchInProgress.current = true;
 
@@ -247,9 +220,85 @@ export default function Page() {
     setLoadingProgress(null);
     setResults([]);
 
-    setStatus("Loading the latest plant catalogue...");
+    setStatus("Analysing your preferences with Gemini AI...");
 
     try {
+      let geminiData = null;
+
+      try {
+        const response = await fetch("/api/gemini-search", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          cache: "no-store",
+          signal: AbortSignal.timeout(32000),
+          body: JSON.stringify({
+            query: searchQuery,
+          }),
+        });
+
+        const payload = await response.json();
+
+        if (response.status === 422 || response.status === 400) {
+          if (currentSearch !== searchId.current) return;
+
+          setStatus(
+            payload.error || "Please revise your search."
+          );
+          setIsLoading(false);
+          setLoadingProgress(null);
+          searchInProgress.current = false;
+          return;
+        }
+
+        if (response.ok) {
+          geminiData = payload;
+        }
+      } catch {
+        // Network errors and timeouts trigger fallback.
+      }
+
+      if (currentSearch !== searchId.current) return;
+
+      if (
+        geminiData?.mode === "gemini" &&
+        geminiData.fallback === false &&
+        Array.isArray(geminiData.products)
+      ) {
+        const ranked = geminiData.products.map((product) => ({
+          ...product,
+          recommendation_source: "gemini",
+          explanations: buildExplanations(
+            product,
+            searchQuery
+          ),
+        }));
+
+        setResults(ranked);
+        setIsLoading(false);
+        setLoadingProgress(null);
+        searchInProgress.current = false;
+
+        if (ranked.length === 0) {
+          setStatus(
+            "No plants match your requirements. Try changing your preferences."
+          );
+        } else {
+          setStatus(
+            `Gemini AI Search complete. ${ranked.length} matching ${
+              ranked.length === 1 ? "plant" : "plants"
+            } found.`
+          );
+        }
+
+        return;
+      }
+
+      setStatus(
+        "Gemini is temporarily unavailable. Switching to Semantic Search..."
+      );
+
       // Fetch current products from Supabase API
       const response = await fetch("/api/ai-products", {
         method: "GET",
@@ -257,7 +306,7 @@ export default function Page() {
       });
 
       if (!response.ok) {
-        throw new Error(
+        throw new Error(  
           "Unable to load the plant catalogue."
         );
       }
@@ -282,7 +331,7 @@ export default function Page() {
         return;
       }
 
-      setStatus("Analysing your plant preferences...");
+      setStatus("Analysing your preferences with Semantic Search...");
 
       // Send live catalogue data to AI Worker
       worker.current.postMessage({
@@ -385,6 +434,7 @@ export default function Page() {
             placeholder="e.g. I need an easy-care indoor plant for a low-light room under £15..."
             aria-describedby="plant-search-help"
             rows={4}
+            maxLength={1000}
             disabled={isLoading}
           />
 
@@ -485,8 +535,8 @@ export default function Page() {
               )}
 
               <small>
-                The first search may take longer while
-                the AI model downloads.
+                If Gemini is unavailable, the backup search
+                model will be used automatically.
               </small>
             </div>
           )}
@@ -529,152 +579,232 @@ export default function Page() {
           </div>
 
           <div className="ai-results-grid">
-            {results.map((product, index) => {
-              const review = evaluateRiskReview(query, product.score);
-              const isReview = review.decision === "REVIEW";
+           {results.map((product, index) => {
+  const review = evaluateRiskReview(submittedQueryText, product.score);
+  const isReview = review.decision === "REVIEW";
 
-              return (
-                <article
-                  className="ai-result-card"
-                  key={product.id}
+  return (
+              <article
+                className="ai-result-card"
+                key={product.id}
+              >
+                <div className="ai-result-card-top">
+                  <span className="ai-result-rank">
+                    Match #{index + 1}
+                  </span>
+
+                  <span className="ai-result-score">
+                    {product.recommendation_source === "gemini"
+                      ? "Gemini AI"
+                      : Number.isFinite(Number(product.score))
+                        ? `${(Number(product.score) * 100).toFixed(1)}% similarity`
+                        : "Semantic Search"}
+                  </span>
+                </div>
+<div
+  style={{
+    margin: "8px 0 12px",
+    padding: "8px 10px",
+    borderRadius: "8px",
+    fontSize: "0.82rem",
+    backgroundColor: isReview ? "#fef3c7" : "#dcfce7",
+    color: isReview ? "#92400e" : "#166534",
+    border: `1px solid ${isReview ? "#f59e0b" : "#22c55e"}`,
+  }}
+>
+  <div>
+    <strong>Rule Risk Score: {review.riskScore}/100</strong> |{" "}
+    <strong>Recommendation: {review.decision}</strong>
+  </div>
+  <div>{review.reason}</div>
+  <small>Rule-based prototype — user makes the final decision.</small>
+</div>
+                <Link
+                  href={`/products/${product.id}`}
+                  className="ai-result-product-link"
                 >
-                  <div className="ai-result-card-top">
-                    <span className="ai-result-rank">
-                      Match #{index + 1}
-                    </span>
-
-                    <span className="ai-result-score">
-                      {(Number(product.score) * 100).toFixed(1)}%
-                      {" "}similarity
-                    </span>
-                  </div>
-
-                  <div
-                    style={{
-                      margin: "8px 0 12px",
-                      padding: "8px 10px",
-                      borderRadius: "8px",
-                      fontSize: "0.82rem",
-                      backgroundColor: isReview ? "#fef3c7" : "#dcfce7",
-                      color: isReview ? "#92400e" : "#166534",
-                      border: `1px solid ${isReview ? "#f59e0b" : "#22c55e"}`,
-                    }}
-                  >
-                    <strong>Rule Recommendation: {review.decision}</strong>
-                    <div>{review.reason}</div>
-                    <small>Rule-based prototype — user makes the final decision.</small>
-                  </div>
-
-                  <Link
-                    href={`/products/${product.id}`}
-                    className="ai-result-product-link"
-                  >
-                    <div className="ai-result-image">
-                      <img
-                        src={product.image}
-                        alt={product.name}
-                      />
-                    </div>
-
-                    <div className="ai-result-info">
-                      <h3>{product.name}</h3>
-
-                      <p>{product.category}</p>
-
-                      <div className="pw-price-stock-row">
-                        <strong>
-                          £{Number(product.price).toFixed(2)}
-                        </strong>
-
-                        <StockStatus
-                          quantity={product.stock_quantity}
-                        />
-                      </div>
-
-                      {/* CUSTOMER RATING */}
-                      <ProductRating
-                        productId={product.id}
-                        rating={product.rating ?? null}
-                        reviewCount={product.review_count ?? null}
-                        clickable={false}
-                      />
-
-                      {/* SHORT DESCRIPTION */}
-                      <p>
-                        {product.short_description ||
-                          "No description available."}
-                      </p>
-
-                      {/* PLANT CHARACTERISTICS */}
-                      <div
-                        style={{
-                          fontSize: "0.85rem",
-                          lineHeight: 1.6,
-                          margin: "12px 0",
-                        }}
-                      >
-                        <p>
-                          <b>Origin:</b>{" "}
-                          {product.origin || "Not specified"}
-                        </p>
-
-                        <p>
-                          <b>Size:</b>{" "}
-                          {product.size || "Not specified"}
-                        </p>
-
-                        <p>
-                          <b>Care:</b>{" "}
-                          {product.care || "Not specified"}
-                        </p>
-
-                        <p>
-                          <b>Light:</b>{" "}
-                          {product.light_requirements ||
-                            "Not specified"}
-                        </p>
-
-                        <p>
-                          <b>Watering:</b>{" "}
-                          {product.watering ||
-                            "Not specified"}
-                        </p>
-
-                        <p>
-                          <b>Soil:</b>{" "}
-                          {product.soil_type ||
-                            "Not specified"}
-                        </p>
-
-                        <p>
-                          <b>Care Level:</b>{" "}
-                          {product.care_level ||
-                            "Not specified"}
-                        </p>
-                      </div>
-
-                      <span className="ai-view-product">
-                        View product
-                        <ArrowRight
-                          size={17}
-                          aria-hidden="true"
-                        />
-                      </span>
-                    </div>
-                  </Link>
-
-                  <div className="ai-compare-actions">
-                    <CompareCheckbox
-                      product={{
-                        id: product.id,
-                        name: product.name,
-                      }}
+                  <div className="ai-result-image">
+                    <img
+                      src={product.image}
+                      alt={product.name}
                     />
                   </div>
 
-                </article>
-              );
-            })}
+                  <div className="ai-result-info">
+                    <h3>{product.name}</h3>
+
+                    <p>{product.category}</p>
+
+                    <div className="pw-price-stock-row">
+                      <strong>
+                        £{Number(product.price).toFixed(2)}
+                      </strong>
+
+                      <StockStatus
+                        quantity={product.stock_quantity}
+                      />
+                    </div>
+
+                    {/* CUSTOMER RATING */}
+                    <ProductRating
+                      productId={product.id}
+                      rating={product.rating ?? null}
+                      reviewCount={product.review_count ?? null}
+                      clickable={false}
+                    />
+
+                    
+
+                    {/* SHORT DESCRIPTION */}
+                    <p>
+                      {product.short_description ||
+                        "No description available."}
+                    </p>
+
+                    {/* PLANT CHARACTERISTICS */}
+                    <div
+                      style={{
+                        fontSize: "0.85rem",
+                        lineHeight: 1.6,
+                        margin: "12px 0",
+                      }}
+                    >
+                      <p>
+                        <b>Origin:</b>{" "}
+                        {product.origin || "Not specified"}
+                      </p>
+
+                      <p>
+                        <b>Size:</b>{" "}
+                        {product.size || "Not specified"}
+                      </p>
+
+                      <p>
+                        <b>Care:</b>{" "}
+                        {product.care || "Not specified"}
+                      </p>
+
+                      <p>
+                        <b>Light:</b>{" "}
+                        {product.light_requirements ||
+                          "Not specified"}
+                      </p>
+
+                      <p>
+                        <b>Watering:</b>{" "}
+                        {product.watering ||
+                          "Not specified"}
+                      </p>
+
+                      <p>
+                        <b>Soil:</b>{" "}
+                        {product.soil_type ||
+                          "Not specified"}
+                      </p>
+
+                      <p>
+                        <b>Care Level:</b>{" "}
+                        {product.care_level ||
+                          "Not specified"}
+                      </p>
+                    </div>
+
+                    <span className="ai-view-product">
+                      View product
+                      <ArrowRight
+                        size={17}
+                        aria-hidden="true"
+                      />
+                    </span>
+                  </div>
+                </Link>
+
+                {product.explanations?.length > 0 && (
+                  <div
+                    className="ai-explanation"
+                    style={{
+                      background: "#eff5eb",
+                      border: "1px solid #d5e3ce",
+                      borderRadius: "12px",
+                      padding: "16px",
+                      margin: "12px 16px",
+                      color: "#294936",
+                      fontSize: "0.85rem",
+                      lineHeight: 1.6,
+                    }}
+                  >
+                    <h4
+                      style={{
+                        display: "flex",
+                        alignItems: "center",
+                        gap: "8px",
+                        margin: "0 0 12px",
+                        fontSize: "0.95rem",
+                      }}
+                    >
+                      <Sparkles size={18} aria-hidden="true" />
+                      Why we recommend this plant
+                    </h4>
+
+                    <ul
+                      style={{
+                        listStyle: "none",
+                        padding: 0,
+                        margin: 0,
+                      }}
+                    >
+                      {product.explanations.map((reason, i) => (
+                        <li
+                          key={i}
+                          style={{
+                            display: "flex",
+                            alignItems: "flex-start",
+                            gap: "8px",
+                            marginBottom: "8px",
+                          }}
+                        >
+                          <CheckCircle2
+                            size={16}
+                            aria-hidden="true"
+                            style={{
+                              flexShrink: 0,
+                              marginTop: "3px",
+                            }}
+                          />
+                          <span>
+                            <strong>{reason.label}:</strong>{" "}
+                            {reason.value}
+                          </span>
+                        </li>
+                      ))}
+                    </ul>
+
+                    <p
+                      style={{
+                        borderTop: "1px solid #d5e3ce",
+                        paddingTop: "10px",
+                        marginBottom: 0,
+                        fontSize: "0.75rem",
+                      }}
+                    >
+                      Based on PlantWISE catalogue data.
+                    </p>
+                  </div>
+                )}
+
+                <div className="ai-compare-actions">
+                  <CompareCheckbox
+                    product={{
+                      id: product.id,
+                      name: product.name,
+                    }}
+                  />
+                </div>
+
+              </article>
+         
+            );
+          })}
           </div>
         </section>
       )}
