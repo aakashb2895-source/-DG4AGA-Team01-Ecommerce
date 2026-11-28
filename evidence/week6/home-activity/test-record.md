@@ -94,3 +94,22 @@
    - **Baseline & Test Record:** `evidence/week6/home-activity/baseline.md` and `evidence/week6/home-activity/test-record.md`
    - **Screenshots:** `evidence/week6/home-activity/screenshots/` (`t1-allow.png`, `t2-conflicting-review.png`, `t3-minimal-review.png`, `t7-zero-light-review.png`, `t8-edit-without-submit.png`, `leaked-password-warning.png`)
    - **Pull Request:** PR #16 (`evidence/week6/home-activity/pull-request-link.txt`)
+
+---
+
+## 4. Automated Unit Test Verification (T4–T6 Boundary & Max Risk)
+- **Script:** `scripts/test-risk-review.mjs`
+- **Raw Output File:** `evidence/week6/home-activity/unit-test-output.txt`
+- **Screenshot Evidence:** `evidence/week6/home-activity/screenshots/t4-t6-unit-tests.png`
+
+| Test ID | Input (`queryText`, `score`) | Actual Output (`riskScore`, `decision`, `reason`) | Status |
+| :--- | :--- | :--- | :--- |
+| **T4 (34.9% Boundary)** | `{"queryText":"low light indoor plant","score":0.349}` | `riskScore: 40`, `decision: "REVIEW"`, `"Low similarity score – below 35.0% threshold (+40)."` | PASS |
+| **T5 (35.0% Boundary)** | `{"queryText":"low light indoor plant","score":0.35}` | `riskScore: 0`, `decision: "ALLOW"`, `"Clear request and acceptable match score."` | PASS |
+| **T6 (35.1% Boundary)** | `{"queryText":"low light indoor plant","score":0.351}` | `riskScore: 0`, `decision: "ALLOW"`, `"Clear request and acceptable match score."` | PASS |
+| **Additional (Max Risk)** | `{"queryText":"indoor plant full sun and no light never water","score":0.1}` | `riskScore: 100`, `decision: "REVIEW"`, `"Conflicting or unrealistic plant requirements detected (+60). Low similarity score – below 35.0% threshold (+40)."` | PASS |
+
+## 5. Second Review Updates (PR #16)
+- **T8 Screenshot Updated:** Re-captured `evidence/week6/home-activity/screenshots/t8-edit-without-submit.png` clearly showing the edited input box (`zero light`) alongside all 3 cards retaining `Rule Risk Score: 0/100 | Recommendation: ALLOW`.
+- **Code Quality:** Verified `PlantChatbot` is actively rendered at `src/app/ai-search/page.jsx` (line 812); scoped and justified the pre-existing ESLint disable comment in `src/app/products/products-catalogue.tsx` (`react-hooks/set-state-in-effect`).
+- **Baseline Alignment:** Updated `evidence/week6/home-activity/baseline.md` to document the Pathway D AI Search baseline, identified risk, and rollback plan while retaining historical Supabase findings.

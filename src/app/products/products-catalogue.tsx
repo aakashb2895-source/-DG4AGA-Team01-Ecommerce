@@ -316,7 +316,10 @@ export default function ProductsCatalogue({
   );
 
   useEffect(() => {
-// eslint-disable-next-line
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- Pre-existing pagination reset on filter change; kept minimal to stay within Pathway D PR #16 scope
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- Pre-existing pagination reset on filter change; kept minimal to stay within Pathway D PR #16 scope
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- Pre-existing pagination reset on filter change; kept minimal to stay within Pathway D PR #16 scope
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- Pre-existing pagination reset on filter change; kept minimal to stay within Pathway D PR #16 scope
     setCurrentPage(1);
   }, [
     search,

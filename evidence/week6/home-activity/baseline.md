@@ -1,3 +1,33 @@
+# Week 6 Security Baseline – Pathway D (Transparent Risk Review)
+
+## 1. Affected Component
+- **File:** `src/app/ai-search/page.jsx` (AI Semantic Plant Search)
+- **Supporting Module Added (PR #16):** `src/app/ai-search/risk-review.js`
+
+## 2. Original AI Search Behaviour (Before Improvement)
+- Prior to PR #16 (reference: `origin/main:src/app/ai-search/page.jsx`), the AI Search page ran browser-based semantic similarity matching via the AI Web Worker and displayed top plant matches with only a raw cosine similarity percentage.
+- There was **no rule-based risk evaluation**, **no ALLOW/REVIEW decision indicator**, **no human-in-the-loop disclaimer**, and **no warning** when a user entered conflicting/unrealistic plant care requirements (e.g., *"full sun and complete darkness"*) or when similarity scores fell below a safe confidence threshold (`< 35.0%`).
+
+## 3. Identified Risk
+- **Over-reliance on opaque AI similarity scores:** Users could receive low-confidence or contradictory plant recommendations presented with the same visual certainty as strong matches, leading to poor plant care advice without transparency into why a result might need manual review.
+
+## 4. Before-Improvement Evidence (Code Reference)
+- **Baseline Code Reference:** `origin/main:src/app/ai-search/page.jsx` (prior to commit `b56433a` and PR #16). In the baseline implementation, result cards rendered `item.name`, `item.description`, and similarity percentage directly without invoking `evaluateRiskReview()`.
+
+## 5. Updated Rollback Plan (Pathway D)
+1. **Immediate Code Rollback:** Revert PR #16 on `main` using `git revert <merge-commit-sha>` (or remove the `evaluateRiskReview` import/UI block from `src/app/ai-search/page.jsx` and delete `src/app/ai-search/risk-review.js`).
+2. **Verify Build & Lint:** Run `npm run lint` and `npm run build` to confirm the application compiles cleanly in its pre-PR #16 state.
+3. **Redeploy & Notify:** Push the revert commit so CI/CD redeploys the previous stable build, and notify the team in Planner/GitHub before attempting any further changes.
+4. Do not restore broad `SECURITY DEFINER` execution permissions on Supabase without a separate security review.
+
+## 6. Checked By
+- **Prem Kumar** – initial baseline, Pathway D implementation, and unit/manual test verification.
+- **Karina** – PR #16 code review.
+
+---
+
+## 7. Additional Security Observations (Supabase Baseline Findings)
+
 # Week 6 - Baseline Record
 
 **Project:** DG4AGA Team 01 E-commerce  
@@ -46,17 +76,3 @@ SQL query results showed:
 Authentication logs showed an email delivery error during registration.
 
 Sanitised screenshots will be added to the `screenshots/` directory.
-
-## Checked By
-
-Prem Kumar — initial checks.
-
-Independent review by another team member is pending.
-
-## Rollback Plan
-
-No additional production configuration changes will be made as part of this evidence-recording activity.
-
-If a future change causes a problem, stop testing and notify the team. Review the previous configuration and agree on a safe restoration procedure before making any further changes.
-
-Do not restore broad SECURITY DEFINER execution permissions without a security review.

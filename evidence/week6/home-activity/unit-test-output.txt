@@ -1,0 +1,12 @@
+=== T4 (34.9% -> REVIEW) ===
+Input : {"queryText":"low light indoor plant","score":0.349}
+Output: {"riskScore":40,"decision":"REVIEW","reason":"Low similarity score — below 35.0% threshold (+40)."}
+=== T5 (35.0% -> ALLOW) ===
+Input : {"queryText":"low light indoor plant","score":0.35}
+Output: {"riskScore":0,"decision":"ALLOW","reason":"Clear request and acceptable match score."}
+=== T6 (35.1% -> ALLOW) ===
+Input : {"queryText":"low light indoor plant","score":0.351}
+Output: {"riskScore":0,"decision":"ALLOW","reason":"Clear request and acceptable match score."}
+=== Additional (Max Risk) ===
+Input : {"queryText":"indoor plant full sun and no light never water","score":0.1}
+Output: {"riskScore":100,"decision":"REVIEW","reason":"Conflicting or unrealistic plant requirements detected (+60). Low similarity score — below 35.0% threshold (+40)."}
