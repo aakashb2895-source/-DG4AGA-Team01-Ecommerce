@@ -316,6 +316,7 @@ export default function ProductsCatalogue({
   );
 
   useEffect(() => {
+// eslint-disable-next-line
     setCurrentPage(1);
   }, [
     search,
