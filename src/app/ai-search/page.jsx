@@ -784,7 +784,7 @@ export default function Page() {
         </section>
       )}
 
-      <PlantChatbot />
+      
 
     </main>
   );
