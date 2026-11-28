@@ -6,7 +6,9 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint ."
+    "lint": "eslint .",
+    "prebuild": "node scripts/generate-image-manifest.mjs",
+    "predev": "node scripts/generate-image-manifest.mjs"
   },
   "engines": {
     "node": ">=20.9.0"

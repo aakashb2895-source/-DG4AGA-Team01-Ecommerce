@@ -1,7 +1,7 @@
 
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import Link from "next/link";
 import {
   Filter,
@@ -51,14 +51,14 @@ export default function ProductsCatalogue({
   initialSearch,
   initialCategory,
 }: CatalogueProps) {
-  const [search, setSearch] = useState(initialSearch);
+  const [search, setSearchState] = useState(initialSearch);
 
-  const [selectedCategories, setSelectedCategories] =
+  const [selectedCategories, setSelectedCategoriesState] =
     useState<string[]>(
       initialCategory ? [initialCategory] : []
     );
 
-  const [selectedRatings, setSelectedRatings] =
+  const [selectedRatings, setSelectedRatingsState] =
     useState<number[]>([]);
 
   function matchesRating(
@@ -87,10 +87,10 @@ export default function ProductsCatalogue({
     )
   );
 
-  const [minPrice, setMinPrice] = useState(0);
-  const [maxPrice, setMaxPrice] = useState(priceLimit);
+  const [minPrice, setMinPriceState] = useState(0);
+  const [maxPrice, setMaxPriceState] = useState(priceLimit);
 
-  const [selectedPrices, setSelectedPrices] =
+  const [selectedPrices, setSelectedPricesState] =
     useState<string[]>([]);
 
   const priceRanges = [
@@ -127,7 +127,7 @@ export default function ProductsCatalogue({
     );
   }
 
-  const [selectedAvailability, setSelectedAvailability] =
+  const [selectedAvailability, setSelectedAvailabilityState] =
     useState<string[]>([]);
 
   const availabilityOptions = [
@@ -152,7 +152,7 @@ export default function ProductsCatalogue({
     );
   }
 
-  const [selectedCareLevels, setSelectedCareLevels] =
+  const [selectedCareLevels, setSelectedCareLevelsState] =
     useState<string[]>([]);
 
   const careLevels = ["Easy", "Moderate", "Advanced"];
@@ -176,7 +176,53 @@ export default function ProductsCatalogue({
   const [currentPage, setCurrentPage] = useState(1);
   const pageSize = 24;
 
-  const [sort, setSort] = useState("popular");
+  const [sort, setSortState] = useState("popular");
+
+  function setSearch(value: Parameters<typeof setSearchState>[0]) {
+    setCurrentPage(1);
+    setSearchState(value);
+  }
+
+  function setSelectedCategories(value: Parameters<typeof setSelectedCategoriesState>[0]) {
+    setCurrentPage(1);
+    setSelectedCategoriesState(value);
+  }
+
+  function setSelectedRatings(value: Parameters<typeof setSelectedRatingsState>[0]) {
+    setCurrentPage(1);
+    setSelectedRatingsState(value);
+  }
+
+  function setSelectedPrices(value: Parameters<typeof setSelectedPricesState>[0]) {
+    setCurrentPage(1);
+    setSelectedPricesState(value);
+  }
+
+  function setSelectedAvailability(value: Parameters<typeof setSelectedAvailabilityState>[0]) {
+    setCurrentPage(1);
+    setSelectedAvailabilityState(value);
+  }
+
+  function setSelectedCareLevels(value: Parameters<typeof setSelectedCareLevelsState>[0]) {
+    setCurrentPage(1);
+    setSelectedCareLevelsState(value);
+  }
+
+  function setMinPrice(value: Parameters<typeof setMinPriceState>[0]) {
+    setCurrentPage(1);
+    setMinPriceState(value);
+  }
+
+  function setMaxPrice(value: Parameters<typeof setMaxPriceState>[0]) {
+    setCurrentPage(1);
+    setMaxPriceState(value);
+  }
+
+  function setSort(value: Parameters<typeof setSortState>[0]) {
+    setCurrentPage(1);
+    setSortState(value);
+  }
+
 
   const [view, setView] =
     useState<"grid" | "list">("grid");
@@ -315,19 +361,7 @@ export default function ProductsCatalogue({
     startIndex + pageSize
   );
 
-  useEffect(() => {
-    setCurrentPage(1);
-  }, [
-    search,
-    selectedCategories,
-    selectedRatings,
-    selectedPrices,
-    selectedAvailability,
-    selectedCareLevels,
-    minPrice,
-    maxPrice,
-    sort,
-  ]);
+
 
   const activeFilters = [
     ...selectedCategories.map((category) => ({
