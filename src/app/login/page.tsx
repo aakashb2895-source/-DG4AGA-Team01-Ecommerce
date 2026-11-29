@@ -61,20 +61,16 @@ export default function LoginPage() {
       <div className={styles.loginCard}>
 
         <div className={styles.brand}>
-          <svg
-            width="42"
-            height="42"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="1.8"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            aria-hidden="true"
-          >
-            <path d="M20 4C10 3 4 8 4 14a6 6 0 0 0 6 6c6 0 11-6 10-16Z" />
-            <path d="M4 20 15 9" />
-          </svg>
+          <img
+            src="/images/Front%20page/plantwise-leaf.png"
+            alt=""
+            width={65}
+            height={65}
+            style={{
+              objectFit: "contain",
+              flexShrink: 0
+            }}
+          />
           <span>PlantWISE</span>
         </div>
 
