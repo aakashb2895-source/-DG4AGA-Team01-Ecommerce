@@ -70,12 +70,46 @@ export default function DeliveryAddresses() {
     setAddresses(data.addresses ?? []);
   }
 
-  useEffect(() => {
-    // eslint-disable-next-line react-hooks/set-state-in-effect
-    loadAddresses()
-      .catch((err) => setError(err.message))
-      .finally(() => setLoading(false));
-  }, []);
+useEffect(() => {
+  const controller = new AbortController();
+
+  async function fetchAddresses() {
+    try {
+      const response = await fetch("/api/delivery-addresses", {
+        cache: "no-store",
+        signal: controller.signal,
+      });
+
+      const data = await response.json();
+
+      if (!response.ok) {
+        throw new Error(
+          data.error || "Unable to load addresses."
+        );
+      }
+
+      if (!controller.signal.aborted) {
+        setAddresses(data.addresses ?? []);
+      }
+    } catch (err) {
+      if (!controller.signal.aborted) {
+        setError(
+          err instanceof Error
+            ? err.message
+            : "Unable to load addresses."
+        );
+      }
+    } finally {
+      if (!controller.signal.aborted) {
+        setLoading(false);
+      }
+    }
+  }
+
+  void fetchAddresses();
+
+  return () => controller.abort();
+}, []);
 
   function openNewForm() {
     setForm({ ...emptyForm });

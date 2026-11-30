@@ -42,8 +42,8 @@ export default function LoginPage() {
       }
 
       setMessage("Signed in successfully.");
+      router.replace("/auth/redirect");
       router.refresh();
-      router.replace("/");
     } catch (error) {
       setMessage(
         error instanceof Error &&
