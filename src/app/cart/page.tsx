@@ -1,4 +1,3 @@
-
 "use client";
 
 import {
@@ -13,15 +12,19 @@ import Link from "next/link";
 import {
   getCart,
   removeFromCart,
+  syncCartWithLiveProducts,
   updateCartQuantity,
   type CartProduct,
+  type LiveProductData,
 } from "@/lib/cart";
 
 function subscribeToCart(callback: () => void) {
   window.addEventListener("cart-updated", callback);
+  window.addEventListener("storage", callback);
 
   return () => {
     window.removeEventListener("cart-updated", callback);
+    window.removeEventListener("storage", callback);
   };
 }
 
@@ -33,25 +36,23 @@ function getServerSnapshot() {
   return "";
 }
 
-type CartRating = {
-  id: string;
-  stock_quantity: number;
+type CartProductMeta = LiveProductData & {
   rating: number | null;
   review_count: number | null;
 };
 
 export default function CartPage() {
-  const [ratings, setRatings] = useState<
-    Record<string, CartRating>
+  const [liveProducts, setLiveProducts] = useState<
+    Record<string, CartProductMeta>
   >({});
 
-  const [ratingsLoading, setRatingsLoading] =
+  const [productsLoading, setProductsLoading] =
     useState(true);
 
   useEffect(() => {
     const controller = new AbortController();
 
-    async function loadRatings() {
+    async function loadLiveProducts() {
       try {
         const response = await fetch("/api/ai-products", {
           cache: "no-store",
@@ -59,7 +60,7 @@ export default function CartPage() {
         });
 
         if (!response.ok) {
-          throw new Error("Unable to load ratings");
+          throw new Error("Unable to load product data");
         }
 
         const data = await response.json();
@@ -69,27 +70,36 @@ export default function CartPage() {
         }
 
         if (!controller.signal.aborted) {
-          setRatings(
+          const productMap: Record<string, CartProductMeta> =
             Object.fromEntries(
-              data.products.map((product: CartRating) => [
+              data.products.map((product: CartProductMeta) => [
                 product.id,
-                product,
+                {
+                  id: product.id,
+                  name: product.name,
+                  price: Number(product.price),
+                  stock_quantity: Number(product.stock_quantity),
+                  rating: product.rating ?? null,
+                  review_count: product.review_count ?? null,
+                },
               ])
-            )
-          );
+            );
+
+          setLiveProducts(productMap);
+          syncCartWithLiveProducts(productMap);
         }
       } catch {
         if (!controller.signal.aborted) {
-          setRatings({});
+          setLiveProducts({});
         }
       } finally {
         if (!controller.signal.aborted) {
-          setRatingsLoading(false);
+          setProductsLoading(false);
         }
       }
     }
 
-    void loadRatings();
+    void loadLiveProducts();
 
     return () => controller.abort();
   }, []);
@@ -106,11 +116,30 @@ export default function CartPage() {
     () => false
   );
 
-  const items: CartProduct[] = loaded
+  const rawItems: CartProduct[] = loaded
     ? getCart()
     : [];
 
   void cartSnapshot;
+
+  // Always prefer authoritative Supabase price and stock when available
+  const items: CartProduct[] = rawItems.map((item) => {
+    const live = liveProducts[item.id];
+    if (!live) return item;
+
+    const liveStock = Math.max(1, Math.floor(live.stock_quantity));
+    const safeQuantity = Math.max(
+      1,
+      Math.min(Math.floor(item.quantity), liveStock)
+    );
+
+    return {
+      ...item,
+      price: live.price,
+      stock_quantity: liveStock,
+      quantity: safeQuantity,
+    };
+  });
 
   const total = items.reduce(
     (sum, item) => sum + item.price * item.quantity,
@@ -159,26 +188,31 @@ export default function CartPage() {
                   <span className="eyebrow">{product.category}</span>
                   <h2>{product.name}</h2>
 
-                  {ratingsLoading ? (
+                  {productsLoading ? (
                     <small>Loading rating...</small>
                   ) : (
                     <ProductRating
                       productId={product.id}
-                      rating={ratings[product.id]?.rating ?? null}
-                      reviewCount={ratings[product.id]?.review_count ?? null}
+                      rating={liveProducts[product.id]?.rating ?? null}
+                      reviewCount={
+                        liveProducts[product.id]?.review_count ?? null
+                      }
                     />
                   )}
 
                   <div className="pw-price-stock-row pw-cart-price-stock">
                     <p>£{product.price.toFixed(2)} each</p>
 
-                    {ratingsLoading ? (
+                    {productsLoading ? (
                       <span className="pw-stock-status">
                         Checking stock...
                       </span>
                     ) : (
                       <StockStatus
-                        quantity={ratings[product.id]?.stock_quantity}
+                        quantity={
+                          liveProducts[product.id]?.stock_quantity ??
+                          product.stock_quantity
+                        }
                       />
                     )}
                   </div>
