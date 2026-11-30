@@ -3348,3 +3348,23 @@
     min-height: 0;
   }
 }
+
+/* Administrator navigation */
+.plantwise-navigation .admin-dashboard-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 9px 14px;
+  background: #245c3c;
+  color: #ffffff;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  text-decoration: none;
+  transition: background 0.2s ease;
+}
+
+.plantwise-navigation .admin-dashboard-link:hover {
+  background: #17452c;
+}
