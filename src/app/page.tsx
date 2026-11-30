@@ -4,6 +4,7 @@ import { Truck, Sprout, ShieldCheck, Sparkles, ArrowRight } from "lucide-react";
 import ShopByCategory from "./shop-by-category";
 import TrendingPlants from "./trending-plants";
 import PlantChatbot from "./ai-search/chatbot";
+import HomePlantMatch from "./home-plant-match";
 
 export default function Home() {
   return (
@@ -100,6 +101,9 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+{/* Public AI Plant Match */}
+<HomePlantMatch />
 
 {/* PlantWISE Promotional Video */}
 <section className="home-video-section">
