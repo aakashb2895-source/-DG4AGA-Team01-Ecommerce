@@ -124,9 +124,43 @@ export default function PlantCareCalendar({
   }
 
   useEffect(() => {
-    loadCalendar()
-      .catch(err => setError(err.message))
-      .finally(() => setLoading(false));
+    const controller = new AbortController();
+
+    async function initialiseCalendar() {
+      try {
+        const response = await fetch("/api/my-plants/reminders", {
+          cache: "no-store",
+          signal: controller.signal,
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+          throw new Error(data.error || "Unable to load calendar.");
+        }
+
+        if (!controller.signal.aborted) {
+          setReminders(data.reminders ?? []);
+          setHistory(data.history ?? []);
+        }
+      } catch (err) {
+        if (!controller.signal.aborted) {
+          setError(
+            err instanceof Error
+              ? err.message
+              : "Unable to load calendar."
+          );
+        }
+      } finally {
+        if (!controller.signal.aborted) {
+          setLoading(false);
+        }
+      }
+    }
+
+    void initialiseCalendar();
+
+    return () => controller.abort();
   }, [refreshKey]);
 
   const today = dateKey(new Date());

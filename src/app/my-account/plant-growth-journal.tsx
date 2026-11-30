@@ -101,24 +101,57 @@ export default function PlantGrowthJournal({
   }
 
   useEffect(() => {
-    void loadEntries();
+    const controller = new AbortController();
+
+    async function initialiseEntries() {
+      try {
+        const response = await fetch(
+          "/api/my-plants/journal",
+          {
+            cache: "no-store",
+            signal: controller.signal,
+          }
+        );
+
+        const data = await response.json();
+
+        if (!response.ok) {
+          throw new Error(data.error || "Unable to load journal.");
+        }
+
+        if (!controller.signal.aborted) {
+          setEntries(data.entries ?? []);
+        }
+      } catch (err) {
+        if (!controller.signal.aborted) {
+          setError(
+            err instanceof Error
+              ? err.message
+              : "Unable to load journal."
+          );
+        }
+      } finally {
+        if (!controller.signal.aborted) {
+          setLoading(false);
+        }
+      }
+    }
+
+    void initialiseEntries();
+
+    return () => controller.abort();
   }, [plants.length]);
 
   useEffect(() => {
-    if (!photo) {
-      setPreview("");
-      return;
-    }
+    if (!preview) return;
 
-    const url = URL.createObjectURL(photo);
-    setPreview(url);
-
-    return () => URL.revokeObjectURL(url);
-  }, [photo]);
+    return () => URL.revokeObjectURL(preview);
+  }, [preview]);
 
   function resetForm() {
     setForm(emptyForm());
     setPhoto(null);
+    setPreview("");
     setEditingId(null);
     setShowForm(false);
   }
@@ -140,6 +173,7 @@ export default function PlantGrowthJournal({
 
     setEditingId(entry.id);
     setPhoto(null);
+    setPreview("");
     setError("");
     setMessage("");
     setShowForm(true);
@@ -148,6 +182,7 @@ export default function PlantGrowthJournal({
   function selectPhoto(file: File | null) {
     setError("");
     setPhoto(null);
+    setPreview("");
 
     if (!file) return;
 
@@ -165,6 +200,7 @@ export default function PlantGrowthJournal({
     }
 
     setPhoto(file);
+    setPreview(URL.createObjectURL(file));
   }
 
   async function saveEntry(event: FormEvent) {
@@ -305,7 +341,7 @@ export default function PlantGrowthJournal({
             Plant Growth Journal
           </h2>
           <p>
-            Capture your plants' progress and celebrate their growth.
+            Capture your plants&apos; progress and celebrate their growth.
           </p>
         </div>
 
@@ -483,7 +519,7 @@ export default function PlantGrowthJournal({
         <div className="pw-journal-empty">
           <BookOpen size={38} />
           <h3>No journal entries yet</h3>
-          <p>Start recording your plants' growth and progress.</p>
+          <p>Start recording your plants&apos; growth and progress.</p>
         </div>
       ) : (
         <div className="pw-journal-timeline">

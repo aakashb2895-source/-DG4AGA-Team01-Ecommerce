@@ -133,41 +133,63 @@ export default function MyPlantCollection() {
   const [message, setMessage] = useState("");
   const [catalogueError, setCatalogueError] = useState("");
 
-  async function loadPlants() {
-    const response = await fetch("/api/my-plants", {
-      cache: "no-store",
-    });
-
-    const data = await response.json();
-
-    if (!response.ok) {
-      throw new Error(data.error || "Unable to load plants.");
-    }
-
-    setPlants(data.plants ?? []);
-  }
-
-  async function loadCatalogue() {
-    const response = await fetch("/api/my-plants/catalogue", {
-      cache: "no-store",
-    });
-
-    const data = await response.json();
-
-    if (!response.ok) {
-      throw new Error(data.error || "Unable to load catalogue.");
-    }
-
-    setProducts(data.products ?? []);
-  }
-
   useEffect(() => {
-    loadPlants()
-      .catch((err) => setError(err.message))
-      .finally(() => setLoading(false));
+    const controller = new AbortController();
 
-    loadCatalogue()
-      .catch((err) => setCatalogueError(err.message));
+    async function initialisePlants() {
+      try {
+        const response = await fetch("/api/my-plants", {
+          cache: "no-store",
+          signal: controller.signal,
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+          throw new Error(data.error || "Unable to load plants.");
+        }
+
+        if (!controller.signal.aborted) {
+          setPlants(data.plants ?? []);
+        }
+      } catch (err) {
+        if (!controller.signal.aborted) {
+          setError(err instanceof Error ? err.message : "Unable to load plants.");
+        }
+      } finally {
+        if (!controller.signal.aborted) {
+          setLoading(false);
+        }
+      }
+    }
+
+    async function initialiseCatalogue() {
+      try {
+        const response = await fetch("/api/my-plants/catalogue", {
+          cache: "no-store",
+          signal: controller.signal,
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+          throw new Error(data.error || "Unable to load catalogue.");
+        }
+
+        if (!controller.signal.aborted) {
+          setProducts(data.products ?? []);
+        }
+      } catch (err) {
+        if (!controller.signal.aborted) {
+          setCatalogueError(err instanceof Error ? err.message : "Unable to load catalogue.");
+        }
+      }
+    }
+
+    void initialisePlants();
+    void initialiseCatalogue();
+
+    return () => controller.abort();
   }, []);
 
   function openNewForm() {
