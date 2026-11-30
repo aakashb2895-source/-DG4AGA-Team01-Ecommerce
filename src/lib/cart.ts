@@ -20,11 +20,17 @@ export type LiveProductData = {
 const STORAGE_KEY = "plantwise-cart";
 
 function clampQuantity(quantity: unknown, maxStock: number): number {
+  const safeMaxStock = Math.floor(Number(maxStock));
+  if (!Number.isFinite(safeMaxStock) || safeMaxStock < 1) {
+    return 0;
+  }
+
   const num = Number(quantity);
   if (!Number.isFinite(num) || num < 1) {
     return 1;
   }
-  return Math.max(1, Math.min(Math.floor(num), maxStock));
+
+  return Math.max(1, Math.min(Math.floor(num), safeMaxStock));
 }
 
 function sanitizeCartItem(raw: unknown): CartProduct | null {
@@ -48,6 +54,9 @@ function sanitizeCartItem(raw: unknown): CartProduct | null {
     return null;
   }
 
+  const quantity = clampQuantity(item.quantity, stockQuantity);
+  if (quantity < 1) return null;
+
   return {
     id,
     name,
@@ -55,8 +64,29 @@ function sanitizeCartItem(raw: unknown): CartProduct | null {
     image,
     category,
     stock_quantity: stockQuantity,
-    quantity: clampQuantity(item.quantity, stockQuantity),
+    quantity,
   };
+}
+
+// Merge duplicate product IDs so combined quantity never exceeds stock
+function mergeDuplicateItems(items: CartProduct[]): CartProduct[] {
+  const merged = new Map<string, CartProduct>();
+
+  for (const item of items) {
+    const existing = merged.get(item.id);
+    if (existing) {
+      const stockLimit = Math.min(existing.stock_quantity, item.stock_quantity);
+      existing.stock_quantity = stockLimit;
+      existing.quantity = clampQuantity(
+        existing.quantity + item.quantity,
+        stockLimit
+      );
+    } else {
+      merged.set(item.id, { ...item });
+    }
+  }
+
+  return Array.from(merged.values()).filter((item) => item.quantity >= 1);
 }
 
 export function getCart(): CartProduct[] {
@@ -68,9 +98,11 @@ export function getCart(): CartProduct[] {
 
     if (!Array.isArray(parsed)) return [];
 
-    return parsed
+    const sanitized = parsed
       .map(sanitizeCartItem)
       .filter((item): item is CartProduct => item !== null);
+
+    return mergeDuplicateItems(sanitized);
   } catch {
     return [];
   }
@@ -85,10 +117,12 @@ function saveCart(items: CartProduct[]) {
 export function syncCartWithLiveProducts(
   liveProducts: Record<string, LiveProductData>
 ): CartProduct[] {
+  if (typeof window === "undefined") return [];
+
   const items = getCart();
   if (items.length === 0) return [];
 
-  const synced: CartProduct[] = [];
+  const syncedMap = new Map<string, CartProduct>();
 
   for (const item of items) {
     const live = liveProducts[item.id];
@@ -97,6 +131,7 @@ export function syncCartWithLiveProducts(
     const livePrice = Number(live.price);
     const liveStock = Math.floor(Number(live.stock_quantity));
 
+    // Reject invalid prices and out-of-stock (0) products
     if (
       !Number.isFinite(livePrice) ||
       livePrice < 0 ||
@@ -106,15 +141,22 @@ export function syncCartWithLiveProducts(
       continue;
     }
 
-    synced.push({
+    const existing = syncedMap.get(item.id);
+    const combinedQuantity = (existing?.quantity ?? 0) + item.quantity;
+    const clampedQty = clampQuantity(combinedQuantity, liveStock);
+
+    if (clampedQty < 1) continue;
+
+    syncedMap.set(item.id, {
       ...item,
       name: live.name ?? item.name,
       price: livePrice,
       stock_quantity: liveStock,
-      quantity: clampQuantity(item.quantity, liveStock),
+      quantity: clampedQty,
     });
   }
 
+  const synced = Array.from(syncedMap.values());
   const currentSaved = localStorage.getItem(STORAGE_KEY) ?? "";
   const nextSaved = JSON.stringify(synced);
 
@@ -130,11 +172,12 @@ export function addToCart(
   product: CartProductInput,
   quantity: number = 1
 ): boolean {
+  const safeStock = Math.floor(Number(product.stock_quantity));
   if (
     !Number.isInteger(quantity) ||
     quantity < 1 ||
-    !Number.isFinite(product.stock_quantity) ||
-    product.stock_quantity <= 0 ||
+    !Number.isFinite(safeStock) ||
+    safeStock < 1 ||
     !Number.isFinite(product.price) ||
     product.price < 0
   ) {
@@ -146,17 +189,18 @@ export function addToCart(
   const currentQuantity = existing?.quantity ?? 0;
 
   // Prevent adding more than available stock
-  if (currentQuantity + quantity > product.stock_quantity) {
+  if (currentQuantity + quantity > safeStock) {
     return false;
   }
 
   if (existing) {
     existing.quantity += quantity;
-    existing.stock_quantity = product.stock_quantity;
+    existing.stock_quantity = safeStock;
     existing.price = product.price;
   } else {
     items.push({
       ...product,
+      stock_quantity: safeStock,
       quantity,
     });
   }
@@ -169,14 +213,16 @@ export function updateCartQuantity(id: string, quantity: number) {
   if (!Number.isFinite(quantity)) return;
 
   const items = getCart();
-  const updated = items.map((item) =>
-    item.id === id
-      ? {
-          ...item,
-          quantity: clampQuantity(quantity, item.stock_quantity),
-        }
-      : item
-  );
+  const updated = items
+    .map((item) =>
+      item.id === id
+        ? {
+            ...item,
+            quantity: clampQuantity(quantity, item.stock_quantity),
+          }
+        : item
+    )
+    .filter((item) => item.stock_quantity >= 1 && item.quantity >= 1);
 
   saveCart(updated);
 }

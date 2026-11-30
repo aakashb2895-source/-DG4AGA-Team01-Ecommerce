@@ -46,8 +46,8 @@ export default function CartPage() {
     Record<string, CartProductMeta>
   >({});
 
-  const [productsLoading, setProductsLoading] =
-    useState(true);
+  const [productsLoading, setProductsLoading] = useState(true);
+  const [apiError, setApiError] = useState(false);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -78,7 +78,7 @@ export default function CartPage() {
                   id: product.id,
                   name: product.name,
                   price: Number(product.price),
-                  stock_quantity: Number(product.stock_quantity),
+                  stock_quantity: Math.floor(Number(product.stock_quantity)),
                   rating: product.rating ?? null,
                   review_count: product.review_count ?? null,
                 },
@@ -86,11 +86,13 @@ export default function CartPage() {
             );
 
           setLiveProducts(productMap);
+          setApiError(false);
           syncCartWithLiveProducts(productMap);
         }
       } catch {
         if (!controller.signal.aborted) {
           setLiveProducts({});
+          setApiError(true);
         }
       } finally {
         if (!controller.signal.aborted) {
@@ -116,46 +118,88 @@ export default function CartPage() {
     () => false
   );
 
-  const rawItems: CartProduct[] = loaded
-    ? getCart()
-    : [];
+  const rawItems: CartProduct[] = loaded ? getCart() : [];
 
   void cartSnapshot;
 
-  // Always prefer authoritative Supabase price and stock when available
-  const items: CartProduct[] = rawItems.map((item) => {
-    const live = liveProducts[item.id];
-    if (!live) return item;
+  // Only render verified items with live Supabase price and stock >= 1
+  const items: CartProduct[] =
+    apiError || productsLoading
+      ? []
+      : rawItems.reduce<CartProduct[]>((verified, item) => {
+          const live = liveProducts[item.id];
+          if (!live) return verified;
 
-    const liveStock = Math.max(1, Math.floor(live.stock_quantity));
-    const safeQuantity = Math.max(
-      1,
-      Math.min(Math.floor(item.quantity), liveStock)
-    );
+          const liveStock = Math.floor(Number(live.stock_quantity));
+          const livePrice = Number(live.price);
 
-    return {
-      ...item,
-      price: live.price,
-      stock_quantity: liveStock,
-      quantity: safeQuantity,
-    };
-  });
+          // Do not convert 0 stock to 1; exclude out-of-stock items
+          if (
+            !Number.isFinite(liveStock) ||
+            liveStock < 1 ||
+            !Number.isFinite(livePrice) ||
+            livePrice < 0
+          ) {
+            return verified;
+          }
+
+          const safeQuantity = Math.max(
+            1,
+            Math.min(Math.floor(item.quantity), liveStock)
+          );
+
+          verified.push({
+            ...item,
+            name: live.name ?? item.name,
+            price: livePrice,
+            stock_quantity: liveStock,
+            quantity: safeQuantity,
+          });
+
+          return verified;
+        }, []);
 
   const total = items.reduce(
     (sum, item) => sum + item.price * item.quantity,
     0
   );
 
-  const count = items.reduce(
-    (sum, item) => sum + item.quantity,
-    0
-  );
+  const count = items.reduce((sum, item) => sum + item.quantity, 0);
 
-  if (!loaded) {
+  if (!loaded || productsLoading) {
     return (
       <section className="section">
-        <h1>Shopping Cart</h1>
-        <p>Loading your cart...</p>
+        <span className="eyebrow">PlantWISE Shopping</span>
+        <h1>Shopping Cart 🛒</h1>
+        <p>Verifying live product prices and stock...</p>
+      </section>
+    );
+  }
+
+  if (apiError) {
+    return (
+      <section className="section">
+        <span className="eyebrow">PlantWISE Shopping</span>
+        <h1>Shopping Cart 🛒</h1>
+        <div
+          role="alert"
+          className="wishlist-empty"
+          style={{ border: "1px solid #dc2626", padding: "1.5rem" }}
+        >
+          <h2>Unable to verify live prices and stock</h2>
+          <p>
+            We could not connect to the server to verify current product prices
+            and stock availability. Unverified cart data from your browser is
+            not displayed for your security.
+          </p>
+          <button
+            type="button"
+            className="button primary"
+            onClick={() => window.location.reload()}
+          >
+            Try Again
+          </button>
+        </div>
       </section>
     );
   }
@@ -188,43 +232,24 @@ export default function CartPage() {
                   <span className="eyebrow">{product.category}</span>
                   <h2>{product.name}</h2>
 
-                  {productsLoading ? (
-                    <small>Loading rating...</small>
-                  ) : (
-                    <ProductRating
-                      productId={product.id}
-                      rating={liveProducts[product.id]?.rating ?? null}
-                      reviewCount={
-                        liveProducts[product.id]?.review_count ?? null
-                      }
-                    />
-                  )}
+                  <ProductRating
+                    productId={product.id}
+                    rating={liveProducts[product.id]?.rating ?? null}
+                    reviewCount={
+                      liveProducts[product.id]?.review_count ?? null
+                    }
+                  />
 
                   <div className="pw-price-stock-row pw-cart-price-stock">
                     <p>£{product.price.toFixed(2)} each</p>
-
-                    {productsLoading ? (
-                      <span className="pw-stock-status">
-                        Checking stock...
-                      </span>
-                    ) : (
-                      <StockStatus
-                        quantity={
-                          liveProducts[product.id]?.stock_quantity ??
-                          product.stock_quantity
-                        }
-                      />
-                    )}
+                    <StockStatus quantity={product.stock_quantity} />
                   </div>
 
                   <div className="cart-quantity">
                     <button
                       type="button"
                       onClick={() =>
-                        updateCartQuantity(
-                          product.id,
-                          product.quantity - 1
-                        )
+                        updateCartQuantity(product.id, product.quantity - 1)
                       }
                       disabled={product.quantity <= 1}
                       aria-label={`Decrease quantity of ${product.name}`}
@@ -237,14 +262,9 @@ export default function CartPage() {
                     <button
                       type="button"
                       onClick={() =>
-                        updateCartQuantity(
-                          product.id,
-                          product.quantity + 1
-                        )
+                        updateCartQuantity(product.id, product.quantity + 1)
                       }
-                      disabled={
-                        product.quantity >= product.stock_quantity
-                      }
+                      disabled={product.quantity >= product.stock_quantity}
                       aria-label={`Increase quantity of ${product.name}`}
                     >
                       +
@@ -304,8 +324,8 @@ export default function CartPage() {
             </button>
 
             <p className="cart-note">
-              Checkout will be available in a future development step.
-              No payment is taken.
+              Checkout will be available in a future development step. No
+              payment is taken.
             </p>
 
             <Link href="/products" className="continue-shopping">

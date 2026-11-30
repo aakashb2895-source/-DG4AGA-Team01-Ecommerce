@@ -71,6 +71,7 @@ export default function DeliveryAddresses() {
   }
 
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     loadAddresses()
       .catch((err) => setError(err.message))
       .finally(() => setLoading(false));
