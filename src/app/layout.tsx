@@ -6,6 +6,7 @@ import Link from "next/link";
 import Image from "next/image";
 
 import { createClient } from "@/lib/supabase/server";
+import { getCurrentUserRole } from "@/lib/auth/server";
 import MyAccountMenu from "./my-account-menu";
 import ProductSearch from "./product-search";
 import CartHeader from "./cart-header";
@@ -31,6 +32,9 @@ export default async function RootLayout({
   } = supabase
     ? await supabase.auth.getUser()
     : { data: { user: null } };
+
+  const account = user ? await getCurrentUserRole() : null;
+  const isAdmin = account?.role === "admin";
 
   return (
     <html lang="en">
@@ -70,6 +74,15 @@ export default async function RootLayout({
               <Link href="/ai-search">
                 AI Search
               </Link>
+
+              {isAdmin && (
+                <Link
+                  href="/admin"
+                  className="admin-dashboard-link"
+                >
+                  Admin Dashboard
+                </Link>
+              )}
 
               {user ? (
                 <MyAccountMenu email={user.email} />
