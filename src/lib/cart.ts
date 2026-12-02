@@ -120,3 +120,7 @@ export function getCartCount(): number {
   );
 }
 
+
+export function clearCart() {
+  saveCart([]);
+}

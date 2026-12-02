@@ -37,8 +37,50 @@ export default function AccountDashboard({
 }: Props) {
   const [activeTab, setActiveTab] = useState("overview");
 
-  // Real orders will be connected after Functional Checkout.
-  const orders: Order[] = [];
+  const [orders, setOrders] = useState<Order[]>([]);
+  const [ordersLoading, setOrdersLoading] = useState(true);
+  const [ordersError, setOrdersError] = useState("");
+
+  useEffect(() => {
+    const controller = new AbortController();
+
+    async function loadOrders() {
+      try {
+        const response = await fetch("/api/orders", {
+          cache: "no-store",
+          signal: controller.signal,
+        });
+
+        if (!response.ok) {
+          throw new Error("Unable to load your orders.");
+        }
+
+        const data = await response.json();
+
+        if (!Array.isArray(data.orders)) {
+          throw new Error("Invalid order data.");
+        }
+
+        if (!controller.signal.aborted) {
+          setOrders(data.orders);
+        }
+      } catch {
+        if (!controller.signal.aborted) {
+          setOrdersError(
+            "Unable to load your orders. Please refresh."
+          );
+        }
+      } finally {
+        if (!controller.signal.aborted) {
+          setOrdersLoading(false);
+        }
+      }
+    }
+
+    void loadOrders();
+
+    return () => controller.abort();
+  }, []);
 
   const [wishlistCount, setWishlistCount] = useState(0);
 
@@ -161,6 +203,8 @@ export default function AccountDashboard({
 
               <RecentOrders
                 orders={orders}
+                loading={ordersLoading}
+                error={ordersError}
                 onViewAll={() => setActiveTab("orders")}
               />
             </>
@@ -171,7 +215,11 @@ export default function AccountDashboard({
           )}
 
           {activeTab === "orders" && (
-            <MyOrders orders={orders} />
+            <MyOrders
+              orders={orders}
+              loading={ordersLoading}
+              error={ordersError}
+            />
           )}
 
           {activeTab === "addresses" && (

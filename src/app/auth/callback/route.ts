@@ -10,7 +10,7 @@ export async function GET(request: NextRequest) {
   const next = searchParams.get("next") || "/";
 
   // Only allow safe internal destinations.
-  const allowedDestinations = ["/", "/reset-password", "/my-account"];
+  const allowedDestinations = ["/", "/reset-password", "/my-account", "/checkout"];
 
   const destination = allowedDestinations.includes(next)
     ? next

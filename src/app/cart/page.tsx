@@ -11,6 +11,13 @@ import StockStatus from "@/app/stock-status";
 import CompareCheckbox from "@/app/compare-checkbox";
 import Link from "next/link";
 import {
+  calculateDelivery,
+  calculateOrderTotal,
+  formatCurrency,
+  DELIVERY_ESTIMATE,
+  FREE_DELIVERY_THRESHOLD,
+} from "@/lib/checkout";
+import {
   getCart,
   removeFromCart,
   updateCartQuantity,
@@ -116,6 +123,9 @@ export default function CartPage() {
     (sum, item) => sum + item.price * item.quantity,
     0
   );
+
+  const delivery = calculateDelivery(total);
+  const orderTotal = calculateOrderTotal(total);
 
   const count = items.reduce(
     (sum, item) => sum + item.quantity,
@@ -250,28 +260,36 @@ export default function CartPage() {
 
             <div className="cart-summary-row">
               <span>Delivery</span>
-              <span>Calculated at checkout</span>
+              <strong>{delivery === 0 ? "FREE" : formatCurrency(delivery)}</strong>
             </div>
+
+            <div className="cart-summary-row">
+              <span>Estimated delivery</span>
+              <span>{DELIVERY_ESTIMATE}</span>
+            </div>
+
+            <p className="cart-note">
+              {total >= FREE_DELIVERY_THRESHOLD
+                ? "Your order qualifies for free delivery!"
+                : `Spend ${formatCurrency(FREE_DELIVERY_THRESHOLD - total)} more for free delivery.`}
+            </p>
 
             <hr />
 
             <div className="cart-summary-row cart-grand-total">
-              <strong>Subtotal</strong>
-              <strong>£{total.toFixed(2)}</strong>
+              <strong>Order Total</strong>
+              <strong>{formatCurrency(orderTotal)}</strong>
             </div>
 
-            <button
-              type="button"
+            <Link
+              href="/checkout"
               className="checkout-button"
-              disabled
-              title="Checkout is not available yet"
             >
-              Checkout — Coming Soon
-            </button>
+              Proceed to Checkout
+            </Link>
 
             <p className="cart-note">
-              Checkout will be available in a future development step.
-              No payment is taken.
+              Secure demonstration checkout. No real payment is taken.
             </p>
 
             <Link href="/products" className="continue-shopping">
