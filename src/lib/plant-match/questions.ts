@@ -1,0 +1,85 @@
+export const questions = [
+  {
+    id: "location",
+    title: "Where will you keep your plant?",
+    description: "Tell us about your growing space.",
+    options: [
+      { value: "indoor", label: "Indoors" },
+      { value: "outdoor", label: "Outdoors" },
+      { value: "any", label: "No preference" },
+    ],
+  },
+  {
+    id: "light",
+    title: "How much natural light is available?",
+    description: "Choose the lighting conditions in your space.",
+    options: [
+      { value: "low", label: "Low light" },
+      { value: "indirect", label: "Indirect light" },
+      { value: "partial-shade", label: "Partial shade" },
+      { value: "direct", label: "Direct sunlight" },
+      { value: "any", label: "Not sure" },
+    ],
+  },
+  {
+    id: "experience",
+    title: "What is your plant care experience?",
+    description: "We will consider your gardening experience.",
+    options: [
+      { value: "beginner", label: "Beginner" },
+      { value: "intermediate", label: "Intermediate" },
+      { value: "experienced", label: "Experienced" },
+      { value: "any", label: "No preference" },
+    ],
+  },
+  {
+    id: "watering",
+    title: "How often can you water your plant?",
+    description: "Find plants that suit your daily routine.",
+    options: [
+      { value: "rarely", label: "Infrequently" },
+      { value: "weekly", label: "Around once a week" },
+      { value: "frequently", label: "Frequently" },
+      { value: "any", label: "No preference" },
+    ],
+  },
+  {
+    id: "size",
+    title: "What plant size do you prefer?",
+    description: "Consider the space available for a mature plant.",
+    options: [
+      { value: "small", label: "Small - up to 30 cm" },
+      { value: "medium", label: "Medium - 30 to 100 cm" },
+      { value: "large", label: "Large - over 100 cm" },
+      { value: "any", label: "Any size" },
+    ],
+  },
+  {
+    id: "category",
+    title: "What type of plant do you prefer?",
+    description: "Choose your favourite plant category.",
+    options: [
+      { value: "Indoor Plants", label: "Indoor Plants" },
+      { value: "Outdoor Plants", label: "Outdoor Plants" },
+      { value: "Air Plants", label: "Air Plants" },
+      { value: "Succulents and Cacti", label: "Succulents and Cacti" },
+      { value: "Herbs", label: "Herbs" },
+      { value: "Vegetable Plants", label: "Vegetable Plants" },
+      { value: "Trees and Shrubs", label: "Trees and Shrubs" },
+      { value: "any", label: "Surprise me" },
+    ],
+  },
+  {
+    id: "budget",
+    title: "What is your maximum budget?",
+    description: "We will only recommend plants within your budget.",
+    options: [
+      { value: "5", label: "Up to £5" },
+      { value: "10", label: "Up to £10" },
+      { value: "20", label: "Up to £20" },
+      { value: "50", label: "Up to £50" },
+      { value: "custom", label: "Custom budget" },
+      { value: "any", label: "No budget limit" },
+    ],
+  },
+] as const;
