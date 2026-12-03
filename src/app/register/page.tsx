@@ -2,13 +2,20 @@
 "use client";
 
 import Link from "next/link";
-import { type FormEvent, useState } from "react";
+import { type FormEvent, useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
 import styles from "../login/login.module.css";
 
 export default function RegisterPage() {
   const router = useRouter();
+  const [returnToCheckout, setReturnToCheckout] = useState(false);
+
+  useEffect(() => {
+    setReturnToCheckout(
+      new URLSearchParams(window.location.search).get("next") === "/checkout"
+    );
+  }, []);
   const [message, setMessage] = useState("");
   const [messageType, setMessageType] = useState<"error" | "success">(
     "success"
@@ -51,7 +58,7 @@ export default function RegisterPage() {
         email,
         password,
         options: {
-          emailRedirectTo: `${window.location.origin}/auth/callback?next=/`,
+          emailRedirectTo: `${window.location.origin}/auth/callback?next=${returnToCheckout ? "/checkout" : "/"}`,
         },
       });
 
@@ -60,7 +67,7 @@ export default function RegisterPage() {
         setMessageType("error");
       } else if (data.session) {
         router.refresh();
-        router.replace("/");
+        router.replace(returnToCheckout ? "/auth/redirect?next=/checkout" : "/");
       } else {
         setMessage(
           "If this email can be registered, check your inbox for a verification link. If you already have an account, sign in instead."
@@ -244,7 +251,7 @@ export default function RegisterPage() {
         </div>
 
         <p className={styles.register}>
-          Already have an account? <Link href="/login">Sign in</Link>
+          Already have an account? <Link href={returnToCheckout ? "/login?next=/checkout" : "/login"}>Sign in</Link>
         </p>
       </div>
     </section>

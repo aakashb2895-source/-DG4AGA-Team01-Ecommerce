@@ -239,5 +239,13 @@ export function getCartTotal(): number {
 }
 
 export function getCartCount(): number {
-  return getCart().reduce((total, item) => total + item.quantity, 0);
+  return getCart().reduce(
+    (total, item) => total + item.quantity,
+    0
+  );
+}
+
+
+export function clearCart() {
+  saveCart([]);
 }

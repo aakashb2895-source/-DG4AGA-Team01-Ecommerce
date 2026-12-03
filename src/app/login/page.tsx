@@ -3,13 +3,20 @@
 "use client";
 
 import Link from "next/link";
-import { FormEvent, useState } from "react";
+import { FormEvent, useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
 import styles from "./login.module.css";
 
 export default function LoginPage() {
   const router = useRouter();
+  const [returnToCheckout, setReturnToCheckout] = useState(false);
+
+  useEffect(() => {
+    setReturnToCheckout(
+      new URLSearchParams(window.location.search).get("next") === "/checkout"
+    );
+  }, []);
   const [message, setMessage] = useState("");
   const [busy, setBusy] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
@@ -42,7 +49,11 @@ export default function LoginPage() {
       }
 
       setMessage("Signed in successfully.");
-      router.replace("/auth/redirect");
+      router.replace(
+        returnToCheckout
+          ? "/auth/redirect?next=/checkout"
+          : "/auth/redirect"
+      );
       router.refresh();
     } catch (error) {
       setMessage(
@@ -185,7 +196,7 @@ export default function LoginPage() {
 
         <p className={styles.register}>
           Don&apos;t have an account?{" "}
-          <Link href="/register">Create Account</Link>
+          <Link href={returnToCheckout ? "/register?next=/checkout" : "/register"}>Create Account</Link>
         </p>
 
       </div>
