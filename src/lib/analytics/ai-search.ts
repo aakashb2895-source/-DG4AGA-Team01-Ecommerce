@@ -53,9 +53,17 @@ export async function trackAiSearch(
 
     const {
       data: { user },
+      error: authError,
     } = await supabase.auth.getUser();
 
-    if (!user) return;
+    if (authError || !user) {
+      if (process.env.NODE_ENV === "development") {
+        console.warn("[AI Analytics] Authentication unavailable", {
+          code: authError?.code ?? "NO_USER",
+        });
+      }
+      return;
+    }
 
     const productIds = [
       ...new Set(
@@ -68,13 +76,31 @@ export async function trackAiSearch(
       ),
     ].slice(0, 3);
 
-    await supabase.rpc("record_ai_search", {
+    const { error } = await supabase.rpc("record_ai_search", {
       p_event_id: eventId,
       p_source: source,
       p_preferences: classifyPreferences(query),
       p_product_ids: productIds,
     });
+
+    if (process.env.NODE_ENV === "development") {
+      if (error) {
+        console.warn("[AI Analytics] Recording failed", {
+          source,
+          code: error.code,
+          message: error.message,
+        });
+      } else {
+        console.info("[AI Analytics] Event recorded", {
+          source,
+          recommendationCount: productIds.length,
+        });
+      }
+    }
   } catch {
+    if (process.env.NODE_ENV === "development") {
+      console.warn("[AI Analytics] Unexpected recording failure");
+    }
     // Analytics must never interrupt AI search functionality.
   }
 }
