@@ -3,20 +3,27 @@
 "use client";
 
 import Link from "next/link";
-import { FormEvent, useState, useEffect } from "react";
+import { FormEvent, useState, useSyncExternalStore } from "react";
 import { useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
 import styles from "./login.module.css";
 
+function subscribeToLocation(callback: () => void) {
+  window.addEventListener("popstate", callback);
+  return () => window.removeEventListener("popstate", callback);
+}
+
+function getCheckoutRedirect() {
+  return new URLSearchParams(window.location.search).get("next") === "/checkout";
+}
+
 export default function LoginPage() {
   const router = useRouter();
-  const [returnToCheckout, setReturnToCheckout] = useState(false);
-
-  useEffect(() => {
-    setReturnToCheckout(
-      new URLSearchParams(window.location.search).get("next") === "/checkout"
-    );
-  }, []);
+  const returnToCheckout = useSyncExternalStore(
+    subscribeToLocation,
+    getCheckoutRedirect,
+    () => false
+  );
   const [message, setMessage] = useState("");
   const [busy, setBusy] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
