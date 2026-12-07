@@ -6,9 +6,14 @@ HORIZON = 14
 def forecast(history, weighted=True):
     history = history[-90:]
 
+    # Synthetic assumption: one order per positive-demand day.
+    order_count = sum(day > 0 for day in history)
+    distinct_order_days = order_count
+
     if (
         len(history) < 28
-        or sum(day > 0 for day in history) < 4
+        or order_count < 5
+        or distinct_order_days < 4
     ):
         return None
 

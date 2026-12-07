@@ -1,0 +1,396 @@
+{
+  "data_source": "synthetic",
+  "forecast_horizon": 14,
+  "results": {
+    "stable_demand": {
+      "weighted_model": {
+        "evaluated_windows": 6,
+        "mae": 0.0,
+        "rmse": 0.0,
+        "wape_percent": 0.0,
+        "windows": [
+          {
+            "actual": 28,
+            "predicted": 28,
+            "error": 0
+          },
+          {
+            "actual": 28,
+            "predicted": 28,
+            "error": 0
+          },
+          {
+            "actual": 28,
+            "predicted": 28,
+            "error": 0
+          },
+          {
+            "actual": 28,
+            "predicted": 28,
+            "error": 0
+          },
+          {
+            "actual": 28,
+            "predicted": 28,
+            "error": 0
+          },
+          {
+            "actual": 28,
+            "predicted": 28,
+            "error": 0
+          }
+        ]
+      },
+      "historical_average": {
+        "evaluated_windows": 6,
+        "mae": 0.0,
+        "rmse": 0.0,
+        "wape_percent": 0.0,
+        "windows": [
+          {
+            "actual": 28,
+            "predicted": 28,
+            "error": 0
+          },
+          {
+            "actual": 28,
+            "predicted": 28,
+            "error": 0
+          },
+          {
+            "actual": 28,
+            "predicted": 28,
+            "error": 0
+          },
+          {
+            "actual": 28,
+            "predicted": 28,
+            "error": 0
+          },
+          {
+            "actual": 28,
+            "predicted": 28,
+            "error": 0
+          },
+          {
+            "actual": 28,
+            "predicted": 28,
+            "error": 0
+          }
+        ]
+      }
+    },
+    "increasing_demand": {
+      "weighted_model": {
+        "evaluated_windows": 6,
+        "mae": 15.167,
+        "rmse": 15.357,
+        "wape_percent": 21.98,
+        "windows": [
+          {
+            "actual": 56,
+            "predicted": 37,
+            "error": -19
+          },
+          {
+            "actual": 56,
+            "predicted": 44,
+            "error": -12
+          },
+          {
+            "actual": 68,
+            "predicted": 51,
+            "error": -17
+          },
+          {
+            "actual": 70,
+            "predicted": 57,
+            "error": -13
+          },
+          {
+            "actual": 80,
+            "predicted": 64,
+            "error": -16
+          },
+          {
+            "actual": 84,
+            "predicted": 70,
+            "error": -14
+          }
+        ]
+      },
+      "historical_average": {
+        "evaluated_windows": 6,
+        "mae": 24.167,
+        "rmse": 24.286,
+        "wape_percent": 35.02,
+        "windows": [
+          {
+            "actual": 56,
+            "predicted": 28,
+            "error": -28
+          },
+          {
+            "actual": 56,
+            "predicted": 35,
+            "error": -21
+          },
+          {
+            "actual": 68,
+            "predicted": 42,
+            "error": -26
+          },
+          {
+            "actual": 70,
+            "predicted": 48,
+            "error": -22
+          },
+          {
+            "actual": 80,
+            "predicted": 55,
+            "error": -25
+          },
+          {
+            "actual": 84,
+            "predicted": 61,
+            "error": -23
+          }
+        ]
+      }
+    },
+    "decreasing_demand": {
+      "weighted_model": {
+        "evaluated_windows": 6,
+        "mae": 16.167,
+        "rmse": 16.345,
+        "wape_percent": 55.75,
+        "windows": [
+          {
+            "actual": 42,
+            "predicted": 62,
+            "error": 20
+          },
+          {
+            "actual": 42,
+            "predicted": 55,
+            "error": 13
+          },
+          {
+            "actual": 30,
+            "predicted": 48,
+            "error": 18
+          },
+          {
+            "actual": 28,
+            "predicted": 42,
+            "error": 14
+          },
+          {
+            "actual": 18,
+            "predicted": 35,
+            "error": 17
+          },
+          {
+            "actual": 14,
+            "predicted": 29,
+            "error": 15
+          }
+        ]
+      },
+      "historical_average": {
+        "evaluated_windows": 6,
+        "mae": 25.0,
+        "rmse": 25.093,
+        "wape_percent": 86.21,
+        "windows": [
+          {
+            "actual": 42,
+            "predicted": 70,
+            "error": 28
+          },
+          {
+            "actual": 42,
+            "predicted": 64,
+            "error": 22
+          },
+          {
+            "actual": 30,
+            "predicted": 57,
+            "error": 27
+          },
+          {
+            "actual": 28,
+            "predicted": 51,
+            "error": 23
+          },
+          {
+            "actual": 18,
+            "predicted": 44,
+            "error": 26
+          },
+          {
+            "actual": 14,
+            "predicted": 38,
+            "error": 24
+          }
+        ]
+      }
+    },
+    "intermittent_demand": {
+      "weighted_model": {
+        "evaluated_windows": 6,
+        "mae": 1.0,
+        "rmse": 1.0,
+        "wape_percent": 7.14,
+        "windows": [
+          {
+            "actual": 14,
+            "predicted": 15,
+            "error": 1
+          },
+          {
+            "actual": 14,
+            "predicted": 15,
+            "error": 1
+          },
+          {
+            "actual": 14,
+            "predicted": 15,
+            "error": 1
+          },
+          {
+            "actual": 14,
+            "predicted": 15,
+            "error": 1
+          },
+          {
+            "actual": 14,
+            "predicted": 15,
+            "error": 1
+          },
+          {
+            "actual": 14,
+            "predicted": 15,
+            "error": 1
+          }
+        ]
+      },
+      "historical_average": {
+        "evaluated_windows": 6,
+        "mae": 1.0,
+        "rmse": 1.0,
+        "wape_percent": 7.14,
+        "windows": [
+          {
+            "actual": 14,
+            "predicted": 15,
+            "error": 1
+          },
+          {
+            "actual": 14,
+            "predicted": 15,
+            "error": 1
+          },
+          {
+            "actual": 14,
+            "predicted": 15,
+            "error": 1
+          },
+          {
+            "actual": 14,
+            "predicted": 15,
+            "error": 1
+          },
+          {
+            "actual": 14,
+            "predicted": 15,
+            "error": 1
+          },
+          {
+            "actual": 14,
+            "predicted": 15,
+            "error": 1
+          }
+        ]
+      }
+    },
+    "sudden_demand_change": {
+      "weighted_model": {
+        "evaluated_windows": 6,
+        "mae": 19.333,
+        "rmse": 26.508,
+        "wape_percent": 38.67,
+        "windows": [
+          {
+            "actual": 14,
+            "predicted": 14,
+            "error": 0
+          },
+          {
+            "actual": 14,
+            "predicted": 14,
+            "error": 0
+          },
+          {
+            "actual": 62,
+            "predicted": 14,
+            "error": -48
+          },
+          {
+            "actual": 70,
+            "predicted": 32,
+            "error": -38
+          },
+          {
+            "actual": 70,
+            "predicted": 52,
+            "error": -18
+          },
+          {
+            "actual": 70,
+            "predicted": 58,
+            "error": -12
+          }
+        ]
+      },
+      "historical_average": {
+        "evaluated_windows": 6,
+        "mae": 27.667,
+        "rmse": 34.375,
+        "wape_percent": 55.33,
+        "windows": [
+          {
+            "actual": 14,
+            "predicted": 14,
+            "error": 0
+          },
+          {
+            "actual": 14,
+            "predicted": 14,
+            "error": 0
+          },
+          {
+            "actual": 62,
+            "predicted": 14,
+            "error": -48
+          },
+          {
+            "actual": 70,
+            "predicted": 22,
+            "error": -48
+          },
+          {
+            "actual": 70,
+            "predicted": 31,
+            "error": -39
+          },
+          {
+            "actual": 70,
+            "predicted": 39,
+            "error": -31
+          }
+        ]
+      }
+    }
+  }
+}
