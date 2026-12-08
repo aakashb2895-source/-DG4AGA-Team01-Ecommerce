@@ -1506,3 +1506,1227 @@
     flex-wrap: wrap;
   }
 }
+
+/* ========================================
+   MY PLANT COLLECTION
+======================================== */
+
+.pw-plants-panel {
+  font-family: Arial, sans-serif;
+  color: #24372c;
+}
+
+.pw-plants-summary {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 15px;
+  margin-bottom: 28px;
+}
+
+.pw-plants-summary > div {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  padding: 20px;
+  border: 1px solid #dce7de;
+  border-radius: 14px;
+  background: #f6faf6;
+}
+
+.pw-plants-summary svg {
+  color: #286749;
+}
+
+.pw-plants-summary strong {
+  font-size: 28px;
+  color: #214b36;
+}
+
+.pw-plants-summary span {
+  font-size: 14px;
+  color: #718078;
+}
+
+.pw-plants-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.pw-plant-card {
+  background: #ffffff;
+  border: 1px solid #dce7de;
+  border-radius: 14px;
+  overflow: hidden;
+  min-width: 0;
+}
+
+.pw-plant-image {
+  height: 200px;
+  background: #f4f7f4;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #286749;
+}
+
+.pw-plant-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.pw-plant-card-body {
+  padding: 18px;
+  overflow-wrap: anywhere;
+}
+
+.pw-plant-card h3 {
+  font-family: Georgia, serif;
+  font-size: 21px;
+  color: #214b36;
+  margin: 0 0 8px;
+}
+
+.pw-plant-card p {
+  font-size: 14px;
+  color: #718078;
+}
+
+.pw-plant-details {
+  display: grid;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.pw-plant-details span {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: #52635a;
+}
+
+.pw-plant-details svg {
+  color: #286749;
+  flex-shrink: 0;
+}
+
+.pw-plant-notes {
+  line-height: 1.6;
+  white-space: pre-wrap;
+}
+
+.pw-plant-search {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #fff;
+  border: 1px solid #d2ddd4;
+  border-radius: 8px;
+  padding: 10px 14px;
+  margin-bottom: 15px;
+  color: #286749;
+}
+
+.pw-plant-search input {
+  width: 100%;
+  border: 0;
+  background: transparent;
+  padding: 5px;
+  font: inherit;
+  color: #24372c;
+}
+
+.pw-plant-picker {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(125px, 1fr));
+  gap: 10px;
+  max-height: 300px;
+  overflow-y: auto;
+  margin-bottom: 25px;
+  padding: 5px;
+}
+
+.pw-plant-picker button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  border: 1px solid #dce7de;
+  background: #fff;
+  border-radius: 10px;
+  padding: 12px;
+  color: #214b36;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.pw-plant-picker button.selected {
+  border-color: #286749;
+  background: #e5f1e7;
+  box-shadow: 0 0 0 1px #286749;
+}
+
+.pw-plant-picker img {
+  width: 100%;
+  height: 90px;
+  object-fit: contain;
+}
+
+.pw-plants-panel textarea {
+  width: 100%;
+  box-sizing: border-box;
+  border: 1px solid #d2ddd4;
+  border-radius: 8px;
+  background: #fff;
+  padding: 12px 14px;
+  font: inherit;
+  color: #253c30;
+  resize: vertical;
+}
+
+.pw-plants-panel button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.pw-plants-panel button:focus-visible,
+.pw-plants-panel input:focus-visible,
+.pw-plants-panel textarea:focus-visible {
+  outline: 2px solid #286749;
+  outline-offset: 2px;
+}
+
+@media (max-width: 1100px) {
+  .pw-plants-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .pw-plants-grid,
+  .pw-plants-summary {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ========================================
+   PLANT WATERING SCHEDULE
+======================================== */
+
+.pw-watering-panel {
+  margin-top: 20px;
+  margin-bottom: 18px;
+  padding: 15px;
+  background: #f6faf6;
+  border: 1px solid #dce7de;
+  border-radius: 10px;
+}
+
+.pw-watering-panel h4 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 16px;
+  font-size: 15px;
+  font-weight: 600;
+  color: #214b36;
+}
+
+.pw-watering-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+  font-size: 13px;
+}
+
+.pw-watering-row > span {
+  color: #718078;
+}
+
+.pw-watering-row strong {
+  color: #24372c;
+  font-weight: 500;
+  text-align: right;
+}
+
+.pw-watering-status.current {
+  color: #286749;
+}
+
+.pw-watering-status.due {
+  color: #94651c;
+}
+
+.pw-watering-status.overdue {
+  color: #b33b3b;
+}
+
+.pw-watering-status.neutral {
+  color: #718078;
+}
+
+.pw-water-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  padding: 11px 14px;
+  margin-top: 16px;
+  background: #286749;
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.pw-water-button:hover:not(:disabled) {
+  background: #1d5138;
+}
+
+.pw-water-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.pw-plants-grid {
+  align-items: start;
+}
+
+.pw-plants-grid > .pw-address-add {
+  min-height: 240px;
+}
+
+/* ========================================
+   PLANT CARE CALENDAR
+======================================== */
+
+.pw-care-calendar {
+  margin-top: 35px;
+  padding-top: 28px;
+  border-top: 1px solid #dce7de;
+  color: #24372c;
+}
+
+.pw-care-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-bottom: 24px;
+}
+
+.pw-care-header h2 {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-family: Georgia, serif;
+  font-size: 28px;
+  color: #214b36;
+  margin: 0 0 8px;
+}
+
+.pw-care-header p {
+  color: #718078;
+  font-size: 14px;
+  margin: 0;
+}
+
+.pw-care-add,
+.pw-care-done {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 11px 15px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.pw-care-add {
+  background: #286749;
+  color: #fff;
+  border: 1px solid #286749;
+}
+
+.pw-care-add:hover:not(:disabled) {
+  background: #1d5138;
+}
+
+.pw-care-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 20px 0;
+}
+
+.pw-care-tabs button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 18px;
+  background: #fff;
+  color: #52635a;
+  border: 1px solid #dce7de;
+  border-radius: 8px;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.pw-care-tabs button.active {
+  background: #e5f1e7;
+  color: #214b36;
+  border-color: #286749;
+  font-weight: 600;
+}
+
+.pw-care-tabs button span {
+  background: #edf5ee;
+  color: #286749;
+  border-radius: 20px;
+  padding: 3px 9px;
+  font-size: 12px;
+}
+
+.pw-care-list {
+  display: grid;
+  gap: 12px;
+}
+
+.pw-care-task {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 18px;
+  background: #fff;
+  border: 1px solid #dce7de;
+  border-radius: 12px;
+}
+
+.pw-care-task-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 50px;
+  height: 50px;
+  background: #edf5ee;
+  color: #286749;
+  border-radius: 10px;
+}
+
+.pw-care-task-info {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.pw-care-task-info strong {
+  color: #214b36;
+  font-size: 16px;
+}
+
+.pw-care-task-info span {
+  color: #52635a;
+  font-size: 14px;
+}
+
+.pw-care-task-info small {
+  color: #718078;
+  font-size: 12px;
+}
+
+.pw-care-task-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.pw-care-done {
+  background: #f6faf6;
+  color: #286749;
+  border: 1px solid #b9d1bf;
+}
+
+.pw-care-done:hover:not(:disabled) {
+  background: #e5f1e7;
+}
+
+.pw-care-remove {
+  background: transparent;
+  border: none;
+  color: #b33b3b;
+  padding: 8px;
+  cursor: pointer;
+}
+
+.pw-care-completed {
+  color: #286749;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.pw-care-empty {
+  padding: 28px;
+  text-align: center;
+  background: #f6faf6;
+  border: 1px dashed #dce7de;
+  border-radius: 12px;
+  color: #718078;
+}
+
+.pw-care-calendar select {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px;
+  border: 1px solid #d2ddd4;
+  border-radius: 8px;
+  background: #fff;
+  color: #24372c;
+  font: inherit;
+}
+
+@media (max-width: 650px) {
+  .pw-care-task {
+    flex-wrap: wrap;
+  }
+
+  .pw-care-task-actions {
+    width: 100%;
+  }
+}
+
+/* ========================================
+   AI PLANT CARE ASSISTANT
+======================================== */
+
+.pw-plant-ai {
+  margin-top: 35px;
+  padding-top: 28px;
+  border-top: 1px solid #dce7de;
+  color: #24372c;
+}
+
+.pw-ai-form {
+  padding: 24px;
+  background: #f6faf6;
+  border: 1px solid #dce7de;
+  border-radius: 14px;
+}
+
+.pw-ai-label {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 0 0 18px;
+  color: #214b36;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.pw-ai-form select,
+.pw-ai-form textarea {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 13px;
+  background: #fff;
+  color: #24372c;
+  border: 1px solid #d2ddd4;
+  border-radius: 8px;
+  font: inherit;
+  font-weight: 400;
+}
+
+.pw-ai-form textarea {
+  resize: vertical;
+  min-height: 100px;
+}
+
+.pw-ai-topics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(155px, 1fr));
+  gap: 12px;
+  margin-bottom: 25px;
+}
+
+.pw-ai-topic {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 95px;
+  padding: 16px 10px;
+  background: #fff;
+  border: 1px solid #dce7de;
+  border-radius: 10px;
+  color: #286749;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.pw-ai-topic:hover:not(:disabled),
+.pw-ai-topic.active {
+  background: #e5f1e7;
+  border-color: #286749;
+}
+
+.pw-ai-topic.active {
+  font-weight: 600;
+}
+
+.pw-ai-counter {
+  display: block;
+  margin-top: -10px;
+  margin-bottom: 18px;
+  text-align: right;
+  color: #718078;
+  font-size: 12px;
+}
+
+.pw-ai-submit {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 13px 24px;
+  background: #286749;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.pw-ai-submit:hover:not(:disabled) {
+  background: #1d5138;
+}
+
+.pw-ai-submit:disabled,
+.pw-ai-topic:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.pw-ai-result {
+  margin-top: 22px;
+  padding: 25px;
+  background: #fff;
+  border: 1px solid #dce7de;
+  border-radius: 14px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.pw-ai-result-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #286749;
+  margin-bottom: 20px;
+}
+
+.pw-ai-result-header h3 {
+  font-family: Georgia, serif;
+  font-size: 23px;
+  margin: 0;
+  color: #214b36;
+}
+
+.pw-ai-result-header small {
+  color: #718078;
+  font-size: 12px;
+}
+
+.pw-ai-result h4 {
+  color: #214b36;
+}
+
+.pw-ai-recommendation {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 16px;
+  margin: 12px 0;
+  background: #f6faf6;
+  border: 1px solid #dce7de;
+  border-radius: 10px;
+}
+
+.pw-ai-number {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: #e5f1e7;
+  color: #286749;
+  font-weight: 600;
+}
+
+.pw-ai-recommendation h4 {
+  margin: 0 0 6px;
+}
+
+.pw-ai-recommendation p {
+  margin: 0;
+  font-size: 14px;
+  color: #52635a;
+}
+
+.pw-ai-caution {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 15px;
+  margin: 20px 0;
+  background: #faf6eb;
+  color: #806126;
+  border: 1px solid #e7dcc2;
+  border-radius: 10px;
+}
+
+.pw-ai-caution svg {
+  flex-shrink: 0;
+}
+
+.pw-ai-caution p {
+  margin: 0;
+  font-size: 13px;
+}
+
+.pw-ai-disclaimer {
+  display: block;
+  color: #718078;
+  font-size: 12px;
+  line-height: 1.5;
+  margin-bottom: 15px;
+}
+
+.pw-ai-spinner {
+  animation: pw-ai-spin 1s linear infinite;
+}
+
+@keyframes pw-ai-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (max-width: 650px) {
+  .pw-ai-form,
+  .pw-ai-result {
+    padding: 16px;
+  }
+
+  .pw-ai-topics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .pw-ai-submit {
+    width: 100%;
+  }
+}
+
+/* ========================================
+   PLANT GROWTH JOURNAL
+======================================== */
+
+.pw-growth-journal {
+  margin-top: 35px;
+  padding-top: 28px;
+  border-top: 1px solid #dce7de;
+  color: #24372c;
+}
+
+.pw-journal-primary,
+.pw-journal-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 13px 22px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.pw-journal-primary {
+  background: #286749;
+  color: #fff;
+  border: 1px solid #286749;
+}
+
+.pw-journal-primary:hover:not(:disabled) {
+  background: #1d5138;
+}
+
+.pw-journal-secondary {
+  background: #fff;
+  color: #52635a;
+  border: 1px solid #d2ddd4;
+}
+
+.pw-growth-journal button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.pw-journal-success {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 15px;
+  margin-bottom: 20px;
+  background: #e5f1e7;
+  color: #286749;
+  border-radius: 8px;
+}
+
+.pw-journal-form {
+  padding: 25px;
+  margin-bottom: 25px;
+  background: #f6faf6;
+  border: 1px solid #dce7de;
+  border-radius: 14px;
+}
+
+.pw-journal-form h3 {
+  margin: 0 0 24px;
+  color: #214b36;
+  font-size: 20px;
+}
+
+.pw-journal-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.pw-journal-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 20px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #214b36;
+}
+
+.pw-journal-form input:not([type="file"]),
+.pw-journal-form select,
+.pw-journal-form textarea,
+.pw-journal-toolbar select {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 13px;
+  background: #fff;
+  color: #24372c;
+  border: 1px solid #d2ddd4;
+  border-radius: 8px;
+  font: inherit;
+  font-weight: 400;
+}
+
+.pw-journal-form textarea {
+  resize: vertical;
+}
+
+.pw-journal-form .pw-journal-upload {
+  align-items: center;
+  justify-content: center;
+  padding: 25px;
+  background: #fff;
+  border: 2px dashed #b5cebc;
+  border-radius: 12px;
+  color: #286749;
+  text-align: center;
+}
+
+.pw-journal-upload small {
+  color: #718078;
+  font-weight: 400;
+}
+
+.pw-journal-upload input {
+  max-width: 100%;
+  margin-top: 10px;
+  font-size: 13px;
+}
+
+.pw-journal-upload img {
+  width: 100%;
+  max-width: 280px;
+  max-height: 230px;
+  object-fit: contain;
+  border-radius: 10px;
+  margin-top: 12px;
+}
+
+.pw-journal-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.pw-journal-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  margin: 20px 0;
+}
+
+.pw-journal-toolbar select {
+  max-width: 320px;
+  font-size: 14px;
+}
+
+.pw-journal-toolbar span {
+  color: #718078;
+  font-size: 13px;
+}
+
+.pw-journal-empty {
+  padding: 40px 20px;
+  text-align: center;
+  background: #f6faf6;
+  border: 1px dashed #b5cebc;
+  border-radius: 14px;
+  color: #286749;
+}
+
+.pw-journal-empty h3 {
+  margin: 15px 0 8px;
+  color: #214b36;
+}
+
+.pw-journal-empty p {
+  color: #718078;
+  font-size: 14px;
+}
+
+.pw-journal-timeline {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.pw-journal-entry {
+  display: flex;
+  overflow: hidden;
+  background: #fff;
+  border: 1px solid #dce7de;
+  border-radius: 14px;
+}
+
+.pw-journal-photo {
+  width: 230px;
+  min-height: 210px;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.pw-journal-entry-content {
+  flex: 1;
+  min-width: 0;
+  padding: 22px;
+  overflow-wrap: anywhere;
+}
+
+.pw-journal-date {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 13px;
+  color: #718078;
+}
+
+.pw-journal-entry-content h3 {
+  margin: 12px 0 8px;
+  font-family: Georgia, serif;
+  font-size: 23px;
+  color: #214b36;
+}
+
+.pw-journal-plant {
+  font-size: 14px;
+  color: #286749;
+}
+
+.pw-journal-entry-content p {
+  color: #52635a;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  font-size: 14px;
+}
+
+.pw-journal-entry-actions {
+  display: flex;
+  gap: 18px;
+  margin-top: 20px;
+  padding-top: 15px;
+  border-top: 1px solid #dce7de;
+}
+
+.pw-journal-entry-actions button {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: #286749;
+  cursor: pointer;
+  font-size: 13px;
+}
+
+.pw-journal-entry-actions .pw-journal-remove {
+  color: #b93636;
+}
+
+@media (max-width: 650px) {
+  .pw-journal-form-grid {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .pw-journal-form {
+    padding: 16px;
+  }
+
+  .pw-journal-entry {
+    flex-direction: column;
+  }
+
+  .pw-journal-photo {
+    width: 100%;
+    height: 230px;
+  }
+
+  .pw-journal-toolbar {
+    flex-wrap: wrap;
+  }
+}
+
+/* ========================================
+   PLANT COLLECTION - MOBILE OPTIMISATION
+======================================== */
+
+@media (max-width: 760px) {
+
+  .pw-account-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+
+  .pw-account-sidebar {
+    padding: 16px;
+    border-radius: 16px;
+  }
+
+  .pw-account-user {
+    gap: 12px;
+    margin-bottom: 18px;
+  }
+
+  .pw-account-avatar {
+    width: 48px;
+    height: 48px;
+  }
+
+  .pw-account-user h2 {
+    font-size: 20px;
+  }
+
+  .pw-account-content {
+    min-width: 0;
+    padding: 16px;
+    border-radius: 16px;
+  }
+
+  .pw-plants-panel,
+  .pw-care-calendar,
+  .pw-plant-ai,
+  .pw-growth-journal {
+    min-width: 0;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+  }
+
+  .pw-plants-panel .pw-address-heading h2,
+  .pw-care-calendar h2,
+  .pw-plant-ai h2,
+  .pw-growth-journal h2 {
+    font-size: 24px;
+    line-height: 1.25;
+  }
+
+  .pw-plants-summary {
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+
+  .pw-plants-summary > div {
+    padding: 12px;
+    gap: 6px;
+    min-width: 0;
+  }
+
+  .pw-plants-summary strong {
+    font-size: 23px;
+  }
+
+  .pw-plants-summary span {
+    font-size: 12px;
+  }
+
+  .pw-plants-grid {
+    gap: 15px;
+  }
+
+  .pw-plant-card-body {
+    padding: 15px;
+  }
+
+  .pw-watering-panel {
+    padding: 12px;
+  }
+
+  .pw-watering-row {
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .pw-care-header {
+    flex-wrap: wrap;
+    gap: 15px;
+  }
+
+  .pw-care-add {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .pw-care-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .pw-care-tabs button {
+    flex: 1 1 auto;
+    padding: 10px;
+    font-size: 12px;
+  }
+
+  .pw-care-task {
+    padding: 14px;
+    gap: 12px;
+  }
+
+  .pw-care-task-info {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .pw-care-task-actions {
+    flex-wrap: wrap;
+  }
+
+  .pw-ai-form,
+  .pw-ai-result,
+  .pw-journal-form {
+    padding: 14px;
+  }
+
+  .pw-ai-topics {
+    gap: 8px;
+  }
+
+  .pw-ai-topics button {
+    min-width: 0;
+    padding: 12px 8px;
+    font-size: 12px;
+  }
+
+  .pw-journal-primary {
+    max-width: 100%;
+  }
+
+  .pw-journal-toolbar select {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .pw-journal-entry {
+    min-width: 0;
+    overflow: hidden;
+  }
+
+  .pw-plants-panel input,
+  .pw-plants-panel select,
+  .pw-plants-panel textarea {
+    min-width: 0;
+    max-width: 100%;
+    font-size: 16px;
+  }
+
+  .pw-plants-panel .pw-address-form-actions {
+    flex-wrap: wrap;
+  }
+}
+
+@media (max-width: 600px) {
+
+  .pw-plants-summary {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .pw-plants-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .pw-plant-image {
+    height: 220px;
+  }
+
+  .pw-plants-grid > .pw-address-add {
+    min-height: 150px;
+  }
+}
+
+@media (max-width: 360px) {
+
+  .pw-plants-summary {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .pw-ai-topics {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .pw-account-content {
+    padding: 12px;
+  }
+}
