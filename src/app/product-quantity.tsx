@@ -15,7 +15,7 @@ export default function ProductQuantity({
 }: {
   product: CartProductInput;
 }) {
-  const [quantity, setQuantity] = useState(1);
+  const [quantity, setQuantity] = useState(0);
   const [inBasket, setInBasket] = useState(0);
   const [message, setMessage] = useState("");
 
@@ -54,6 +54,8 @@ export default function ProductQuantity({
   }
 
   function handleAdd() {
+    if (!inStock || quantity < 1) return;
+
     const added = addToCart(product, quantity);
 
     if (added) {
@@ -69,14 +71,14 @@ export default function ProductQuantity({
 
   function handleRemove() {
     removeFromCart(product.id);
-    setQuantity(1);
+    setQuantity(0);
     setMessage("Removed from Basket");
   }
 
   return (
     <div className="product-purchase">
       <div className="product-quantity-selector">
-        {quantity === 1 ? (
+        {quantity <= 1 ? (
           <button
             type="button"
             onClick={handleRemove}
@@ -115,7 +117,7 @@ export default function ProductQuantity({
         type="button"
         className="add-to-cart-button"
         onClick={handleAdd}
-        disabled={!inStock}
+        disabled={!inStock || quantity === 0}
       >
         {inStock ? "Add to Basket" : "Out of Stock"}
       </button>

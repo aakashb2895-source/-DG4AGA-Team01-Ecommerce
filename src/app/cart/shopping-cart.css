@@ -750,3 +750,18 @@
     padding: 12px;
   }
 }
+
+/* Empty shopping cart button */
+.pw-shopping-cart .cart-empty a,
+.pw-shopping-cart .cart-empty a:visited {
+  background-color: #206b48;
+  color: #ffffff;
+  border: 1px solid #206b48;
+  text-decoration: none;
+}
+
+.pw-shopping-cart .cart-empty a:hover {
+  background-color: #174b35;
+  border-color: #174b35;
+  color: #ffffff;
+}

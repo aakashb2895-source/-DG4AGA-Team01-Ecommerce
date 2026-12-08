@@ -295,7 +295,8 @@ export default function CheckoutForm() {
           <div className="checkout-panel-heading">
             <h2>Review Your Products</h2>
             <span>
-              {items.reduce((sum, item) => sum + item.quantity, 0)} items
+              {items.reduce((sum, item) => sum + item.quantity, 0)}{" "}
+              {items.reduce((sum, item) => sum + item.quantity, 0) === 1 ? "item" : "items"}
             </span>
           </div>
 

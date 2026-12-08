@@ -14,6 +14,7 @@ import CartHeader from "./cart-header";
 import CompareHeader from "./compare-header";
 
 import "./styles.css";
+import "./mobile-responsive.css";
 
 export const metadata: Metadata = {
   title: "PlantWISE",
@@ -97,6 +98,7 @@ export default async function RootLayout({
               ) : (
                 <Link
                   href="/login"
+                  aria-label="Sign in or register"
                   className="account-link"
                 >
                   <svg

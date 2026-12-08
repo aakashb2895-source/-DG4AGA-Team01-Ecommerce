@@ -1,0 +1,424 @@
+/* PlantWISE - Mobile Responsive Optimisation */
+
+/* Header and Navigation */
+@media (max-width: 650px) {
+  .plantwise-header-inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    height: auto;
+    min-height: 0;
+    padding: 8px 12px;
+    gap: 6px 8px;
+  }
+
+  .plantwise-logo {
+    order: 0;
+    margin: 0;
+    flex-shrink: 0;
+  }
+
+  .plantwise-logo span {
+    font-size: 22px;
+  }
+
+  .plantwise-logo-icon {
+    width: 36px;
+    height: 36px;
+  }
+
+  .plantwise-navigation {
+    order: 2;
+    width: 100%;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+
+  .header-search {
+    order: 1;
+    flex: 0 0 100%;
+    width: 100%;
+    max-width: none;
+    min-width: 0;
+    height: 38px;
+    box-sizing: border-box;
+  }
+
+  .header-search input {
+    font-size: 16px;
+    padding: 0 12px;
+  }
+
+  .header-search button {
+    font-size: 13px;
+    padding: 0 16px;
+  }
+
+  .plantwise-navigation > a {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    font-size: 13px;
+  }
+
+  .plantwise-navigation .account-link,
+  .plantwise-navigation .header-wishlist-link,
+  .plantwise-navigation .header-compare-link,
+  .plantwise-navigation .header-cart-link {
+    width: 44px;
+    min-width: 44px;
+    height: 44px;
+    flex-shrink: 0;
+    gap: 0;
+  }
+
+  .plantwise-navigation .account-link > span,
+  .plantwise-navigation .header-wishlist-link > span:last-child,
+  .plantwise-navigation .header-compare-link > span:last-child {
+    display: none;
+  }
+
+  .plantwise-navigation svg,
+  .plantwise-navigation .header-cart-icon svg {
+    width: 23px;
+    height: 23px;
+  }
+
+  .plantwise-navigation .header-cart-icon {
+    width: 26px;
+    height: 26px;
+  }
+
+  .plantwise-navigation .header-cart-count {
+    top: -5px;
+    right: -8px;
+    min-width: 17px;
+    height: 17px;
+    padding: 0 3px;
+    box-sizing: border-box;
+    border-radius: 12px;
+    font-size: 10px;
+    border: 1px solid #ffffff;
+  }
+
+  .plantwise-navigation .admin-dashboard-link {
+    padding: 6px 10px;
+    font-size: 12px;
+  }
+
+  .admin-account-controls {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 6px;
+  }
+
+  .admin-role-label {
+    font-size: 11px;
+    padding: 5px 8px;
+  }
+}
+
+@media (max-width: 360px) {
+  .plantwise-header-inner {
+    padding: 6px 8px;
+  }
+
+  .plantwise-navigation {
+    gap: 2px;
+  }
+
+  .plantwise-navigation > a {
+    font-size: 12px;
+  }
+}
+
+/* Homepage Hero Banner */
+@media (max-width: 760px) {
+  .home-hero {
+    background-image:
+      linear-gradient(
+        90deg,
+        rgba(255, 255, 255, 0.75) 0%,
+        rgba(255, 255, 255, 0.60) 55%,
+        rgba(255, 255, 255, 0.10) 100%
+      ),
+      url("/images/Front%20page/hero-banner.png");
+
+    background-position: center, 65% center;
+    background-size: cover;
+    min-height: 0;
+    height: auto;
+    border-radius: 18px;
+  }
+
+  .home-hero-content {
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+    padding: 22px 18px;
+  }
+
+  .home-hero-brand {
+    margin-bottom: 6px;
+  }
+
+  .home-hero-brand-icon {
+    width: 36px;
+    height: 36px;
+  }
+
+  .home-hero h1 {
+    font-size: clamp(27px, 7.5vw, 38px);
+    line-height: 1.15;
+    letter-spacing: -0.8px;
+  }
+
+  .home-hero p {
+    color: #35424c;
+    font-size: 14px;
+    line-height: 1.6;
+    margin: 14px 0 18px;
+  }
+
+  .home-hero-actions {
+    gap: 10px;
+  }
+
+  .home-hero-primary,
+  .home-hero-secondary {
+    min-height: 44px;
+    box-sizing: border-box;
+  }
+
+  .home-hero-benefits {
+    margin-top: 18px;
+    gap: 12px;
+  }
+
+  .home-hero-benefit {
+    gap: 10px;
+  }
+
+  .home-hero-benefit svg {
+    width: 28px;
+    height: 28px;
+  }
+
+  .home-hero-benefit strong {
+    color: #17252a;
+    font-size: 13px;
+  }
+
+  .home-hero-benefit small {
+    color: #35424c;
+    font-size: 12px;
+    line-height: 1.4;
+  }
+}
+
+@media (max-width: 360px) {
+  .home-hero-content {
+    padding: 18px 14px;
+  }
+
+  .home-hero h1 {
+    font-size: 26px;
+  }
+
+  .home-hero p {
+    font-size: 13px;
+  }
+}
+
+/* Individual Product Page */
+@media (max-width: 760px) {
+
+  .product-details-section {
+    padding: 16px 0 28px;
+  }
+
+  .product-details-container {
+    width: 100%;
+    padding: 0 16px;
+    box-sizing: border-box;
+  }
+
+  .product-breadcrumb {
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 16px;
+    font-size: 13px;
+    overflow-wrap: anywhere;
+  }
+
+  .product-details-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+  }
+
+  .product-details-image {
+    width: 100%;
+    height: auto;
+    min-height: 0;
+    max-height: none;
+    aspect-ratio: auto;
+    padding: 0;
+    overflow: hidden;
+    border-radius: 14px;
+  }
+
+  .product-details-image > img {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: none;
+    object-fit: contain;
+  }
+
+  .product-details-info {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  .product-details-category {
+    order: 0;
+  }
+
+  .product-details-info h1 {
+    order: 1;
+    font-size: clamp(23px, 6.5vw, 29px);
+    line-height: 1.25;
+    margin: 10px 0 14px;
+    overflow-wrap: anywhere;
+  }
+
+  .product-details-info .product-rating {
+    order: 2;
+  }
+
+  .product-details-price {
+    order: 3;
+    margin-top: 8px;
+    font-size: 28px;
+  }
+
+  .product-details-stock {
+    order: 4;
+    margin: 8px 0 16px;
+  }
+
+  .product-details-actions {
+    order: 5;
+    width: 100%;
+    margin: 0 0 12px;
+  }
+
+  .product-details-actions .product-purchase {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+  }
+
+  .product-details-actions .product-quantity-selector {
+    width: auto;
+    min-height: 46px;
+    margin: 0;
+  }
+
+  .product-details-actions .add-to-cart-button {
+    width: 100%;
+    min-width: 0;
+    min-height: 46px;
+    margin: 0;
+    padding: 10px;
+    font-size: 14px;
+  }
+
+  .product-details-actions .cart-feedback {
+    grid-column: 1 / -1;
+    margin: 0;
+    font-size: 13px;
+  }
+
+  .product-compare-actions {
+    order: 6;
+    width: 100%;
+    margin: 0 0 18px;
+    gap: 8px;
+  }
+
+  .product-details-description {
+    order: 7;
+    margin: 0 0 18px;
+    padding-top: 18px;
+  }
+
+  .product-details-description p {
+    font-size: 14px;
+    line-height: 1.65;
+  }
+
+  .plant-characteristics {
+    order: 8;
+    padding: 16px;
+    margin: 0 0 18px;
+  }
+
+  .plant-characteristics h2 {
+    font-size: 18px;
+    margin-bottom: 10px;
+  }
+
+  .plant-characteristic-row {
+    padding: 10px 0;
+    gap: 4px;
+  }
+
+  .plant-characteristic-row dt,
+  .plant-characteristic-row dd {
+    font-size: 14px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+  }
+
+  .product-back-link {
+    order: 9;
+    margin-top: 4px;
+  }
+
+  .product-reviews-section {
+    margin-top: 26px !important;
+    padding-top: 22px !important;
+    scroll-margin-top: 165px;
+  }
+
+  .product-reviews-section article {
+    padding: 14px !important;
+    overflow-wrap: anywhere;
+  }
+}
+
+@media (max-width: 360px) {
+  .product-details-container {
+    padding: 0 12px;
+  }
+
+  .product-details-actions .product-purchase {
+    gap: 6px;
+  }
+
+  .product-details-actions .add-to-cart-button {
+    font-size: 13px;
+    padding: 8px 6px;
+  }
+}
