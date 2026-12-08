@@ -8,6 +8,7 @@ import Image from "next/image";
 import { createClient } from "@/lib/supabase/server";
 import { getCurrentUserRole } from "@/lib/auth/server";
 import MyAccountMenu from "./my-account-menu";
+import SignOutButton from "./sign-out-button";
 import ProductSearch from "./product-search";
 import CartHeader from "./cart-header";
 import CompareHeader from "./compare-header";
@@ -39,7 +40,7 @@ export default async function RootLayout({
   return (
     <html lang="en">
       <body>
-        <WishlistSync userId={user?.id ?? null} />
+        {!isAdmin && <WishlistSync userId={user?.id ?? null} />}
         <header className="plantwise-header">
           <div className="plantwise-header-inner">
 
@@ -84,7 +85,14 @@ export default async function RootLayout({
                 </Link>
               )}
 
-              {user ? (
+              {isAdmin ? (
+                <div className="admin-account-controls">
+                  <span className="admin-role-label">
+                    Administrator
+                  </span>
+                  <SignOutButton />
+                </div>
+              ) : user ? (
                 <MyAccountMenu email={user.email} />
               ) : (
                 <Link
@@ -109,10 +117,13 @@ export default async function RootLayout({
                 </Link>
               )}
 
-             <WishlistHeader />
-
-              <CompareHeader />
-              <CartHeader />
+             {!isAdmin && (
+                <>
+                  <WishlistHeader />
+                  <CompareHeader />
+                  <CartHeader />
+                </>
+              )}
             </nav>
           </div>
         </header>
