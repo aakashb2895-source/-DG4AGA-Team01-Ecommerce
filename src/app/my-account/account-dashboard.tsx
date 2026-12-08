@@ -7,6 +7,7 @@ import AccountSettings from "./account-settings";
 import { MyOrders, RecentOrders } from "./orders";
 import type { Order } from "./order-types";
 import DeliveryAddresses from "./delivery-addresses";
+import MyPlantCollection from "./my-plant-collection";
 import {
   House,
   UserRound,
@@ -14,7 +15,8 @@ import {
   Heart,
   MapPin,
   Settings,
-  ChevronRight
+  ChevronRight,
+  Sprout
 } from "lucide-react";
 import { getWishlist } from "@/lib/wishlist";
 import SignOutButton from "../sign-out-button";
@@ -141,6 +143,14 @@ export default function AccountDashboard({
               </span>
             </Link>
 
+            <button
+              className={activeTab === "plants" ? "active" : ""}
+              onClick={() => setActiveTab("plants")}
+            >
+              <span className="pw-account-icon"><Sprout /></span>
+              My Plant Collection
+            </button>
+
             {menu.slice(3).map((item) => (
               <button
                 key={item.id}
@@ -167,7 +177,7 @@ export default function AccountDashboard({
                 <h2>Welcome back, {name}! 👋</h2>
                 <p>
                   Manage your account, orders, wishlist
-                  and delivery details.
+                  plant collection and delivery details.
                 </p>
               </div>
 
@@ -185,6 +195,13 @@ export default function AccountDashboard({
                   <ChevronRight className="pw-shortcut-arrow" />
                   <small>{wishlistCount} saved items</small>
                 </Link>
+
+                <button onClick={() => setActiveTab("plants")}>
+                  <Sprout className="pw-shortcut-icon" />
+                  <strong>My Plant Collection</strong>
+                  <ChevronRight className="pw-shortcut-arrow" />
+                  <small>Manage and care for your plants</small>
+                </button>
 
                 <button onClick={() => setActiveTab("addresses")}>
                   <MapPin className="pw-shortcut-icon" />
@@ -228,6 +245,10 @@ export default function AccountDashboard({
 
           {activeTab === "settings" && (
             <AccountSettings email={email} />
+          )}
+
+          {activeTab === "plants" && (
+            <MyPlantCollection />
           )}
 
         </div>

@@ -3,6 +3,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import { trackAiSearch } from "@/lib/analytics/ai-search";
 import { Bot, Send, MessageCircle, X } from "lucide-react";
 
 export default function PlantChatbot() {
@@ -13,6 +14,8 @@ export default function PlantChatbot() {
   const pending = useRef(false);
   const mounted = useRef(false);
   const searchId = useRef(0);
+  const analyticsEventId = useRef(null);
+  const submittedQuestion = useRef("");
 
   const [open, setOpen] = useState(false);
   const [input, setInput] = useState("");
@@ -59,6 +62,15 @@ export default function PlantChatbot() {
         pending.current = false;
 
         const plants = data.ranked || [];
+
+        if (analyticsEventId.current) {
+          void trackAiSearch(
+            analyticsEventId.current,
+            "chatbot",
+            submittedQuestion.current,
+            plants
+          );
+        }
 
         if (plants.length === 0) {
           addMessage(
@@ -153,6 +165,9 @@ export default function PlantChatbot() {
     setLoading(true);
 
     const currentSearch = ++searchId.current;
+    analyticsEventId.current =
+      globalThis.crypto?.randomUUID?.() ?? null;
+    submittedQuestion.current = question;
 
     try {
       // Fetch fresh Supabase catalogue data.

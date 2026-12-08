@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { getCart, clearCart, type CartProduct } from "@/lib/cart";
@@ -24,10 +24,44 @@ type Address = {
   is_default: boolean;
 };
 
+const EMPTY_CART: CartProduct[] = [];
+let cachedCart: CartProduct[] = EMPTY_CART;
+let cachedCartKey = "[]";
+
+function getCartSnapshot(): CartProduct[] {
+  const items = getCart();
+  const key = JSON.stringify(items);
+
+  if (key !== cachedCartKey) {
+    cachedCart = items;
+    cachedCartKey = key;
+  }
+
+  return cachedCart;
+}
+
+function getServerCartSnapshot(): CartProduct[] {
+  return EMPTY_CART;
+}
+
+function subscribeToCart(callback: () => void) {
+  window.addEventListener("cart-updated", callback);
+  window.addEventListener("storage", callback);
+
+  return () => {
+    window.removeEventListener("cart-updated", callback);
+    window.removeEventListener("storage", callback);
+  };
+}
+
 export default function CheckoutForm() {
   const router = useRouter();
 
-  const [items, setItems] = useState<CartProduct[]>([]);
+  const items = useSyncExternalStore(
+    subscribeToCart,
+    getCartSnapshot,
+    getServerCartSnapshot
+  );
   const [addresses, setAddresses] = useState<Address[]>([]);
   const [addressId, setAddressId] = useState("");
   const [loading, setLoading] = useState(true);
@@ -37,7 +71,6 @@ export default function CheckoutForm() {
   const submitting = useRef(false);
 
   useEffect(() => {
-    setItems(getCart());
 
     async function loadAddresses() {
       try {

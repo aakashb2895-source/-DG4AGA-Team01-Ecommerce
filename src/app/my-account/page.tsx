@@ -21,13 +21,21 @@ export default async function MyAccountPage() {
   const { data: profile, error } = await supabase
     .from("profiles")
     .select(
-      "display_name, first_name, last_name, phone, created_at"
+      "display_name, first_name, last_name, phone, created_at, role"
     )
     .eq("id", user.id)
     .maybeSingle();
 
   if (error || !profile) {
     return <p>Unable to load your profile. Please try again.</p>;
+  }
+
+  if (profile.role === "admin") {
+    redirect("/admin");
+  }
+
+  if (profile.role !== "customer") {
+    return <p>Unable to verify your account permissions.</p>;
   }
 
   return (
