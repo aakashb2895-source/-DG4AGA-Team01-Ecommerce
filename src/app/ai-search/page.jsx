@@ -12,7 +12,7 @@ import {
   Leaf,
   CheckCircle2,
 } from "lucide-react";
-import PlantChatbot from "./chatbot";
+import { trackAiSearch } from "@/lib/analytics/ai-search";
 import { buildExplanations } from "./explanations.js";
 
 function extractBudget(query) {
@@ -89,6 +89,7 @@ export default function Page() {
   const searchId = useRef(0);
   const searchInProgress = useRef(false);
   const submittedQuery = useRef("");
+  const analyticsEventId = useRef(null);
 
   const [query, setQuery] = useState("");
 
@@ -146,6 +147,15 @@ export default function Page() {
             submittedQuery.current
           ),
         }));
+
+        if (analyticsEventId.current) {
+          void trackAiSearch(
+            analyticsEventId.current,
+            "semantic",
+            submittedQuery.current,
+            ranked
+          );
+        }
 
         setResults(ranked);
         setIsLoading(false);
@@ -211,6 +221,8 @@ export default function Page() {
     const currentSearch = ++searchId.current;
     const searchQuery = query.trim();
     submittedQuery.current = searchQuery;
+    analyticsEventId.current =
+      globalThis.crypto?.randomUUID?.() ?? null;
 
     searchInProgress.current = true;
 
@@ -272,6 +284,15 @@ export default function Page() {
             searchQuery
           ),
         }));
+
+        if (analyticsEventId.current) {
+          void trackAiSearch(
+            analyticsEventId.current,
+            "gemini",
+            searchQuery,
+            ranked
+          );
+        }
 
         setResults(ranked);
         setIsLoading(false);

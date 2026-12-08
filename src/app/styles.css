@@ -3348,3 +3348,61 @@
     min-height: 0;
   }
 }
+
+/* Administrator navigation */
+.plantwise-navigation .admin-dashboard-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 9px 14px;
+  background: #245c3c;
+  color: #ffffff;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  text-decoration: none;
+  transition: background 0.2s ease;
+}
+
+.plantwise-navigation .admin-dashboard-link:hover {
+  background: #17452c;
+}
+
+/* PlantWISE administrator navigation */
+.admin-account-controls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.admin-role-label {
+  background: #e8f3e9;
+  color: #245b35;
+  padding: 7px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.admin-account-controls .account-menu-sign-out {
+  border: 1px solid #d5e3d7;
+  background: transparent;
+  color: #245b35;
+  padding: 8px 14px;
+  border-radius: 8px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.admin-account-controls .account-menu-sign-out:hover {
+  background: #e8f3e9;
+}
+
+@media (max-width: 768px) {
+  .admin-account-controls {
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+}

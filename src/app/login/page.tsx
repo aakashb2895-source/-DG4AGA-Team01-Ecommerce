@@ -3,13 +3,16 @@
 "use client";
 
 import Link from "next/link";
-import { FormEvent, useState } from "react";
-import { useRouter } from "next/navigation";
+import { FormEvent, useState, Suspense } from "react";
+import { useRouter, useSearchParams } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
 import styles from "./login.module.css";
 
-export default function LoginPage() {
+function LoginContent() {
   const router = useRouter();
+  const searchParams = useSearchParams();
+  const returnToCheckout =
+    searchParams.get("next") === "/checkout";
   const [message, setMessage] = useState("");
   const [busy, setBusy] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
@@ -42,8 +45,12 @@ export default function LoginPage() {
       }
 
       setMessage("Signed in successfully.");
+      router.replace(
+        returnToCheckout
+          ? "/auth/redirect?next=/checkout"
+          : "/auth/redirect"
+      );
       router.refresh();
-      router.replace("/");
     } catch (error) {
       setMessage(
         error instanceof Error &&
@@ -185,10 +192,19 @@ export default function LoginPage() {
 
         <p className={styles.register}>
           Don&apos;t have an account?{" "}
-          <Link href="/register">Create Account</Link>
+          <Link href={returnToCheckout ? "/register?next=/checkout" : "/register"}>Create Account</Link>
         </p>
 
       </div>
     </section>
+  );
+}
+
+
+export default function LoginPage() {
+  return (
+    <Suspense fallback={<p>Loading...</p>}>
+      <LoginContent />
+    </Suspense>
   );
 }
