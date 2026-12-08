@@ -16,7 +16,9 @@ import {
   MapPin,
   Settings,
   ChevronRight,
-  Sprout
+  Sprout,
+  Menu,
+  X
 } from "lucide-react";
 import { getWishlist } from "@/lib/wishlist";
 import SignOutButton from "../sign-out-button";
@@ -38,6 +40,23 @@ export default function AccountDashboard({
   profile,
 }: Props) {
   const [activeTab, setActiveTab] = useState("overview");
+  const [menuOpen, setMenuOpen] = useState(false);
+
+  function selectTab(tab: string) {
+    setActiveTab(tab);
+    setMenuOpen(false);
+  }
+
+  useEffect(() => {
+    if (!menuOpen) return;
+
+    function handleEscape(event: KeyboardEvent) {
+      if (event.key === "Escape") setMenuOpen(false);
+    }
+
+    window.addEventListener("keydown", handleEscape);
+    return () => window.removeEventListener("keydown", handleEscape);
+  }, [menuOpen]);
 
   const [orders, setOrders] = useState<Order[]>([]);
   const [ordersLoading, setOrdersLoading] = useState(true);
@@ -114,7 +133,38 @@ export default function AccountDashboard({
     <section className="pw-account-page">
       <div className="pw-account-layout">
 
-        <aside className="pw-account-sidebar">
+        <button
+          type="button"
+          className="pw-account-menu-toggle"
+          aria-expanded={menuOpen}
+          aria-controls="pw-account-sidebar"
+          onClick={() => setMenuOpen(!menuOpen)}
+        >
+          <Menu size={22} />
+          Account Menu
+        </button>
+
+        {menuOpen && (
+          <button
+            type="button"
+            className="pw-account-menu-overlay"
+            aria-label="Close account menu"
+            onClick={() => setMenuOpen(false)}
+          />
+        )}
+
+        <aside
+          id="pw-account-sidebar"
+          className={`pw-account-sidebar ${menuOpen ? "is-open" : ""}`}
+        >
+          <button
+            type="button"
+            className="pw-account-menu-close"
+            aria-label="Close account menu"
+            onClick={() => setMenuOpen(false)}
+          >
+            <X size={24} />
+          </button>
           <div className="pw-account-user">
             <div className="pw-account-avatar"><UserRound /></div>
             <div>
@@ -128,7 +178,7 @@ export default function AccountDashboard({
               <button
                 key={item.id}
                 className={activeTab === item.id ? "active" : ""}
-                onClick={() => setActiveTab(item.id)}
+                onClick={() => selectTab(item.id)}
               >
                 <span className="pw-account-icon"><item.icon /></span>
                 {item.label}
@@ -145,7 +195,7 @@ export default function AccountDashboard({
 
             <button
               className={activeTab === "plants" ? "active" : ""}
-              onClick={() => setActiveTab("plants")}
+              onClick={() => selectTab("plants")}
             >
               <span className="pw-account-icon"><Sprout /></span>
               My Plant Collection
@@ -155,7 +205,7 @@ export default function AccountDashboard({
               <button
                 key={item.id}
                 className={activeTab === item.id ? "active" : ""}
-                onClick={() => setActiveTab(item.id)}
+                onClick={() => selectTab(item.id)}
               >
                 <span className="pw-account-icon"><item.icon /></span>
                 {item.label}
@@ -182,7 +232,7 @@ export default function AccountDashboard({
               </div>
 
               <div className="pw-account-shortcuts">
-                <button onClick={() => setActiveTab("orders")}>
+                <button onClick={() => selectTab("orders")}>
                   <Package className="pw-shortcut-icon" />
                   <strong>My Orders</strong>
                   <ChevronRight className="pw-shortcut-arrow" />
@@ -196,21 +246,21 @@ export default function AccountDashboard({
                   <small>{wishlistCount} saved items</small>
                 </Link>
 
-                <button onClick={() => setActiveTab("plants")}>
+                <button onClick={() => selectTab("plants")}>
                   <Sprout className="pw-shortcut-icon" />
                   <strong>My Plant Collection</strong>
                   <ChevronRight className="pw-shortcut-arrow" />
                   <small>Manage and care for your plants</small>
                 </button>
 
-                <button onClick={() => setActiveTab("addresses")}>
+                <button onClick={() => selectTab("addresses")}>
                   <MapPin className="pw-shortcut-icon" />
                   <strong>Delivery Addresses</strong>
                   <ChevronRight className="pw-shortcut-arrow" />
                   <small>Manage your addresses</small>
                 </button>
 
-                <button onClick={() => setActiveTab("settings")}>
+                <button onClick={() => selectTab("settings")}>
                   <Settings className="pw-shortcut-icon" />
                   <strong>Account Settings</strong>
                   <ChevronRight className="pw-shortcut-arrow" />
@@ -222,7 +272,7 @@ export default function AccountDashboard({
                 orders={orders}
                 loading={ordersLoading}
                 error={ordersError}
-                onViewAll={() => setActiveTab("orders")}
+                onViewAll={() => selectTab("orders")}
               />
             </>
           )}

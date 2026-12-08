@@ -1,10 +1,11 @@
 
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import {
   Filter,
+  X,
   LayoutGrid,
   List,
 } from "lucide-react";
@@ -52,6 +53,71 @@ export default function ProductsCatalogue({
   initialCategory,
 }: CatalogueProps) {
   const [search, setSearchState] = useState(initialSearch);
+
+  const [filtersOpen, setFiltersOpen] = useState(false);
+  const filterButtonRef = useRef<HTMLButtonElement>(null);
+  const filterPanelRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    if (!filtersOpen) return;
+
+    const media = window.matchMedia("(max-width: 700px)");
+
+    if (!media.matches) return;
+
+    const filterButton = filterButtonRef.current;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+
+    filterPanelRef.current?.focus();
+
+    function handleKeyDown(event: KeyboardEvent) {
+      if (event.key === "Escape") {
+        setFiltersOpen(false);
+      }
+
+      if (event.key === "Tab") {
+        const elements = Array.from(
+          filterPanelRef.current?.querySelectorAll<HTMLElement>(
+            'button, input, summary, select, a[href]'
+          ) ?? []
+        ).filter(el =>
+          el.getClientRects().length > 0 &&
+          !el.hasAttribute("disabled")
+        );
+
+        const first = elements[0];
+        const last = elements[elements.length - 1];
+
+        if (!first || !last) return;
+
+        if (event.shiftKey &&
+            (document.activeElement === first ||
+             document.activeElement === filterPanelRef.current)) {
+          event.preventDefault();
+          last.focus();
+        } else if (!event.shiftKey &&
+                   document.activeElement === last) {
+          event.preventDefault();
+          first.focus();
+        }
+      }
+    }
+
+    function handleResize() {
+      if (!media.matches) setFiltersOpen(false);
+    }
+
+    window.addEventListener("keydown", handleKeyDown);
+    media.addEventListener("change", handleResize);
+
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener("keydown", handleKeyDown);
+      media.removeEventListener("change", handleResize);
+      if (media.matches) filterButton?.focus();
+    };
+  }, [filtersOpen]);
 
   const [selectedCategories, setSelectedCategoriesState] =
     useState<string[]>(
@@ -439,7 +505,23 @@ export default function ProductsCatalogue({
 
       {/* FILTER SIDEBAR */}
 
-      <aside className="pw-catalogue-sidebar">
+      {filtersOpen && (
+        <div
+          className="pw-filter-backdrop"
+          onClick={() => setFiltersOpen(false)}
+          aria-hidden="true"
+        />
+      )}
+
+      <aside
+        id="catalogue-filter-panel"
+        ref={filterPanelRef}
+        className={`pw-catalogue-sidebar ${filtersOpen ? "is-open" : ""}`}
+        role={filtersOpen ? "dialog" : undefined}
+        aria-modal={filtersOpen ? true : undefined}
+        aria-label="Product filters"
+        tabIndex={-1}
+      >
 
         <div className="pw-filter-heading">
           <h2>
@@ -453,6 +535,15 @@ export default function ProductsCatalogue({
             className="pw-clear-filters"
           >
             Clear All
+          </button>
+
+          <button
+            type="button"
+            className="pw-mobile-filter-close"
+            onClick={() => setFiltersOpen(false)}
+            aria-label="Close filters"
+          >
+            <X size={23} />
           </button>
         </div>
 
@@ -731,6 +822,23 @@ export default function ProductsCatalogue({
           </div>
 
           <div className="pw-catalogue-controls">
+
+            <button
+              ref={filterButtonRef}
+              type="button"
+              className="pw-mobile-filter-toggle"
+              onClick={() => setFiltersOpen(true)}
+              aria-expanded={filtersOpen}
+              aria-controls="catalogue-filter-panel"
+            >
+              <Filter size={18} />
+              Filter by
+              {activeFilters.length > 0 && (
+                <span className="pw-mobile-filter-count">
+                  {activeFilters.length}
+                </span>
+              )}
+            </button>
 
             <label htmlFor="catalogue-sort">
               Sort by:

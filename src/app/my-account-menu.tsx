@@ -10,6 +10,7 @@ export default function MyAccountMenu(
   return (
     <Link
       href="/my-account"
+      aria-label="My Account"
       className="account-link"
     >
       <svg
