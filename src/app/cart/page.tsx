@@ -9,6 +9,7 @@ import ProductRating from "@/app/product-rating";
 import StockStatus from "@/app/stock-status";
 import CompareCheckbox from "@/app/compare-checkbox";
 import Link from "next/link";
+import "./shopping-cart.css";
 import {
   calculateDelivery,
   calculateOrderTotal,
@@ -182,9 +183,13 @@ export default function CartPage() {
 
   if (!loaded || productsLoading) {
     return (
-      <section className="section">
-        <span className="eyebrow">PlantWISE Shopping</span>
-        <h1>Shopping Cart 🛒</h1>
+      <section className="section pw-shopping-cart">
+        <nav className="cart-breadcrumb" aria-label="Breadcrumb">
+          <Link href="/">Home</Link>
+          <span>/</span>
+          <span>Shopping Cart</span>
+        </nav>
+        <h1>My Shopping Cart</h1>
         <p>Verifying live product prices and stock...</p>
       </section>
     );
@@ -193,9 +198,13 @@ export default function CartPage() {
 
   if (apiError) {
     return (
-      <section className="section">
-        <span className="eyebrow">PlantWISE Shopping</span>
-        <h1>Shopping Cart 🛒</h1>
+      <section className="section pw-shopping-cart">
+        <nav className="cart-breadcrumb" aria-label="Breadcrumb">
+          <Link href="/">Home</Link>
+          <span>/</span>
+          <span>Shopping Cart</span>
+        </nav>
+        <h1>My Shopping Cart</h1>
         <div
           role="alert"
           className="wishlist-empty"
@@ -220,12 +229,25 @@ export default function CartPage() {
   }
 
   return (
-    <section className="section">
-      <span className="eyebrow">PlantWISE Shopping</span>
-      <h1>Shopping Cart 🛒</h1>
+    <section className="section pw-shopping-cart">
+      <nav className="cart-breadcrumb" aria-label="Breadcrumb">
+          <Link href="/">Home</Link>
+          <span>/</span>
+          <span>Shopping Cart</span>
+        </nav>
+      <h1>My Shopping Cart</h1>
 
       {items.length === 0 ? (
-        <div className="wishlist-empty">
+        <div className="wishlist-empty cart-empty">
+          <div className="cart-empty-icon" aria-hidden="true">
+            <svg width="48" height="48" viewBox="0 0 24 24"
+              fill="none" stroke="currentColor" strokeWidth="1.4"
+              strokeLinecap="round" strokeLinejoin="round">
+              <path d="M3 3h2l2.4 12h11.2l2.4-8H6"/>
+              <circle cx="9" cy="20" r="1"/>
+              <circle cx="18" cy="20" r="1"/>
+            </svg>
+          </div>
           <h2>Your cart is empty</h2>
           <p>Explore our collection and add your favourite plants.</p>
           <Link href="/products" className="button primary">
@@ -235,17 +257,34 @@ export default function CartPage() {
       ) : (
         <div className="cart-layout">
           <div className="cart-items">
+            <div className="cart-items-heading">
+              <h2>Your items</h2>
+              <span>{count} {count === 1 ? "item" : "items"}</span>
+            </div>
             {items.map((product) => (
               <article className="cart-item" key={product.id}>
-                <img
-                  src={product.image}
-                  alt={product.name}
-                  className="cart-item-image"
-                />
+                <Link
+                  href={`/products/${product.id}`}
+                  className="cart-product-image-link"
+                  aria-label={`View ${product.name}`}
+                >
+                  <img
+                    src={product.image}
+                    alt={product.name}
+                    className="cart-item-image"
+                  />
+                </Link>
 
                 <div className="cart-item-details">
                   <span className="eyebrow">{product.category}</span>
-                  <h2>{product.name}</h2>
+                  <h2>
+                    <Link
+                      href={`/products/${product.id}`}
+                      className="cart-product-title-link"
+                    >
+                      {product.name}
+                    </Link>
+                  </h2>
 
                   <ProductRating
                     productId={product.id}
@@ -260,6 +299,7 @@ export default function CartPage() {
                     <StockStatus quantity={product.stock_quantity} />
                   </div>
 
+                  <div className="cart-item-actions">
                   <div className="cart-quantity">
                     <button
                       type="button"
@@ -291,6 +331,12 @@ export default function CartPage() {
                     className="cart-remove"
                     onClick={() => removeFromCart(product.id)}
                   >
+                    <svg width="16" height="16" viewBox="0 0 24 24"
+                      fill="none" stroke="currentColor" strokeWidth="1.6"
+                      strokeLinecap="round" strokeLinejoin="round"
+                      aria-hidden="true">
+                      <path d="M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7M14 10v7"/>
+                    </svg>
                     Remove
                   </button>
 
@@ -300,6 +346,7 @@ export default function CartPage() {
                       name: product.name,
                     }}
                   />
+                  </div>
                 </div>
 
                 <strong className="cart-item-total">
@@ -313,7 +360,7 @@ export default function CartPage() {
             <h2>Order Summary</h2>
 
             <div className="cart-summary-row">
-              <span>Items ({count})</span>
+              <span>Subtotal ({count})</span>
               <strong>£{total.toFixed(2)}</strong>
             </div>
 
@@ -332,6 +379,19 @@ export default function CartPage() {
                 ? "Your order qualifies for free delivery!"
                 : `Spend ${formatCurrency(FREE_DELIVERY_THRESHOLD - total)} more for free delivery.`}
             </p>
+
+            <div
+              className="cart-delivery-progress"
+              role="progressbar"
+              aria-label="Progress towards free delivery"
+              aria-valuemin={0}
+              aria-valuemax={100}
+              aria-valuenow={Math.min(100, Math.round(total / FREE_DELIVERY_THRESHOLD * 100))}
+            >
+              <div style={{
+                width: `${Math.min(100, total / FREE_DELIVERY_THRESHOLD * 100)}%`
+              }} />
+            </div>
 
             <hr />
 

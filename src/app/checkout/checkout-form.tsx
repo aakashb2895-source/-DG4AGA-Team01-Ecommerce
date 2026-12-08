@@ -3,12 +3,14 @@
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
+import "./checkout.css";
 import { getCart, clearCart, type CartProduct } from "@/lib/cart";
 import {
   calculateDelivery,
   calculateOrderTotal,
   formatCurrency,
   DELIVERY_ESTIMATE,
+  FREE_DELIVERY_THRESHOLD,
 } from "@/lib/checkout";
 
 type Address = {
@@ -190,7 +192,7 @@ export default function CheckoutForm() {
 
   if (loading) {
     return (
-      <section className="section">
+      <section className="section pw-checkout">
         <h1>Checkout</h1>
         <p>Loading checkout...</p>
       </section>
@@ -199,7 +201,7 @@ export default function CheckoutForm() {
 
   if (!items.length) {
     return (
-      <section className="section">
+      <section className="section pw-checkout">
         <h1>Your basket is empty</h1>
         <Link href="/products" className="button primary">
           Continue Shopping
@@ -209,12 +211,19 @@ export default function CheckoutForm() {
   }
 
   return (
-    <section className="section">
-      <span className="eyebrow">PlantWISE Shopping</span>
+    <section className="section pw-checkout">
+      <nav className="checkout-breadcrumb" aria-label="Breadcrumb">
+        <Link href="/">Home</Link>
+        <span>/</span>
+        <Link href="/cart">Shopping Cart</Link>
+        <span>/</span>
+        <span>Checkout</span>
+      </nav>
       <h1>Checkout</h1>
 
       <div className="cart-layout">
-        <div className="cart-items">
+        <div className="cart-items checkout-content">
+          <section className="checkout-panel">
           <h2>Delivery Information</h2>
 
           {addresses.length === 0 ? (
@@ -228,8 +237,7 @@ export default function CheckoutForm() {
             addresses.map((address) => (
               <label
                 key={address.id}
-                className="cart-item"
-                style={{ cursor: "pointer" }}
+                className={`checkout-address ${addressId === address.id ? "is-selected" : ""}`}
               >
                 <input
                   type="radio"
@@ -249,38 +257,66 @@ export default function CheckoutForm() {
                   )}
                   <p>{address.city}, {address.postcode}</p>
                   <p>{address.country}</p>
-                  {address.is_default && <small>Default address</small>}
+                  {address.is_default && <small className="checkout-default-address">Default address</small>}
                 </div>
               </label>
             ))
           )}
 
-          <Link href="/my-account">
+          <Link href="/my-account" className="checkout-manage-address">
             Manage Delivery Addresses
           </Link>
 
+          </section>
+
+          <section className="checkout-panel">
           <h2>Payment Method</h2>
 
-          <div className="cart-summary">
-            <strong>Fictional Payment</strong>
+          <div className="checkout-payment">
+            <div className="checkout-payment-title">
+              <svg width="22" height="22" viewBox="0 0 24 24"
+                fill="none" stroke="currentColor" strokeWidth="1.6"
+                strokeLinecap="round" strokeLinejoin="round"
+                aria-hidden="true">
+                <rect x="2" y="5" width="20" height="14" rx="3"/>
+                <path d="M2 10h20M6 15h4"/>
+              </svg>
+              <strong>Fictional Payment</strong>
+            </div>
             <p>
               This is a demonstration checkout for the PlantWISE
               university project. No real payment will be collected.
             </p>
           </div>
 
-          <h2>Review Your Products</h2>
+          </section>
+
+          <section className="checkout-panel">
+          <div className="checkout-panel-heading">
+            <h2>Review Your Products</h2>
+            <span>
+              {items.reduce((sum, item) => sum + item.quantity, 0)} items
+            </span>
+          </div>
 
           {items.map((item) => (
-            <article className="cart-item" key={item.id}>
-              <img
-                src={item.image}
-                alt={item.name}
-                className="cart-item-image"
-              />
+            <article className="checkout-product" key={item.id}>
+              <Link href={`/products/${item.id}`}
+                className="checkout-product-image-link"
+                aria-label={`View ${item.name}`}>
+                <img
+                  src={item.image}
+                  alt={item.name}
+                  className="cart-item-image"
+                />
+              </Link>
 
               <div className="cart-item-details">
-                <h3>{item.name}</h3>
+                <h3>
+                  <Link href={`/products/${item.id}`}>
+                    {item.name}
+                  </Link>
+                </h3>
                 <p>Quantity: {item.quantity}</p>
                 <p>{formatCurrency(item.price)} each</p>
               </div>
@@ -290,9 +326,10 @@ export default function CheckoutForm() {
               </strong>
             </article>
           ))}
+          </section>
         </div>
 
-        <aside className="cart-summary">
+        <aside className="cart-summary checkout-order-summary">
           <h2>Order Summary</h2>
 
           <div className="cart-summary-row">
@@ -310,6 +347,25 @@ export default function CheckoutForm() {
           <div className="cart-summary-row">
             <span>Estimated delivery</span>
             <span>{DELIVERY_ESTIMATE}</span>
+          </div>
+
+          <p className="cart-note">
+            {subtotal >= FREE_DELIVERY_THRESHOLD
+              ? "Your order qualifies for free delivery!"
+              : `Spend ${formatCurrency(FREE_DELIVERY_THRESHOLD - subtotal)} more for free delivery.`}
+          </p>
+
+          <div
+            className="checkout-delivery-progress"
+            role="progressbar"
+            aria-label="Progress towards free delivery"
+            aria-valuemin={0}
+            aria-valuemax={100}
+            aria-valuenow={Math.min(100, Math.round(subtotal / FREE_DELIVERY_THRESHOLD * 100))}
+          >
+            <div style={{
+              width: `${Math.min(100, subtotal / FREE_DELIVERY_THRESHOLD * 100)}%`
+            }} />
           </div>
 
           <hr />

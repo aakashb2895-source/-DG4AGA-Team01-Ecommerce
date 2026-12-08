@@ -1,4 +1,5 @@
 import Link from "next/link";
+import "../checkout.css";
 import { redirect, notFound } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { formatCurrency, DELIVERY_ESTIMATE } from "@/lib/checkout";
@@ -58,7 +59,7 @@ export default async function OrderSuccessPage({
 
   if (error) {
     return (
-      <section className="section">
+      <section className="section pw-checkout pw-order-success">
         <h1>Unable to load order</h1>
         <p>Please check your order history.</p>
         <Link href="/my-account">My Account</Link>
@@ -73,19 +74,10 @@ export default async function OrderSuccessPage({
   const address = order.delivery_address;
 
   return (
-    <section className="section">
-      <div style={{
-        maxWidth: 800,
-        margin: "0 auto"
-      }}>
-        <div style={{
-          textAlign: "center",
-          marginBottom: 32
-        }}>
-          <span style={{
-            fontSize: 64,
-            color: "#287a45"
-          }}>
+    <section className="section pw-checkout pw-order-success">
+      <div className="order-success-container">
+        <div className="order-success-heading">
+          <span className="order-success-icon" aria-hidden="true">
             ✓
           </span>
 
@@ -97,7 +89,7 @@ export default async function OrderSuccessPage({
           </p>
         </div>
 
-        <div className="cart-summary">
+        <div className="cart-summary order-success-details">
           <h2>Order Details</h2>
 
           <p>
